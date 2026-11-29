@@ -2118,11 +2118,15 @@ function projectsPage() {
 ========================================= */
 
 
+
 function aboutPage() {
     return page(
         "SMART GA",
         t("ÜBER UNS", "ABOUT US", "من نحن"),
         `
+
+        <!-- INTRODUCTION -->
+
         <section class="about-intro">
 
             <h2>
@@ -2135,26 +2139,32 @@ function aboutPage() {
 
             <p>
                 ${t(
-                    "SMART GA unterstützt Unternehmen, Anlagenbauer und technische Dienstleister bei der Umsetzung moderner Automatisierungs- und Gebäudeleittechnikprojekte. Unser Schwerpunkt liegt auf der Programmierung, Visualisierung, Integration und Inbetriebnahme technischer Systeme.",
-                    "SMART GA supports companies, plant manufacturers and technical service providers in delivering modern automation and building management projects. Our focus is on programming, visualization, system integration and commissioning.",
-                    "تدعم SMART GA الشركات ومصنّعي الأنظمة ومقدمي الخدمات التقنية في تنفيذ مشاريع الأتمتة الحديثة وأنظمة إدارة المباني. نركز على البرمجة، وتصميم واجهات التشغيل والمراقبة، وتكامل الأنظمة، والتشغيل والاختبار."
+                    "SMART GA unterstützt Unternehmen, Anlagenbauer und technische Dienstleister bei der technischen Planung, dem Engineering und der Umsetzung moderner Automatisierungs- und Gebäudeleittechnikprojekte. Unser Schwerpunkt liegt auf der Entwicklung technischer Lösungen, der Steuerungsprogrammierung, Visualisierung, Systemintegration und Inbetriebnahme.",
+                    "SMART GA supports companies, plant manufacturers and technical service providers with technical planning, control systems engineering and the implementation of modern automation and building management projects. Our focus includes technical solution development, control programming, visualization, system integration and commissioning.",
+                    "تدعم SMART GA الشركات ومصنّعي الأنظمة ومقدمي الخدمات التقنية في التخطيط التقني والهندسة وتنفيذ مشاريع الأتمتة الحديثة وأنظمة إدارة المباني. وتشمل خدماتنا تطوير الحلول التقنية، وبرمجة أنظمة التحكم، وتصميم واجهات التشغيل والمراقبة، وتكامل الأنظمة وتشغيلها."
                 )}
             </p>
 
             <p>
                 ${t(
-                    "Wir verbinden technisches Engineering mit praxisorientierter Umsetzung – von der Steuerungsprogrammierung bis zur Kommunikation zwischen unterschiedlichen Systemen und Herstellern.",
-                    "We combine engineering expertise with practical implementation – from control system programming to communication and integration between different systems and manufacturers.",
-                    "نجمع بين الخبرة الهندسية والتنفيذ العملي، بدءاً من برمجة أنظمة التحكم وصولاً إلى ربط الأنظمة والأجهزة المختلفة وتبادل البيانات بينها."
+                    "Wir verbinden Engineering-Kompetenz mit praxisorientierter Umsetzung. Dabei arbeiten wir projektbezogen mit Planungsbüros, Anlagenbauern und ausführenden Unternehmen zusammen.",
+                    "We combine engineering expertise with practical implementation, working closely with engineering consultants, plant manufacturers and installation contractors on a project basis.",
+                    "نجمع بين الخبرة الهندسية والتنفيذ العملي، ونعمل حسب متطلبات المشروع بالتعاون مع المكاتب الهندسية ومصنّعي الأنظمة وشركات التنفيذ."
                 )}
             </p>
 
         </section>
 
 
+        <!-- SERVICES -->
+
         <section class="about-services">
 
+
+            <!-- 1. BUILDING AUTOMATION -->
+
             <article class="about-service">
+
                 <h4>
                     ${t(
                         "Gebäudeautomation & MSR-Technik",
@@ -2162,6 +2172,7 @@ function aboutPage() {
                         "أتمتة المباني وأنظمة التحكم"
                     )}
                 </h4>
+
                 <p>
                     ${t(
                         "Programmierung und Optimierung von Heizungs-, Lüftungs- und Klimaanlagen sowie technischen Gebäudeanlagen.",
@@ -2169,10 +2180,37 @@ function aboutPage() {
                         "برمجة وتحسين أنظمة التدفئة والتهوية وتكييف الهواء، إضافة إلى الأنظمة التقنية في المباني."
                     )}
                 </p>
+
             </article>
 
 
+            <!-- 2. ENGINEERING SUPPORT -->
+
             <article class="about-service">
+
+                <h4>
+                    ${t(
+                        "Engineering-Unterstützung",
+                        "Engineering Support",
+                        "الدعم الهندسي"
+                    )}
+                </h4>
+
+                <p>
+                    ${t(
+                        "Technische Konzepte, Prinzipschemata und Datenpunktlisten in Zusammenarbeit mit Planern und ausführenden Unternehmen.",
+                        "Technical concepts, control system schematics and I/O lists, developed in collaboration with engineering consultants and installation contractors.",
+                        "إعداد المفاهيم التقنية والمخططات المبدئية لأنظمة التحكم وقوائم نقاط الإدخال والإخراج، بالتعاون مع المكاتب الهندسية وشركات التنفيذ."
+                    )}
+                </p>
+
+            </article>
+
+
+            <!-- 3. PLC PROGRAMMING -->
+
+            <article class="about-service">
+
                 <h4>
                     ${t(
                         "SPS-Programmierung",
@@ -2180,6 +2218,7 @@ function aboutPage() {
                         "برمجة المتحكمات المنطقية"
                     )}
                 </h4>
+
                 <p>
                     ${t(
                         "Entwicklung, Anpassung und Optimierung von Steuerungsprogrammen für technische und industrielle Anwendungen.",
@@ -2187,10 +2226,14 @@ function aboutPage() {
                         "تطوير وتعديل وتحسين برامج التحكم المستخدمة في التطبيقات التقنية والصناعية."
                     )}
                 </p>
+
             </article>
 
 
+            <!-- 4. CONTROL SYSTEMS -->
+
             <article class="about-service">
+
                 <h4>
                     ${t(
                         "Steuerungs- und Regelungstechnik",
@@ -2198,17 +2241,22 @@ function aboutPage() {
                         "هندسة أنظمة التحكم والتنظيم"
                     )}
                 </h4>
+
                 <p>
                     ${t(
-                        "Umsetzung technischer Steuerungs- und Regelungsfunktionen für einen zuverlässigen und effizienten Anlagenbetrieb.",
-                        "Implementation of control and regulation functions to ensure reliable and efficient system operation.",
-                        "تنفيذ وظائف التحكم والتنظيم لضمان تشغيل الأنظمة بكفاءة وموثوقية."
+                        "Entwicklung und Umsetzung technischer Steuerungs- und Regelungsfunktionen für einen zuverlässigen und effizienten Anlagenbetrieb.",
+                        "Development and implementation of control and regulation functions for reliable and efficient system operation.",
+                        "تطوير وتنفيذ وظائف التحكم والتنظيم لضمان تشغيل الأنظمة بكفاءة وموثوقية."
                     )}
                 </p>
+
             </article>
 
 
+            <!-- 5. VISUALIZATION -->
+
             <article class="about-service">
+
                 <h4>
                     ${t(
                         "Visualisierung & Bedienoberflächen",
@@ -2216,17 +2264,22 @@ function aboutPage() {
                         "واجهات التشغيل والمراقبة"
                     )}
                 </h4>
+
                 <p>
                     ${t(
                         "Erstellung und Anpassung übersichtlicher Visualisierungen und Bedienoberflächen zur Überwachung und Steuerung technischer Anlagen.",
-                        "Development and customization of clear HMI and SCADA interfaces for monitoring and controlling technical systems.",
-                        "تصميم وتطوير واجهات واضحة لمراقبة الأنظمة التقنية والتحكم بها."
+                        "Development and customization of HMI and SCADA interfaces for monitoring and controlling technical systems.",
+                        "تصميم وتطوير واجهات تشغيل ومراقبة واضحة للتحكم بالأنظمة التقنية ومتابعة أدائها."
                     )}
                 </p>
+
             </article>
 
 
+            <!-- 6. SYSTEM INTEGRATION -->
+
             <article class="about-service">
+
                 <h4>
                     ${t(
                         "Systemintegration",
@@ -2234,6 +2287,7 @@ function aboutPage() {
                         "تكامل الأنظمة"
                     )}
                 </h4>
+
                 <p>
                     ${t(
                         "Verbindung unterschiedlicher Systeme und Hersteller über standardisierte Kommunikationsprotokolle und Schnittstellen.",
@@ -2241,10 +2295,14 @@ function aboutPage() {
                         "ربط الأنظمة والأجهزة من شركات مصنّعة مختلفة باستخدام بروتوكولات الاتصال والواجهات القياسية."
                     )}
                 </p>
+
             </article>
 
 
+            <!-- 7. COMMISSIONING -->
+
             <article class="about-service">
+
                 <h4>
                     ${t(
                         "Inbetriebnahme & Optimierung",
@@ -2252,6 +2310,7 @@ function aboutPage() {
                         "التشغيل وتحسين الأداء"
                     )}
                 </h4>
+
                 <p>
                     ${t(
                         "Funktionsprüfung, Inbetriebnahme, Fehleranalyse und technische Optimierung bestehender und neuer Automatisierungssysteme.",
@@ -2259,10 +2318,37 @@ function aboutPage() {
                         "اختبار الوظائف، وتشغيل الأنظمة، وتحليل الأعطال، وتحسين أداء أنظمة الأتمتة الجديدة والقائمة."
                     )}
                 </p>
+
             </article>
+
+
+            <!-- 8. BUILDING MANAGEMENT -->
+
+            <article class="about-service">
+
+                <h4>
+                    ${t(
+                        "Gebäudeleittechnik",
+                        "Building Management Systems (BMS)",
+                        "أنظمة إدارة المباني"
+                    )}
+                </h4>
+
+                <p>
+                    ${t(
+                        "Integration und Visualisierung technischer Gebäudeanlagen sowie zentrale Überwachung und Bedienung unterschiedlicher Systeme.",
+                        "Integration and visualization of technical building systems, enabling centralized monitoring and operation of different systems.",
+                        "تكامل الأنظمة التقنية في المباني وعرض بياناتها، مع توفير إمكانية المراقبة والتحكم المركزي بالأنظمة المختلفة."
+                    )}
+                </p>
+
+            </article>
+
 
         </section>
 
+
+        <!-- OUR APPROACH -->
 
         <section class="about-highlight">
 
@@ -2276,15 +2362,25 @@ function aboutPage() {
 
             <p>
                 ${t(
-                    "SMART GA konzentriert sich auf die technische Umsetzung und Programmierung. Elektroinstallationen, Schaltschrankbau und elektrotechnische Montage werden durch spezialisierte Partnerunternehmen durchgeführt. Bei Bedarf arbeiten wir mit Elektroplanern und Anlagenbauern zusammen, um eine reibungslose Projektumsetzung sicherzustellen.",
-                    "SMART GA focuses on technical implementation and programming. Electrical installations, control panel manufacturing and electrical assembly are carried out by specialized partner companies. Where required, we collaborate with electrical designers and plant manufacturers to ensure smooth project delivery.",
-                    "تركّز SMART GA على التنفيذ التقني والبرمجة. أما التركيبات الكهربائية وتصنيع لوحات التحكم والأعمال الكهربائية الميدانية فتُنفّذ من خلال شركات متخصصة. وعند الحاجة، نتعاون مع مهندسي التخطيط الكهربائي ومصنّعي الأنظمة لضمان تنفيذ المشاريع بصورة متكاملة."
+                    "SMART GA konzentriert sich auf technische Planung und Engineering im Bereich der Steuerungs- und Automatisierungstechnik sowie auf Programmierung, Visualisierung, Integration und Inbetriebnahme. Engineering-Unterstützung erfolgt in Zusammenarbeit mit Planern und ausführenden Unternehmen.",
+                    "SMART GA focuses on technical planning and engineering in the field of control and automation systems, as well as programming, visualization, integration and commissioning. Engineering support is provided in collaboration with engineering consultants and installation contractors.",
+                    "تركّز SMART GA على التخطيط التقني والهندسة في مجال أنظمة التحكم والأتمتة، إلى جانب البرمجة وتصميم واجهات التشغيل وتكامل الأنظمة وتشغيلها. ويتم تقديم الدعم الهندسي بالتعاون مع المكاتب الهندسية وشركات التنفيذ."
+                )}
+            </p>
+
+            <p>
+                ${t(
+                    "Elektroinstallationen, Schaltschrankbau und elektrotechnische Montage werden durch spezialisierte Partnerunternehmen durchgeführt.",
+                    "Electrical installations, control panel manufacturing and electrical assembly are carried out by specialized partner companies.",
+                    "تُنفّذ التركيبات الكهربائية وتصنيع لوحات التحكم والأعمال الكهربائية الميدانية من خلال شركات متخصصة."
                 )}
             </p>
 
         </section>
 
+
         ${projectButton()}
+
         `
     );
 }
