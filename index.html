@@ -1003,6 +1003,30 @@ footer {
     font-size: 14px;
 }
 
+.yt-placeholder {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 18px;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(105,195,45,.35), transparent 55%),
+        linear-gradient(145deg, #13261a, #0b111a);
+}
+
+.yt-placeholder span {
+    color: #8fd16a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.loxone-videos {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+}
+
 /* Startseite: Einblicke */
 
 .gallery.teaser {
@@ -2266,6 +2290,8 @@ function smartHomePage() {
 
             ${smartHomeApplications()}
 
+            ${loxoneVideos()}
+
             ${projectButton()}
         `
     );
@@ -2813,10 +2839,26 @@ const MEDIA = [
 
 ];
 
+/* Offizielle Loxone-Videos (YouTube, von Loxone selbst auf loxone.com eingebettet).
+   Werden getrennt von den eigenen Projekten angezeigt und als "Video: Loxone" gekennzeichnet.
+   Weitere Videos: YouTube-ID aus dem Link kopieren (youtube.com/watch?v=ID). */
+
+const LOXONE_VIDEOS = [
+    { type: "youtube", src: "_YwNhb-9ZHY", category: "loxone",
+      title: ["Leben im Loxone Smart Home", "Living in a Loxone smart home", "الحياة في منزل Loxone الذكي"] },
+    { type: "youtube", src: "mseS3mPw5og", category: "loxone",
+      title: ["Die Grundprinzipien von Loxone", "The core principles of Loxone", "المبادئ الأساسية لـ Loxone"] },
+    { type: "youtube", src: "fN9_wpqmqIM", category: "loxone",
+      title: ["Smart Home Video-Tour (Englisch)", "Smart home video tour", "جولة فيديو في منزل ذكي (بالإنجليزية)"] }
+];
+
+const mediaLists = { own: MEDIA, loxone: LOXONE_VIDEOS };
+
 const mediaCategories = {
     "smart-home": () => t("Smart Home", "Smart Home", "المنازل الذكية"),
     "engineering": () => t("Engineering", "Engineering", "الهندسة"),
-    "inbetriebnahme": () => t("Inbetriebnahme", "Commissioning", "التشغيل")
+    "inbetriebnahme": () => t("Inbetriebnahme", "Commissioning", "التشغيل"),
+    "loxone": () => t("Video: Loxone", "Video: Loxone", "فيديو: Loxone")
 };
 
 let galleryFilter = "all";
@@ -2845,7 +2887,7 @@ function mediaThumb(item) {
         // eigenes Vorschaubild über "poster" angeben.
         return item.poster
             ? `<img src="${escapeAttr(item.poster)}" alt="${title}" loading="lazy">`
-            : "";
+            : `<div class="yt-placeholder"><span>LOXONE · YOUTUBE</span></div>`;
     }
 
     return item.poster
@@ -2853,13 +2895,13 @@ function mediaThumb(item) {
         : `<video src="${escapeAttr(item.src)}#t=0.5" muted playsinline preload="metadata"></video>`;
 }
 
-function mediaCard(item, index) {
+function mediaCard(item, index, list = "own") {
 
     const isVideo = item.type !== "photo";
     const category = mediaCategories[item.category];
 
     return `
-        <button class="media-item" data-media="${index}"
+        <button class="media-item" data-media="${index}" data-list="${list}"
             aria-label="${escapeAttr(mediaTitle(item))}">
             <div class="thumb">
                 ${mediaThumb(item)}
@@ -2881,6 +2923,26 @@ function visibleMedia() {
             (galleryFilter === "photo" && item.type === "photo") ||
             (galleryFilter === "video" && item.type !== "photo")
         );
+}
+
+function loxoneVideos() {
+
+    return `
+        <div class="loxone-videos">
+            <div class="eyebrow">LOXONE</div>
+            <h2>${t("Loxone in Aktion", "Loxone in action", "Loxone أثناء العمل")}</h2>
+            <p class="intro">
+                ${t(
+                    "Offizielle Videos von Loxone zeigen, was ein Smart Home kann. Als Loxone Partner planen, programmieren und nehmen wir Ihr System in Betrieb.",
+                    "Official Loxone videos show what a smart home can do. As a Loxone Partner, we design, program and commission your system.",
+                    "فيديوهات رسمية من Loxone تُظهر إمكانيات المنزل الذكي. وبصفتنا شريكاً لـ Loxone نتولى تصميم نظامك وبرمجته وتشغيله."
+                )}
+            </p>
+            <div class="gallery">
+                ${LOXONE_VIDEOS.map((item, i) => mediaCard(item, i, "loxone")).join("")}
+            </div>
+        </div>
+    `;
 }
 
 function galleryPage() {
@@ -2938,6 +3000,8 @@ function galleryPage() {
 
             ${content}
 
+            ${loxoneVideos()}
+
             ${projectButton()}
         `
     );
@@ -2960,7 +3024,7 @@ function galleryTeaser() {
                 </h2>
 
                 <div class="gallery teaser">
-                    ${MEDIA.slice(0, 3).map(mediaCard).join("")}
+                    ${MEDIA.slice(0, 3).map((item, i) => mediaCard(item, i, "own")).join("")}
                 </div>
 
                 <div class="cta">
@@ -2984,6 +3048,8 @@ function galleryTeaser() {
 /* ---------- Lightbox ---------- */
 
 let lightboxIndex = null;
+let lightboxList = MEDIA;
+let lightboxListName = "own";
 
 const lightbox = document.createElement("div");
 lightbox.className = "lightbox";
@@ -3005,11 +3071,13 @@ function youtubeFrame(id) {
         allowfullscreen></iframe>`;
 }
 
-function showMedia(index) {
+function showMedia(index, listName = lightboxListName) {
 
     lightboxIndex = index;
+    lightboxListName = listName;
+    lightboxList = mediaLists[listName];
 
-    const item = MEDIA[index];
+    const item = lightboxList[index];
     const title = mediaTitle(item);
     const stage = lightbox.querySelector(".lightbox-stage");
 
@@ -3046,7 +3114,7 @@ function showMedia(index) {
         });
     }
 
-    const multiple = MEDIA.length > 1;
+    const multiple = lightboxList.length > 1;
     lightbox.querySelector(".lb-prev").style.display = multiple ? "" : "none";
     lightbox.querySelector(".lb-next").style.display = multiple ? "" : "none";
 
@@ -3059,14 +3127,17 @@ function closeLightbox() {
     lightbox.classList.remove("open");
     lightbox.querySelector(".lightbox-stage").innerHTML = "";
     document.body.style.overflow = "";
-    const card = document.querySelector(`[data-media="${lightboxIndex}"]`);
+    const card = document.querySelector(
+        `[data-list="${lightboxListName}"][data-media="${lightboxIndex}"]`
+    );
     lightboxIndex = null;
     if (card) card.focus();
 }
 
 function stepMedia(direction) {
     if (lightboxIndex === null) return;
-    showMedia((lightboxIndex + direction + MEDIA.length) % MEDIA.length);
+    const n = lightboxList.length;
+    showMedia((lightboxIndex + direction + n) % n);
 }
 
 lightbox.querySelector(".lb-close").addEventListener("click", closeLightbox);
@@ -3087,7 +3158,8 @@ document.addEventListener("keydown", event => {
 function activateGallery() {
 
     document.querySelectorAll("[data-media]").forEach(card => {
-        card.addEventListener("click", () => showMedia(Number(card.dataset.media)));
+        card.addEventListener("click", () =>
+            showMedia(Number(card.dataset.media), card.dataset.list || "own"));
     });
 
     document.querySelectorAll("[data-filter]").forEach(button => {
