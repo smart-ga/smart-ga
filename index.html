@@ -3347,9 +3347,8 @@ function smartHomeServices() {
 
 function communicationTechnologies() {
 
-    // Offizielle Logos: lokal unter media/logos/ oder von Wikimedia Commons.
+    // Offizielle Logos liegen lokal unter media/logos/ (Quelle u. a. Wikimedia Commons).
     // Ohne Logo (offene Standards) erscheint eine einheitliche Schriftmarke.
-    const WM = "https://commons.wikimedia.org/wiki/Special:FilePath/";
     const logo = (name, src) => ({ name, src });
 
     const groups = [
@@ -3357,11 +3356,11 @@ function communicationTechnologies() {
             title: t("Industrie- & Gebäudeautomation", "Industrial & Building Automation", "الأتمتة الصناعية وأتمتة المباني"),
             icon: "factory",
             items: [
-                logo("KNX", WM + "KNX_logo.svg"),
-                logo("BACnet", WM + "BACnet_Logo.svg"),
+                logo("KNX", "media/logos/knx.png"),
+                logo("BACnet", "media/logos/bacnet.png"),
                 logo("Modbus", "media/logos/modbus.png"),
-                logo("PROFINET", WM + "PROFINET_rgb_2020.png"),
-                logo("PROFIBUS", WM + "PROFIBUS_rgb_2010.png"),
+                logo("PROFINET", "media/logos/profinet.png"),
+                logo("PROFIBUS", "media/logos/profibus.png"),
                 logo("EtherCAT"), logo("EtherNet/IP"), logo("CANopen"), logo("DALI"), logo("M-Bus")
             ]
         },
@@ -3369,13 +3368,13 @@ function communicationTechnologies() {
             title: t("Drahtlose Kommunikation & Low-Power IoT", "Wireless & Low-Power IoT", "الاتصالات اللاسلكية وإنترنت الأشياء منخفض الطاقة"),
             icon: "wifi",
             items: [
-                logo("Wi-Fi", WM + "WiFi_Logo.svg"),
+                logo("Wi-Fi", "media/logos/wifi.svg"),
                 logo("Bluetooth / BLE", "media/logos/bluetooth.svg"),
                 logo("Zigbee", "media/logos/zigbee.svg"),
-                logo("Thread", WM + "Thread_Group_wordmark.svg"),
+                logo("Thread", "media/logos/thread.png"),
                 logo("Matter", "media/logos/matter.svg"),
-                logo("EnOcean", WM + "EnOcean_logo.svg"),
-                logo("LoRaWAN", WM + "LoRaWAN_Logo.svg")
+                logo("EnOcean", "media/logos/enocean.png"),
+                logo("LoRaWAN", "media/logos/lorawan.png")
             ]
         },
         {
