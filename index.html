@@ -1450,6 +1450,111 @@ footer {
     }
 }
 
+/* Smart Home: Vorteile */
+
+.benefits {
+    margin: 35px 0 10px;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(32,243,210,.12), transparent 55%),
+        linear-gradient(145deg, #101b2b, #080b11);
+}
+
+.benefits-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+}
+
+.benefits-head h2 { margin-top: 6px; }
+
+.benefits-stat {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    min-width: 210px;
+    padding: 26px 22px;
+    border-radius: 20px;
+    border: 1px solid rgba(32,243,210,.35);
+    background: rgba(3,5,10,.45);
+}
+
+.benefits-stat strong {
+    font-size: 58px;
+    line-height: 1;
+    color: var(--cyan);
+    letter-spacing: -.02em;
+}
+
+.benefits-stat span {
+    max-width: 170px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.benefits-stat .stat-pre {
+    margin: 0 0 4px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.benefit {
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: rgba(3,5,10,.35);
+}
+
+.benefit h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.benefit p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.benefits-claim {
+    margin: 28px 0 0;
+    padding-inline-start: 16px;
+    border-inline-start: 3px solid var(--cyan);
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.benefits-note {
+    margin: 14px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .benefits-head { grid-template-columns: 1fr; gap: 24px; }
+    .benefits-stat { justify-self: start; }
+}
+
+@media (max-width: 600px) {
+    .benefits { padding: 22px; }
+    .benefits-grid { grid-template-columns: 1fr; }
+}
+
 /* Startseite: Einblicke */
 
 .gallery.teaser {
@@ -2556,6 +2661,90 @@ function featureTiles(items, options = {}) {
     `;
 }
 
+/* Smart Home: Vorteile (Intelligenz, Komfort, Ersparnis) */
+
+function smartHomeBenefits() {
+
+    const points = [
+        ["energy",
+            t("Energie sparen", "Save energy", "توفير الطاقة"),
+            t("Heizung, Kühlung und Beleuchtung werden intelligent geregelt. Unnötiger Verbrauch wird automatisch vermieden.",
+              "Heating, cooling and lighting are controlled intelligently, and unnecessary consumption is avoided automatically.",
+              "إدارة ذكية للتدفئة والتبريد والإضاءة، مع الحدّ تلقائياً من أي استهلاك غير ضروري للطاقة.")],
+        ["home",
+            t("Komfort & modernes Wohnen", "Comfort & modern living", "الراحة والحداثة"),
+            t("Ein zeitgemäßes Zuhause, in dem Technik im Hintergrund arbeitet und den Alltag spürbar erleichtert.",
+              "A contemporary home where technology works in the background and makes everyday life noticeably easier.",
+              "منزل عصري تعمل فيه التقنية بهدوء في الخلفية لتجعل حياتك اليومية أسهل وأكثر راحة.")],
+        ["shield",
+            t("Sicherheit & Schutz", "Safety & security", "الأمان والحماية"),
+            t("Alarmanlage, Rauch- und Wassermelder sowie Zutritt werden zentral überwacht und gesteuert.",
+              "Alarm system, smoke and water detectors and access control are monitored and managed centrally.",
+              "مراقبة وإدارة مركزية لأنظمة الإنذار وكواشف الدخان وتسرّب المياه وأنظمة الدخول.")],
+        ["cloud",
+            t("Steuerung von überall", "Control from anywhere", "تحكّم من أي مكان"),
+            t("Alle Funktionen Ihres Zuhauses jederzeit sicher per Smartphone steuern, auch von unterwegs.",
+              "Control every function of your home securely from your smartphone at any time, even when you're away.",
+              "تحكّم كامل وآمن بجميع وظائف منزلك عبر هاتفك الذكي، في أي وقت ومن أي مكان.")]
+    ];
+
+    return `
+        <section class="benefits">
+
+            <div class="benefits-head">
+                <div>
+                    <div class="eyebrow">
+                        ${t("INTELLIGENZ · KOMFORT · ERSPARNIS", "INTELLIGENCE · COMFORT · SAVINGS", "ذكاء · راحة · توفير")}
+                    </div>
+                    <h2>
+                        ${t("Ein Zuhause, das mitdenkt", "A home that thinks ahead", "منزل يفكّر معك")}
+                    </h2>
+                    <p class="intro">
+                        ${t(
+                            "Ein intelligentes System steuert Ihr Zuhause effizient und senkt den Strom- und Energieverbrauch spürbar. Je nach Gebäude und Nutzungsverhalten lassen sich so bis zu rund 20 % der jährlichen Energiekosten einsparen.",
+                            "An intelligent system runs your home efficiently and noticeably reduces electricity and energy consumption. Depending on the building and how it is used, this can save up to around 20% of annual energy costs.",
+                            "نظام ذكي يدير منزلك بكفاءة ويخفّض استهلاك الكهرباء والطاقة بشكل ملموس، مما قد يحقق توفيراً يصل إلى نحو 20% من تكاليف الطاقة السنوية، بحسب طبيعة المبنى وأنماط الاستخدام."
+                        )}
+                    </p>
+                </div>
+
+                <div class="benefits-stat">
+                    <span class="stat-pre">${t("bis zu", "up to", "حتى")}</span>
+                    <strong>20%</strong>
+                    <span>${t("weniger Energiekosten pro Jahr*", "lower annual energy costs*", "أقل في تكاليف الطاقة سنوياً*")}</span>
+                </div>
+            </div>
+
+            <div class="benefits-grid">
+                ${points.map(([icon, title, text], i) => `
+                    <div class="benefit" style="--accent:${colors[i % colors.length]}">
+                        <div class="feature-icon">${svg(icon)}</div>
+                        <h3>${title}</h3>
+                        <p>${text}</p>
+                    </div>
+                `).join("")}
+            </div>
+
+            <p class="benefits-claim">
+                ${t(
+                    "Smart Home: Ihr Zuhause versteht Ihre Bedürfnisse, spart Energie und gibt Ihnen die volle Kontrolle.",
+                    "Smart Home: your home understands your needs, saves energy and puts you fully in control.",
+                    "المنزل الذكي: يفهم احتياجاتك، ويوفّر طاقتك، ويمنحك تحكّماً كاملاً."
+                )}
+            </p>
+
+            <p class="benefits-note">
+                ${t(
+                    "* Richtwert. Die tatsächliche Ersparnis hängt von Gebäude, Ausstattung und Nutzungsverhalten ab.",
+                    "* Guide value. Actual savings depend on the building, equipment and usage.",
+                    "* قيمة تقديرية؛ يعتمد التوفير الفعلي على المبنى والتجهيزات وأنماط الاستخدام."
+                )}
+            </p>
+
+        </section>
+    `;
+}
+
 function loxoneAppShowcase() {
 
     const points = [
@@ -2888,6 +3077,8 @@ function smartHomePage() {
                     "نصمم ونبرمج أنظمة المنازل الذكية وفق احتياجات المبنى وسكانه، ونجمع الإضاءة والمناخ والطاقة والوظائف الأخرى ضمن نظام متكامل."
                 )}
             </p>
+
+            ${smartHomeBenefits()}
 
             ${featureTiles(smartHomeServices())}
 
