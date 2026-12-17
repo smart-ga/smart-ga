@@ -1464,7 +1464,7 @@ footer {
 
 .benefits-head {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
     gap: 40px;
     align-items: center;
 }
@@ -1558,6 +1558,7 @@ footer {
 /* Animiertes 3D-Haus */
 
 .benefits-visual {
+    width: 100%;
     display: grid;
     justify-items: center;
     gap: 6px;
@@ -1569,8 +1570,9 @@ footer {
     --H: 96px;    /* Wandhöhe */
     --R: 52px;    /* Dachhöhe */
     position: relative;
-    width: 400px;
-    height: 360px;
+    width: 100%;
+    max-width: 500px;
+    height: 380px;
     perspective: 1000px;
 }
 
@@ -1736,6 +1738,18 @@ footer {
     to   { transform: scale(1.6); opacity: 0; }
 }
 
+/* WebGL-Canvas ersetzt das CSS-Haus */
+.h3d-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    -webkit-mask-image: radial-gradient(ellipse 56% 54% at 50% 45%, #000 60%, transparent 100%);
+            mask-image: radial-gradient(ellipse 56% 54% at 50% 45%, #000 60%, transparent 100%);
+}
+.h3d.webgl-ready .h3d-scene { display: none; }
+
 /* Schwebende Labels */
 .h3d-chip {
     position: absolute;
@@ -1774,7 +1788,8 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .h3d { transform: scale(.8); margin: -40px -40px -30px; }
+    .h3d { height: 300px; }
+    .h3d:not(.webgl-ready) .h3d-scene { transform: scale(.8); }
 }
 
 /* Startseite: Einblicke */
@@ -2883,7 +2898,18 @@ function featureTiles(items, options = {}) {
     `;
 }
 
-/* Animiertes 3D-Haus (reines CSS, ohne externe Bibliotheken) */
+/* Realistisches 3D-Haus (WebGL/three.js, lokal gehostet unter vendor/three).
+   Wird nur geladen, wenn die Seite ein 3D-Haus enthält.
+   Ohne WebGL bleibt das CSS-Haus darunter als Ersatz sichtbar. */
+
+function loadHouse3d() {
+    if (!document.querySelector(".h3d")) return;
+    import("./js/house3d.js")
+        .then(m => m.mountAll())
+        .catch(() => {});
+}
+
+/* Animiertes 3D-Haus (reines CSS, Ersatz ohne WebGL) */
 
 function house3d() {
 
@@ -4489,6 +4515,8 @@ function render(scrollToTop = true) {
     activateCards();
 
     activateGallery();
+
+    loadHouse3d();
 
     closeMenu();
 
