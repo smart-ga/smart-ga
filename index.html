@@ -4074,38 +4074,12 @@ const CERT = {
 
 function helpSection() {
 
-    // Problem und Lösung in einem Satz – kein doppelter Text
-    const items = [
-        ["energy",
-            t("„Unsere Energiekosten sind zu hoch.“", "“Our energy bills are too high.”", "«فواتير الطاقة لدينا مرتفعة جداً.»"),
-            t("Heizung, Licht und Beschattung regeln sich automatisch – nur dann, wenn sie gebraucht werden.", "Heating, lighting and shading run automatically – only when they are needed.", "تعمل التدفئة والإضاءة والتظليل تلقائياً – فقط عند الحاجة.")],
-        ["screen",
-            t("„Ich will alles einfach bedienen.“", "“I want everything to be easy to control.”", "«أريد التحكم بكل شيء بسهولة.»"),
-            t("Eine App für das ganze Haus – zu Hause und unterwegs.", "One app for the whole house – at home and on the go.", "تطبيق واحد للمنزل كله – في البيت وخارجه.")],
-        ["shield",
-            t("„Ist zu Hause alles in Ordnung?“", "“Is everything OK at home?”", "«هل كل شيء على ما يرام في المنزل؟»"),
-            t("Alarm, Kameras und Zutritt melden sich, wenn etwas passiert – sonst nicht.", "Alarm, cameras and access control alert you when something happens – and stay quiet otherwise.", "ينبهك الإنذار والكاميرات ونظام الدخول عند حدوث شيء – وإلا فلا إزعاج.")]
-    ];
-
     return `
         <section class="section">
             <div class="wrap">
-
-                <div class="eyebrow">${t("WOBEI ICH HELFE", "HOW I HELP", "كيف أساعدك")}</div>
-                <h2>${t("Sie sagen, was Sie stört. Ich sorge dafür, dass es funktioniert.", "You tell me what bothers you. I make it work.", "أخبرني بما يزعجك، وأنا أجعله يعمل.")}</h2>
-
-                <div class="help-grid">
-                    ${items.map(([icon, quote, answer]) => `
-                        <article class="help-card">
-                            <span class="help-icon">${svg(icon)}</span>
-                            <p class="help-quote">${quote}</p>
-                            <p>${answer}</p>
-                        </article>
-                    `).join("")}
-                </div>
-
+                <div class="eyebrow">${t("LEISTUNGEN", "SERVICES", "الخدمات")}</div>
+                <h2>${t("Unsere Leistungsbereiche", "Our Services", "مجالات عملنا")}</h2>
                 ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
-
             </div>
         </section>
     `;
