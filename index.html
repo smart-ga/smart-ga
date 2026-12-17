@@ -1021,6 +1021,11 @@ footer {
     letter-spacing: .12em;
 }
 
+.media-item .yt-thumb {
+    position: absolute;
+    inset: 0;
+}
+
 .loxone-videos {
     margin-top: 60px;
     padding-top: 40px;
@@ -2885,9 +2890,14 @@ function mediaThumb(item) {
     if (item.type === "youtube") {
         // Kein automatisches Vorschaubild von YouTube (Datenschutz):
         // eigenes Vorschaubild über "poster" angeben.
-        return item.poster
-            ? `<img src="${escapeAttr(item.poster)}" alt="${title}" loading="lazy">`
-            : `<div class="yt-placeholder"><span>LOXONE · YOUTUBE</span></div>`;
+        // Vorschaubild lokal hosten (Datenschutz): media/yt-<ID>.jpg
+        // Fehlt die Datei, bleibt die grüne Kachel sichtbar.
+        const local = item.poster || `media/yt-${encodeURIComponent(item.src)}.jpg`;
+        return `
+            <div class="yt-placeholder"><span>LOXONE · YOUTUBE</span></div>
+            <img class="yt-thumb" src="${escapeAttr(local)}" alt="${title}"
+                loading="lazy" onerror="this.remove()">
+        `;
     }
 
     return item.poster
