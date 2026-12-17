@@ -805,6 +805,247 @@ footer {
 }
 
 /* =========================================
+   SMART HOME – FOTO-KACHELN
+========================================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 290px;
+    gap: 18px;
+    margin: 35px 0 60px;
+}
+
+.feature-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 60%),
+        linear-gradient(160deg, #162131, #0b111a);
+    isolation: isolate;
+}
+
+.feature-hero {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.feature-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: .12;
+    z-index: -2;
+}
+
+.feature-fallback svg {
+    width: 55%;
+    height: 55%;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1;
+}
+
+.feature-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.feature-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(3,5,10,.05) 25%, rgba(3,5,10,.92) 100%);
+}
+
+.feature-body {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 22px;
+}
+
+.feature-hero .feature-body {
+    padding: 34px;
+}
+
+.feature-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent, #20f3d2) 85%, #000);
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+}
+
+.feature-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: #fff;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.feature-tile h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.feature-hero h3 {
+    font-size: clamp(26px, 3vw, 38px);
+}
+
+.feature-tile p {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #d7e0ea;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height .45s ease, opacity .35s ease;
+}
+
+.feature-hero p {
+    max-height: none;
+    opacity: 1;
+    max-width: 520px;
+    font-size: 15px;
+}
+
+.feature-tech {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(3,5,10,.45);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--text);
+}
+
+@media (hover:hover) {
+    .feature-tile:hover .feature-photo { transform: scale(1.06); }
+    .feature-tile:hover p { max-height: 140px; opacity: 1; }
+    .feature-tile:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+}
+
+@media (hover:none) {
+    .feature-tile p { max-height: none; opacity: 1; }
+}
+
+/* Loxone App */
+
+.app-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 50px;
+    align-items: center;
+    margin: 20px 0 60px;
+    padding: 40px;
+    border-radius: 24px;
+    border: 1px solid var(--line);
+    background:
+        radial-gradient(circle at 15% 50%, rgba(105,195,45,.18), transparent 55%),
+        linear-gradient(145deg, #101b2b, #080b11);
+}
+
+.app-visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.app-visual .feature-photo { z-index: 0; }
+
+.app-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #13261a, #0b111a);
+}
+
+.app-phone {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 46%;
+    aspect-ratio: 9 / 19;
+    padding: 34px 12px;
+    border-radius: 28px;
+    border: 2px solid rgba(255,255,255,.25);
+    background: #0b111a;
+    align-content: start;
+}
+
+.app-phone span {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    background: rgba(105,195,45,.25);
+    border: 1px solid rgba(105,195,45,.45);
+}
+
+.app-text h2 { margin-top: 6px; }
+
+.app-points {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 18px;
+}
+
+.app-points li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.app-points .feature-icon {
+    --accent: #3f8f2a;
+    flex: none;
+    margin: 0;
+}
+
+.app-points strong { color: var(--text); }
+
+.app-points p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+    .feature-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 260px; }
+    .app-showcase { grid-template-columns: 1fr; padding: 28px; gap: 30px; }
+    .app-visual { aspect-ratio: 16 / 11; }
+}
+
+@media (max-width: 600px) {
+    .feature-grid { grid-template-columns: 1fr; grid-auto-rows: 300px; }
+    .feature-hero { grid-column: span 1; grid-row: span 1; }
+    .feature-hero .feature-body { padding: 22px; }
+    .feature-hero p { font-size: 13.5px; }
+    .app-showcase { padding: 20px; }
+}
+
+/* =========================================
    GALERIE (FOTOS & VIDEOS)
 ========================================= */
 
@@ -2091,6 +2332,103 @@ function communicationTechnologies() {
    MODERNIZATION SECTIONS
 ========================================= */
 
+/* =========================================
+   SMART HOME – FOTO-KACHELN & LOXONE APP
+   -----------------------------------------
+   Fotos (Loxone Partner Downloads) ablegen unter:
+   media/loxone/<icon>.jpg  →  light, heat, shade, energy, shield,
+                               lock, camera, audio, screen
+   media/loxone/app.jpg     →  Loxone App (Smartphone/Tablet)
+   Fehlt ein Foto, erscheint automatisch ein Farbverlauf mit Icon.
+========================================= */
+
+function featurePhoto(name, alt) {
+    return `<img class="feature-photo" src="media/loxone/${name}.jpg"
+        alt="${escapeAttr(alt)}" loading="lazy" onerror="this.remove()">`;
+}
+
+function featureTiles(items) {
+
+    return `
+        <div class="feature-grid">
+            ${items.map((item, index) => `
+                <article class="feature-tile ${index === 0 ? "feature-hero" : ""}"
+                    style="--accent:${colors[index % colors.length]}">
+
+                    <div class="feature-fallback">${svg(item.icon)}</div>
+                    ${featurePhoto(item.icon, item.title)}
+                    <div class="feature-shade"></div>
+
+                    <div class="feature-body">
+                        <div class="feature-icon">${svg(item.icon)}</div>
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                        ${item.tech ? `<span class="feature-tech">${item.tech}</span>` : ""}
+                    </div>
+
+                </article>
+            `).join("")}
+        </div>
+    `;
+}
+
+function loxoneAppShowcase() {
+
+    const points = [
+        ["screen", t("Alles in einer App", "Everything in one app", "كل شيء في تطبيق واحد"),
+            t("Licht, Klima, Beschattung, Musik und Sicherheit übersichtlich auf Smartphone, Tablet und PC.",
+              "Lighting, climate, shading, music and security at a glance on smartphone, tablet and PC.",
+              "الإضاءة والمناخ والتظليل والموسيقى والأمان بنظرة واحدة على الهاتف والجهاز اللوحي والحاسوب.")],
+        ["cloud", t("Sicherer Fernzugriff", "Secure remote access", "وصول آمن عن بُعد"),
+            t("Von unterwegs prüfen und steuern, ohne dass das Haus von der Cloud abhängig ist.",
+              "Check and control on the go, without the house depending on the cloud.",
+              "تحقق وتحكم من أي مكان دون أن يعتمد المنزل على السحابة.")],
+        ["shield", t("Benachrichtigungen", "Notifications", "الإشعارات"),
+            t("Push-Meldungen bei Alarm, Klingel, Wasser oder offenen Fenstern.",
+              "Push notifications for alarms, doorbell, water leaks or open windows.",
+              "إشعارات فورية عند الإنذار أو جرس الباب أو تسرب المياه أو النوافذ المفتوحة.")],
+        ["design", t("Individuell eingerichtet", "Set up for you", "مُعدّ حسب احتياجك"),
+            t("Wir richten Räume, Szenen und Favoriten passend zu Ihrem Alltag ein.",
+              "We set up rooms, scenes and favourites to match your daily routine.",
+              "نُعد الغرف والمشاهد والمفضلات بما يناسب حياتك اليومية.")]
+    ];
+
+    return `
+        <section class="app-showcase">
+
+            <div class="app-visual">
+                <div class="app-fallback">
+                    <div class="app-phone">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                ${featurePhoto("app", "Loxone App")}
+            </div>
+
+            <div class="app-text">
+                <div class="eyebrow">LOXONE APP</div>
+                <h2>${t("Ihr Zuhause in einer App", "Your home in one app", "منزلك في تطبيق واحد")}</h2>
+                <p class="intro">
+                    ${t(
+                        "Meistens läuft Ihr Smart Home ganz von selbst. Wenn Sie eingreifen möchten, haben Sie mit der Loxone App alles im Griff.",
+                        "Most of the time your smart home runs on its own. When you want to step in, the Loxone App puts everything at your fingertips.",
+                        "في معظم الأوقات يعمل منزلك الذكي تلقائياً، وعندما ترغب بالتدخل يمنحك تطبيق Loxone تحكماً كاملاً."
+                    )}
+                </p>
+                <ul class="app-points">
+                    ${points.map(([icon, title, text]) => `
+                        <li>
+                            <div class="feature-icon">${svg(icon)}</div>
+                            <div><strong>${title}</strong><p>${text}</p></div>
+                        </li>
+                    `).join("")}
+                </ul>
+            </div>
+
+        </section>
+    `;
+}
+
 function smartHomeApplications() {
 
     return `
@@ -2367,7 +2705,9 @@ function smartHomePage() {
                 )}
             </p>
 
-            ${cards(smartHomeServices())}
+            ${featureTiles(smartHomeServices())}
+
+            ${loxoneAppShowcase()}
 
             ${smartHomeApplications()}
 
