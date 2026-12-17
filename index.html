@@ -2383,9 +2383,45 @@ function communicationTechnologies() {
    Fehlt ein Foto, erscheint automatisch ein Farbverlauf mit Icon.
 ========================================= */
 
+/* Kostenlose Stockfotos (Pexels-Lizenz: frei nutzbar, keine Namensnennung nötig).
+   Werden nur verwendet, solange kein eigenes Foto unter media/<ordner>/<name>.jpg liegt.
+   Quelle: https://www.pexels.com/photo/<ID>/ */
+
+const STOCK_PHOTOS = {
+    engineering: {
+        design:  33706880,   // Schaltanlage / Schaltschrankreihe
+        code:    18471532,   // SPS-Arbeitsplatz mit PC
+        network: 36564992,   // Verdrahtung, Klemmen, Steckverbinder
+        screen:  18471537,   // Anlagen mit HMI-Touchpanels
+        test:    21812146    // Techniker am Schaltschrank (Inbetriebnahme)
+    },
+    bereiche: {
+        home:    23916869,   // Modernes Wohnzimmer mit Lichtstimmung
+        factory: 34207359    // Industrieroboter / Fertigung
+    }
+};
+
+function stockUrl(folder, name) {
+    const id = STOCK_PHOTOS[folder]?.[name];
+    return id
+        ? `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`
+        : "";
+}
+
+function photoFallback(img) {
+    const next = img.dataset.stock;
+    if (next) {
+        img.dataset.stock = "";
+        img.src = next;
+    } else {
+        img.remove();
+    }
+}
+
 function featurePhoto(name, alt, folder = "loxone") {
     return `<img class="feature-photo" src="media/${folder}/${name}.jpg"
-        alt="${escapeAttr(alt)}" loading="lazy" onerror="this.remove()">`;
+        data-stock="${stockUrl(folder, name)}"
+        alt="${escapeAttr(alt)}" loading="lazy" onerror="photoFallback(this)">`;
 }
 
 /* Fotos je Seite:
