@@ -945,6 +945,11 @@ h3 {
     .contact-form-block { grid-column: 1; grid-row: auto; margin-top: 30px; }
 }
 
+.skill-tags { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-tags li { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #d9fbf5;
+    background: rgba(32,243,210,.08); border: 1px solid rgba(32,243,210,.28); }
+@media (max-width: 980px) { .skill-tags { justify-content: center; } }
+
 /* =========================================
    HOME: MARKETING-ABSCHNITTE
 ========================================= */
@@ -4101,14 +4106,22 @@ function aboutSection() {
 
                 <div>
                     <div class="eyebrow">${t("WER HINTER SMART GA STEHT", "WHO IS BEHIND SMART GA", "من يقف وراء SMART GA")}</div>
-                    <h2>${t("Ein Ansprechpartner – von der Idee bis zur Übergabe", "One contact – from the first idea to handover", "شخص واحد تتعامل معه – من الفكرة حتى التسليم")}</h2>
+                    <h2>${t("Smarte Technik. Echte Erfahrung.", "Smart technology. Real experience.", "تقنية ذكية. خبرة حقيقية.")}</h2>
                     <p class="section-lead">
                         ${t(
-                            "Ich bin Mechatronik-Ingenieur (Master) und habe mehrere Jahre in der Gebäudeautomation gearbeitet, unter anderem bei Siemens. Mit SMART GA bringe ich diese Erfahrung direkt zu Ihnen: Ich höre zu, erkläre verständlich und bleibe auch nach dem Einzug für Sie da.",
-                            "I'm a mechatronics engineer (Master's) and have worked in building automation for several years, including at Siemens. With SMART GA I bring that experience directly to you: I listen, explain things clearly and stay there for you after you move in.",
-                            "أنا مهندس ميكاترونيكس (ماجستير) وعملت عدة سنوات في أتمتة المباني، منها لدى Siemens. ومع SMART GA أنقل هذه الخبرة إليك مباشرة: أستمع إليك، وأشرح بوضوح، وأبقى إلى جانبك حتى بعد الانتقال."
+                            "SMART GA verbindet fundiertes Ingenieurwissen mit Praxis aus Gebäudeautomation, Industrieautomatisierung und smarter Infrastruktur. Von der Planung über die Programmierung bis zur Inbetriebnahme entstehen Lösungen, die zuverlässig laufen, Energie sparen und sich einfach bedienen lassen – vom Einfamilienhaus bis zum Gewerbe- und Industriegebäude.",
+                            "SMART GA combines solid engineering know-how with hands-on experience in building automation, industrial automation and smart infrastructure. From design and programming to commissioning, we create solutions that run reliably, save energy and are easy to use – from family homes to commercial and industrial buildings.",
+                            "تجمع SMART GA بين المعرفة الهندسية المتينة والخبرة العملية في أتمتة المباني والأتمتة الصناعية والبنية التحتية الذكية. من التخطيط والبرمجة حتى التشغيل، نقدّم حلولاً تعمل بموثوقية وتوفّر الطاقة وسهلة الاستخدام – من المنازل العائلية حتى المباني التجارية والصناعية."
                         )}
                     </p>
+                    <ul class="skill-tags">
+                        <li>${t("Smart Home", "Smart home", "المنازل الذكية")}</li>
+                        <li>${t("Gebäudeautomation", "Building automation", "أتمتة المباني")}</li>
+                        <li>${t("Industrieautomation", "Industrial automation", "الأتمتة الصناعية")}</li>
+                        <li>${t("Smarte Infrastruktur", "Smart infrastructure", "البنية التحتية الذكية")}</li>
+                        <li>${t("IoT & Vernetzung", "IoT & connectivity", "إنترنت الأشياء والربط")}</li>
+                        <li>${t("Energiemanagement", "Energy management", "إدارة الطاقة")}</li>
+                    </ul>
                 </div>
 
                 <a class="cert-card" href="${CERT.pdf}" target="_blank" rel="noopener">
