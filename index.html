@@ -2805,7 +2805,7 @@ function smartHomePage() {
 
             ${smartHomeApplications()}
 
-            ${loxoneVideos()}
+            ${loxoneVideos({ youtube: false, tvButton: false })}
 
             ${projectButton()}
         `
@@ -3460,7 +3460,7 @@ const LOXONE_TV_TOPICS = [
     ["shade",  "Beschattung", "Shading",      "التظليل"]
 ];
 
-function loxoneTvTopics() {
+function loxoneTvTopics(showButton = true) {
 
     return `
         <div class="loxone-tv">
@@ -3477,9 +3477,10 @@ function loxoneTvTopics() {
                             "فيديوهات قصيرة من Loxone لكل مجال. يفتح loxone.tv في نافذة جديدة.")}
                     </p>
                 </div>
+                ${showButton ? `
                 <a class="btn" href="${LOXONE_TV_URL}" target="_blank" rel="noopener">
                     ${t("Loxone TV öffnen", "Open Loxone TV", "افتح Loxone TV")} ↗
-                </a>
+                </a>` : ""}
             </div>
             <div class="loxone-tv-grid">
                 ${LOXONE_TV_TOPICS.map(([icon, de, en, ar]) => `
@@ -3495,7 +3496,7 @@ function loxoneTvTopics() {
     `;
 }
 
-function loxoneVideos() {
+function loxoneVideos({ youtube = true, tvButton = true } = {}) {
 
     return `
         <div class="loxone-videos">
@@ -3508,11 +3509,12 @@ function loxoneVideos() {
                     "فيديوهات رسمية من Loxone تُظهر إمكانيات المنزل الذكي. وبصفتنا شريكاً لـ Loxone نتولى تصميم نظامك وبرمجته وتشغيله."
                 )}
             </p>
-            ${loxoneTvTopics()}
+            ${loxoneTvTopics(tvButton)}
 
+            ${youtube ? `
             <div class="gallery">
                 ${LOXONE_VIDEOS.map((item, i) => mediaCard(item, i, "loxone")).join("")}
-            </div>
+            </div>` : ""}
         </div>
     `;
 }
