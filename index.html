@@ -937,6 +937,124 @@ h3 {
 }
 
 /* =========================================
+   HOME: MARKETING-ABSCHNITTE
+========================================= */
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.hero-cta .btn { padding: 14px 18px; }
+.cert-frame img { aspect-ratio: 1075 / 973; height: auto; }
+.btn { display: inline-flex; align-items: center; gap: 8px; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.btn-ghost { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.18); }
+.btn-ghost:hover { background: rgba(255,255,255,.09); }
+
+.partner-pill {
+    display: inline-flex; align-items: center; gap: 12px;
+    margin-top: 22px; padding: 10px 16px 10px 10px;
+    border: 1px solid rgba(200,210,225,.35); border-radius: 14px;
+    background: linear-gradient(135deg, rgba(220,228,240,.10), rgba(140,150,170,.06));
+    color: var(--text); text-decoration: none;
+}
+.partner-pill:hover { border-color: rgba(220,230,245,.6); }
+.partner-pill strong { display: block; font-size: 13px; }
+.partner-pill small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.pill-medal {
+    width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    background: linear-gradient(145deg, #f4f6fa, #a9b2bf 55%, #e2e6ec);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), 0 4px 14px rgba(200,210,230,.25);
+}
+.pill-medal svg { width: 20px; height: 20px; fill: none; stroke: #39424f; stroke-width: 2.2; }
+
+.trust-strip { border-block: 1px solid var(--line); background: #070b12; }
+.trust-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; padding-block: 26px; }
+.trust-item { display: flex; align-items: center; gap: 12px; }
+.trust-item strong { display: block; font-size: 14px; }
+.trust-item small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.trust-icon { width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(32,243,210,.08); border: 1px solid rgba(32,243,210,.22); }
+.trust-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--cyan); stroke-width: 1.8; }
+
+.section-lead { max-width: 720px; color: var(--muted); font-size: 16px; line-height: 1.7; }
+
+.pain-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 28px; }
+.pain-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #0c1320; }
+.pain-card h3 { margin: 14px 0 8px; font-size: 16px; }
+.pain-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.pain-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(255,140,90,.09); border: 1px solid rgba(255,140,90,.25); }
+.pain-icon svg { width: 22px; height: 22px; fill: none; stroke: #ff9d6c; stroke-width: 1.8; }
+.pain-answer { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 16px 20px;
+    border-radius: 14px; background: rgba(32,243,210,.07); border: 1px solid rgba(32,243,210,.25); font-weight: 600; }
+.pain-answer svg { width: 26px; height: 26px; flex-shrink: 0; fill: none; stroke: var(--cyan); stroke-width: 2.4; }
+
+.cert-section { background: radial-gradient(ellipse at 20% 50%, rgba(190,200,220,.07), transparent 60%), var(--surface); }
+.cert-grid { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 56px; align-items: center; }
+.cert-frame { position: relative; display: block; padding: 14px; border-radius: 18px;
+    background: linear-gradient(145deg, #eef1f5, #b9c1cc); box-shadow: 0 30px 70px rgba(0,0,0,.5);
+    transform: perspective(1000px) rotateY(8deg) rotateX(2deg); transition: transform .4s ease; }
+html[dir="rtl"] .cert-frame { transform: perspective(1000px) rotateY(-8deg) rotateX(2deg); }
+.cert-frame:hover { transform: perspective(1000px) rotateY(0) scale(1.02); }
+.cert-frame img { display: block; width: 100%; border-radius: 8px; }
+.cert-seal { position: absolute; right: -18px; bottom: -18px; width: 96px; height: 96px; border-radius: 50%;
+    display: grid; place-items: center; align-content: center; gap: 2px; text-align: center;
+    background: linear-gradient(145deg, #fbfcfe, #9aa4b2 55%, #dfe4ea); color: #2d3540;
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,.55), inset 0 0 0 6px rgba(80,90,105,.25), 0 10px 26px rgba(0,0,0,.45); }
+html[dir="rtl"] .cert-seal { right: auto; left: -18px; }
+.cert-seal svg { width: 24px; height: 24px; fill: none; stroke: #2d3540; stroke-width: 2.2; }
+.cert-seal b { font-size: 10px; letter-spacing: .08em; line-height: 1.15; }
+
+.check-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.check-list li { display: flex; gap: 10px; align-items: flex-start; color: #dbe4ee; }
+.check-list svg { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: var(--cyan); stroke-width: 2.6; margin-top: 2px; }
+
+.process { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; counter-reset: s; }
+.process-step { position: relative; padding: 24px 22px; border-radius: 16px; border: 1px solid var(--line); background: #0c1320; }
+.process-step:not(:last-child)::after { content: ""; position: absolute; top: 44px; inset-inline-end: -16px; width: 16px; height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+.step-no { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800;
+    background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #031018; }
+.process-step h3 { margin: 16px 0 8px; font-size: 16px; }
+.process-step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.faq-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 48px; align-items: start; }
+.faq { display: grid; gap: 10px; }
+.faq-item { border: 1px solid var(--line); border-radius: 14px; background: #0c1320; }
+.faq-item[open] { border-color: rgba(32,243,210,.3); }
+.faq-item summary { list-style: none; cursor: pointer; padding: 18px 20px; font-weight: 600;
+    display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-plus { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+.faq-plus::before, .faq-plus::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; background: var(--cyan); transition: transform .2s; }
+.faq-plus::after { transform: rotate(90deg); }
+.faq-item[open] .faq-plus::after { transform: rotate(0); }
+.faq-item p { margin: 0; padding: 0 20px 18px; color: var(--muted); line-height: 1.7; }
+
+.lead-section { background: radial-gradient(ellipse at 80% 30%, rgba(75,140,255,.12), transparent 60%), var(--surface); }
+.lead-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; align-items: start; }
+.lead-form { display: grid; gap: 14px; padding: 28px; border-radius: 18px; border: 1px solid var(--line); background: #0d1625; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.lead-form label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+.lead-form input, .lead-form select, .lead-form textarea {
+    font: inherit; font-size: 15px; color: var(--text); background: #070c15;
+    border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 12px 14px; width: 100%; }
+.lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(32,243,210,.15); }
+.lead-form .btn { justify-content: center; border: 0; cursor: pointer; font-size: 15px; }
+.form-error { margin: 0; color: #ff8d8d; font-size: 13px; }
+.form-note { color: var(--muted); font-size: 12px; }
+
+@media (max-width: 980px) {
+    .trust-row, .pain-grid, .process { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .process-step::after { display: none; }
+    .cert-grid, .faq-wrap, .lead-grid { grid-template-columns: 1fr; gap: 36px; }
+    .cert-frame { max-width: 420px; }
+}
+@media (max-width: 560px) {
+    .trust-row, .pain-grid, .process, .form-row { grid-template-columns: 1fr; }
+    .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
+    .cert-seal { width: 76px; height: 76px; right: -8px; bottom: -12px; }
+}
+
+/* =========================================
    CONTACT
 ========================================= */
 
@@ -2521,6 +2639,15 @@ function t(de, en, ar) {
 
 const icons = {
 
+    check: `
+        <path d="M7 16.5l6 6L25 10"/>
+    `,
+
+    file: `
+        <path d="M9 4h10l6 6v18H9z"/>
+        <path d="M19 4v6h6M13 17h8M13 22h8"/>
+    `,
+
     moon: `
         <path d="M25 19.5A10 10 0 0 1 12.5 7a10 10 0 1 0 12.5 12.5z"/>
     `,
@@ -3859,23 +3986,31 @@ function homePage() {
 
                     <p class="lead">
                         ${t(
-                            "Smart Home für private Bauherren. Engineering, Programmierung und Systemintegration für Unternehmen.",
-                            "Smart homes for private clients. Engineering, programming and system integration for businesses.",
-                            "حلول المنازل الذكية للأفراد وخدمات الهندسة والبرمجة وتكامل الأنظمة للشركات."
+                            "Mehr Komfort, mehr Sicherheit und bis zu rund 20 % weniger Energiekosten: Wir planen, programmieren und betreuen Ihr Smart Home und Ihre Gebäudeautomation – aus einer Hand.",
+                            "More comfort, more security and up to around 20% lower energy costs: we design, program and support your smart home and building automation – all from one source.",
+                            "راحة أكبر وأمان أعلى وتوفير يصل إلى نحو 20% من تكاليف الطاقة: نخطط ونبرمج وندعم منزلك الذكي وأتمتة مبناك – من جهة واحدة."
                         )}
                     </p>
 
-                    <div class="company-status">
-
-                        <span class="status-dot"></span>
-
-                        ${t(
-                            "SMART GA befindet sich derzeit in Gründung.",
-                            "SMART GA is currently being established.",
-                            "شركة SMART GA قيد التأسيس حالياً."
-                        )}
-
+                    <div class="hero-cta">
+                        <a href="#kontakt" class="btn">
+                            ${t("Kostenlose Beratung", "Free consultation", "استشارة مجانية")} ↗
+                        </a>
+                        <a href="#smart-home" class="btn btn-ghost">
+                            ${svg("home")} ${t("Für Bauherren", "For homeowners", "لأصحاب المنازل")}
+                        </a>
+                        <a href="#engineering" class="btn btn-ghost">
+                            ${svg("chip")} ${t("Für Unternehmen", "For businesses", "للشركات")}
+                        </a>
                     </div>
+
+                    <a href="#zertifikat" class="partner-pill" data-scroll="zertifikat">
+                        <span class="pill-medal" aria-hidden="true">${svg("shield")}</span>
+                        <span>
+                            <strong>${t("Zertifizierter Loxone Silver Partner", "Certified Loxone Silver Partner", "شريك لوكسون الفضي المعتمد")}</strong>
+                            <small>${t("Planung · Konfiguration · Installation", "Design · Configuration · Installation", "تخطيط · إعداد · تركيب")}</small>
+                        </span>
+                    </a>
 
                 </div>
 
@@ -3885,31 +4020,331 @@ function homePage() {
 
         </header>
 
+        ${trustStrip()}
+
+        ${problemSection()}
+
         <section class="section">
 
             <div class="wrap">
 
                 <div class="eyebrow">
-                    ${t("LEISTUNGEN", "SERVICES", "الخدمات")}
+                    ${t("IHRE LÖSUNG", "YOUR SOLUTION", "الحل المناسب لك")}
                 </div>
 
                 <h2>
                     ${t(
-                        "Unsere Leistungsbereiche",
-                        "Our Services",
-                        "مجالات عملنا"
+                        "Zwei Wege – ein Partner",
+                        "Two paths – one partner",
+                        "طريقان – شريك واحد"
                     )}
                 </h2>
 
-                ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
+                <p class="section-lead">
+                    ${t(
+                        "Für private Bauherren setzen wir auf Loxone. Für Unternehmen arbeiten wir herstellerunabhängig mit offenen Systemen (z. B. Siemens, SPS, DDC, KNX, BACnet, Modbus).",
+                        "For homeowners we rely on Loxone. For businesses we work vendor-independently with open systems (e.g. Siemens, PLC, DDC, KNX, BACnet, Modbus).",
+                        "لأصحاب المنازل نعتمد على لوكسون، وللشركات نعمل بأنظمة مفتوحة ومستقلة عن المصنّع (مثل Siemens وPLC وDDC وKNX وBACnet وModbus)."
+                    )}
+                </p>
 
-                ${projectButton()}
+                ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
 
             </div>
 
         </section>
 
+        ${certificateSection()}
+
+        ${processSection()}
+
         ${galleryTeaser()}
+
+        ${faqSection()}
+
+        ${leadSection()}
+    `;
+}
+
+/* =========================================
+   HOME: MARKETING-BAUSTEINE
+   Reihenfolge: Versprechen → Vertrauen → Problem → Lösung →
+   Nachweis → Ablauf → Beispiele → Fragen → Anfrage
+========================================= */
+
+const CERT = {
+    img: "media/loxone/silver-zertifikat.jpg",
+    preview: "media/loxone/silver-zertifikat-vorschau.jpg",
+    pdf: "media/loxone/smart-ga-loxone-silver-partner-zertifikat.pdf"
+};
+
+function trustStrip() {
+
+    const items = [
+        ["shield", t("Loxone Silver Partner", "Loxone Silver Partner", "شريك لوكسون الفضي"),
+            t("zertifiziert seit 12/2026", "certified since 12/2026", "معتمد منذ 12/2026")],
+        ["chip", t("Erfahrung Gebäudeautomation", "Building automation experience", "خبرة في أتمتة المباني"),
+            t("u. a. bei Siemens", "incl. at Siemens", "منها لدى Siemens")],
+        ["design", t("Master Mechatronik", "MSc Mechatronics", "ماجستير ميكاترونيكس"),
+            t("Planung bis Inbetriebnahme", "design to commissioning", "من التخطيط حتى التشغيل")],
+        ["network", t("Alles aus einer Hand", "One single contact", "جهة واحدة لكل شيء"),
+            t("Beratung · Programmierung · Support", "advice · programming · support", "استشارة · برمجة · دعم")]
+    ];
+
+    return `
+        <section class="trust-strip" aria-label="${t("Warum SMART GA", "Why SMART GA", "لماذا SMART GA")}">
+            <div class="wrap trust-row">
+                ${items.map(([icon, title, sub]) => `
+                    <div class="trust-item">
+                        <span class="trust-icon">${svg(icon)}</span>
+                        <span><strong>${title}</strong><small>${sub}</small></span>
+                    </div>
+                `).join("")}
+            </div>
+        </section>
+    `;
+}
+
+function problemSection() {
+
+    const pains = [
+        ["energy", t("Hohe Energiekosten", "High energy bills", "فواتير طاقة مرتفعة"),
+            t("Heizung und Licht laufen, obwohl niemand im Raum ist.", "Heating and lights run while nobody is in the room.", "التدفئة والإضاءة تعمل رغم عدم وجود أحد في الغرفة.")],
+        ["screen", t("Zu viele Apps & Schalter", "Too many apps and switches", "تطبيقات ومفاتيح كثيرة"),
+            t("Jedes Gerät hat ein eigenes System – nichts spricht miteinander.", "Every device has its own system – nothing talks to each other.", "لكل جهاز نظامه الخاص – ولا شيء يتواصل مع الآخر.")],
+        ["shield", t("Sorge um Sicherheit", "Worried about security", "قلق على الأمان"),
+            t("Ist zu Hause alles in Ordnung, wenn ich unterwegs bin?", "Is everything fine at home while I'm away?", "هل كل شيء على ما يرام في المنزل أثناء غيابي؟")],
+        ["code", t("Anlagen ohne Überblick", "Systems without overview", "أنظمة بلا رؤية شاملة"),
+            t("Unternehmen: veraltete Technik, fehlende Doku, kein klarer Ansprechpartner.", "Businesses: outdated technology, missing documentation, no clear contact.", "للشركات: تقنيات قديمة، توثيق ناقص، ولا جهة مسؤولة واضحة.")]
+    ];
+
+    return `
+        <section class="section pain-section">
+            <div class="wrap">
+                <div class="eyebrow">${t("KENNEN SIE DAS?", "SOUND FAMILIAR?", "هل يبدو هذا مألوفاً؟")}</div>
+                <h2>${t("Typische Probleme, die wir lösen", "Typical problems we solve", "مشكلات شائعة نحلّها")}</h2>
+                <div class="pain-grid">
+                    ${pains.map(([icon, title, text]) => `
+                        <article class="pain-card">
+                            <span class="pain-icon">${svg(icon)}</span>
+                            <h3>${title}</h3>
+                            <p>${text}</p>
+                        </article>
+                    `).join("")}
+                </div>
+                <p class="pain-answer">
+                    ${svg("check")}
+                    ${t(
+                        "Unsere Antwort: ein durchdachtes System, das alles verbindet, automatisch spart und sich einfach bedienen lässt.",
+                        "Our answer: one well-planned system that connects everything, saves automatically and is easy to use.",
+                        "حلّنا: نظام واحد مدروس يربط كل شيء ويوفّر تلقائياً وسهل الاستخدام."
+                    )}
+                </p>
+            </div>
+        </section>
+    `;
+}
+
+function certificateSection() {
+
+    return `
+        <section class="section cert-section" id="zertifikat">
+            <div class="wrap cert-grid">
+
+                <a class="cert-frame" href="${CERT.pdf}" target="_blank" rel="noopener"
+                   aria-label="${t("Zertifikat als PDF öffnen", "Open certificate as PDF", "فتح الشهادة بصيغة PDF")}">
+                    <img src="${CERT.preview}" alt="${t("Zertifikat Loxone Silver Partner – SMART GA", "Certificate Loxone Silver Partner – SMART GA", "شهادة شريك لوكسون الفضي – SMART GA")}" width="1075" height="973" decoding="async">
+                    <span class="cert-seal">${svg("shield")}<b>SILVER<br>PARTNER</b></span>
+                </a>
+
+                <div>
+                    <div class="eyebrow">${t("GEPRÜFTE QUALITÄT", "VERIFIED QUALITY", "جودة معتمدة")}</div>
+                    <h2>${t("Zertifizierter Loxone Silver Partner", "Certified Loxone Silver Partner", "شريك لوكسون الفضي المعتمد")}</h2>
+                    <p class="section-lead">
+                        ${t(
+                            "Loxone Electronics hat SMART GA nach dem Qualification Training als Silver Partner zertifiziert – für Planung, Konfiguration, Installation und Verkauf im Bereich der Gebäudeautomatisierung.",
+                            "After completing the Qualification Training, Loxone Electronics certified SMART GA as a Silver Partner – for design, configuration, installation and sales in building automation.",
+                            "بعد إتمام برنامج التدريب التأهيلي، اعتمدت Loxone Electronics شركة SMART GA شريكاً فضياً في تخطيط أنظمة أتمتة المباني وإعدادها وتركيبها وبيعها."
+                        )}
+                    </p>
+                    <ul class="check-list">
+                        <li>${svg("check")}${t("Originale Loxone-Komponenten und Herstellergarantie", "Genuine Loxone components and manufacturer warranty", "مكوّنات لوكسون أصلية مع ضمان الشركة المصنّعة")}</li>
+                        <li>${svg("check")}${t("Geschulte Planung und Programmierung nach Loxone-Standard", "Trained design and programming to Loxone standards", "تخطيط وبرمجة وفق معايير لوكسون")}</li>
+                        <li>${svg("check")}${t("Direkter Draht zu Loxone bei Support und Updates", "Direct line to Loxone for support and updates", "تواصل مباشر مع لوكسون للدعم والتحديثات")}</li>
+                    </ul>
+                    <div class="hero-cta">
+                        <a href="${CERT.pdf}" target="_blank" rel="noopener" class="btn btn-ghost">
+                            ${svg("file")} ${t("Zertifikat ansehen (PDF)", "View certificate (PDF)", "عرض الشهادة (PDF)")}
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    `;
+}
+
+function processSection() {
+
+    const steps = [
+        [t("Kostenlose Erstberatung", "Free first consultation", "استشارة أولى مجانية"),
+            t("Wir hören zu: Gebäude, Wünsche, Budget – telefonisch oder vor Ort.", "We listen: building, wishes, budget – by phone or on site.", "نستمع إليك: المبنى والرغبات والميزانية – هاتفياً أو في الموقع.")],
+        [t("Planung & Angebot", "Design & quote", "التخطيط والعرض"),
+            t("Sie erhalten ein klares Konzept und ein transparentes Angebot.", "You receive a clear concept and a transparent quote.", "تحصل على مفهوم واضح وعرض سعر شفاف.")],
+        [t("Installation & Programmierung", "Installation & programming", "التركيب والبرمجة"),
+            t("Wir setzen um, programmieren und testen jede Funktion.", "We implement, program and test every function.", "ننفّذ ونبرمج ونختبر كل وظيفة.")],
+        [t("Übergabe & Betreuung", "Handover & support", "التسليم والدعم"),
+            t("Einweisung, Dokumentation und Support – auch nach dem Einzug.", "Training, documentation and support – also after you move in.", "تدريب وتوثيق ودعم – حتى بعد الانتقال.")]
+    ];
+
+    return `
+        <section class="section process-section">
+            <div class="wrap">
+                <div class="eyebrow">${t("SO EINFACH GEHT'S", "HOW IT WORKS", "كيف نعمل")}</div>
+                <h2>${t("In 4 Schritten zum smarten Gebäude", "4 steps to a smart building", "4 خطوات نحو مبنى ذكي")}</h2>
+                <ol class="process">
+                    ${steps.map(([title, text], i) => `
+                        <li class="process-step">
+                            <span class="step-no">${i + 1}</span>
+                            <h3>${title}</h3>
+                            <p>${text}</p>
+                        </li>
+                    `).join("")}
+                </ol>
+            </div>
+        </section>
+    `;
+}
+
+function faqSection() {
+
+    const faq = [
+        [t("Was kostet ein Smart Home?", "How much does a smart home cost?", "كم تكلفة المنزل الذكي؟"),
+            t("Das hängt von Größe und gewünschten Funktionen ab. Nach der kostenlosen Erstberatung erhalten Sie ein transparentes Angebot – ohne versteckte Kosten.",
+              "It depends on size and the functions you want. After the free first consultation you receive a transparent quote – no hidden costs.",
+              "يعتمد ذلك على حجم المبنى والوظائف المطلوبة. بعد الاستشارة الأولى المجانية تحصل على عرض سعر شفاف دون تكاليف خفية.")],
+        [t("Geht das auch im Bestand oder Altbau?", "Does it work in existing buildings?", "هل يمكن تطبيقه في المباني القائمة؟"),
+            t("Ja. Neben dem Neubau rüsten wir auch bestehende Gebäude nach – z. B. mit Loxone Funk-Komponenten (Air), ganz ohne Stemmarbeiten.",
+              "Yes. Besides new builds we also retrofit existing buildings – e.g. with Loxone wireless components (Air), without chiselling walls.",
+              "نعم. إلى جانب المباني الجديدة نحدّث المباني القائمة أيضاً – مثلاً بمكوّنات لوكسون اللاسلكية (Air) دون تكسير الجدران.")],
+        [t("Funktioniert alles auch ohne Internet?", "Does it work without internet?", "هل يعمل النظام دون إنترنت؟"),
+            t("Ja. Der Loxone Miniserver arbeitet lokal in Ihrem Gebäude. Das Internet brauchen Sie nur für den Fernzugriff per App.",
+              "Yes. The Loxone Miniserver runs locally in your building. Internet is only needed for remote access via the app.",
+              "نعم. يعمل Loxone Miniserver محلياً داخل مبناك، ولا تحتاج الإنترنت إلا للتحكم عن بُعد عبر التطبيق.")],
+        [t("Arbeiten Sie nur mit Loxone?", "Do you only work with Loxone?", "هل تعملون مع لوكسون فقط؟"),
+            t("Im privaten Smart Home ja. Für Unternehmen arbeiten wir herstellerunabhängig – z. B. mit Siemens, SPS, DDC, KNX, BACnet und Modbus.",
+              "For private smart homes, yes. For businesses we work vendor-independently – e.g. with Siemens, PLC, DDC, KNX, BACnet and Modbus.",
+              "في المنازل الذكية الخاصة نعم. أما للشركات فنعمل بشكل مستقل عن المصنّع – مثل Siemens وPLC وDDC وKNX وBACnet وModbus.")],
+        [t("Wer hilft mir nach der Übergabe?", "Who helps me after handover?", "من يساعدني بعد التسليم؟"),
+            t("Wir. Sie bekommen eine Einweisung, eine Dokumentation und einen festen Ansprechpartner für Änderungen, Erweiterungen und Support.",
+              "We do. You get training, documentation and a fixed contact for changes, extensions and support.",
+              "نحن. تحصل على تدريب وتوثيق وجهة تواصل ثابتة للتعديلات والتوسعات والدعم.")],
+        [t("In welcher Region sind Sie tätig?", "Which region do you cover?", "في أي منطقة تعملون؟"),
+            t("Unser Sitz ist in Bregenz, Vorarlberg. Wir betreuen Projekte in Vorarlberg und Umgebung – Engineering-Leistungen auch überregional.",
+              "We are based in Bregenz, Vorarlberg, and handle projects in Vorarlberg and the surrounding area – engineering services also nationwide.",
+              "مقرّنا في بريغنز، فورآرلبرغ. ننفّذ المشاريع في فورآرلبرغ والمناطق المحيطة – وخدمات الهندسة على نطاق أوسع.")]
+    ];
+
+    return `
+        <section class="section faq-section">
+            <div class="wrap faq-wrap">
+                <div>
+                    <div class="eyebrow">${t("HÄUFIGE FRAGEN", "FAQ", "أسئلة شائعة")}</div>
+                    <h2>${t("Gut zu wissen", "Good to know", "من المفيد معرفته")}</h2>
+                    <p class="section-lead">${t("Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.", "Your question isn't here? Just give us a call.", "سؤالك غير موجود؟ اتصل بنا.")}</p>
+                    <a href="tel:+436764749969" class="btn btn-ghost" dir="ltr">+43 676 4749969</a>
+                </div>
+                <div class="faq">
+                    ${faq.map(([q, a], i) => `
+                        <details class="faq-item" ${i === 0 ? "open" : ""}>
+                            <summary>${q}<span class="faq-plus" aria-hidden="true"></span></summary>
+                            <p>${a}</p>
+                        </details>
+                    `).join("")}
+                </div>
+            </div>
+        </section>
+    `;
+}
+
+function leadForm() {
+
+    return `
+        <form class="lead-form" novalidate>
+            <div class="form-row">
+                <label>${t("Name", "Name", "الاسم")} *
+                    <input name="name" autocomplete="name" required>
+                </label>
+                <label>${t("Telefon oder E-Mail", "Phone or email", "الهاتف أو البريد")} *
+                    <input name="contact" autocomplete="email" required>
+                </label>
+            </div>
+            <label>${t("Projektart", "Project type", "نوع المشروع")}
+                <select name="type">
+                    <option>${t("Smart Home – Neubau", "Smart home – new build", "منزل ذكي – بناء جديد")}</option>
+                    <option>${t("Smart Home – Nachrüstung", "Smart home – retrofit", "منزل ذكي – تحديث مبنى قائم")}</option>
+                    <option>${t("Gebäudeautomation für Unternehmen", "Building automation for business", "أتمتة مبانٍ للشركات")}</option>
+                    <option>${t("Engineering / Programmierung", "Engineering / programming", "هندسة / برمجة")}</option>
+                </select>
+            </label>
+            <label>${t("Kurz zu Ihrem Vorhaben", "Briefly about your project", "نبذة عن مشروعك")}
+                <textarea name="msg" rows="4"></textarea>
+            </label>
+            <p class="form-error" hidden>${t("Bitte Name und Telefon oder E-Mail angeben.", "Please enter your name and phone or email.", "يرجى إدخال الاسم والهاتف أو البريد الإلكتروني.")}</p>
+            <button type="submit" class="btn">${t("Anfrage senden", "Send request", "إرسال الطلب")} ↗</button>
+            <small class="form-note">${t("Öffnet Ihr E-Mail-Programm mit der fertigen Anfrage an office@smart-ga.at.", "Opens your email app with the request to office@smart-ga.at ready to send.", "يفتح تطبيق البريد لديك مع الطلب جاهزاً للإرسال إلى office@smart-ga.at.")}</small>
+        </form>
+    `;
+}
+
+function activateLeadForms() {
+
+    document.querySelectorAll(".lead-form").forEach(form => {
+        if (form.dataset.ready) return;
+        form.dataset.ready = "1";
+        const err = form.querySelector(".form-error");
+        form.addEventListener("input", () => { err.hidden = true; });
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            const f = Object.fromEntries(new FormData(form));
+            if (!f.name.trim() || !f.contact.trim()) { err.hidden = false; return; }
+            const body = `Name: ${f.name}\nKontakt: ${f.contact}\nProjektart: ${f.type}\n\n${f.msg || ""}`;
+            location.href = "mailto:office@smart-ga.at?subject=" + encodeURIComponent("Projektanfrage SMART GA – " + f.type)
+                + "&body=" + encodeURIComponent(body);
+        });
+    });
+
+    // "Zertifikat"-Pille im Hero: sanft zum Abschnitt scrollen statt Route zu wechseln
+    document.querySelectorAll("[data-scroll]").forEach(a => {
+        a.onclick = e => {
+            const el = document.getElementById(a.dataset.scroll);
+            if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+        };
+    });
+}
+
+function leadSection() {
+
+    return `
+        <section class="section lead-section">
+            <div class="wrap lead-grid">
+                <div>
+                    <div class="eyebrow">${t("JETZT STARTEN", "GET STARTED", "ابدأ الآن")}</div>
+                    <h2>${t("Kostenlose Erstberatung sichern", "Book your free first consultation", "احجز استشارتك الأولى المجانية")}</h2>
+                    <p class="section-lead">${t(
+                        "Erzählen Sie uns kurz von Ihrem Projekt. Wir melden uns innerhalb von 24 Stunden (werktags) bei Ihnen.",
+                        "Tell us briefly about your project. We get back to you within 24 hours (working days).",
+                        "أخبرنا باختصار عن مشروعك، وسنتواصل معك خلال 24 ساعة (في أيام العمل)."
+                    )}</p>
+                    <ul class="check-list">
+                        <li>${svg("check")}${t("Unverbindlich und kostenlos", "Free and without obligation", "مجانية ودون أي التزام")}</li>
+                        <li>${svg("check")}${t("Persönlicher Ansprechpartner", "Personal contact person", "جهة تواصل شخصية")}</li>
+                        <li>${svg("check")}${t("Beratung auf Deutsch, Englisch und Arabisch", "Advice in German, English and Arabic", "استشارة بالألمانية والإنجليزية والعربية")}</li>
+                    </ul>
+                </div>
+                ${leadForm()}
+            </div>
+        </section>
     `;
 }
 
@@ -4408,6 +4843,16 @@ function contactPage() {
     ${t("Vorarlberg", "Vorarlberg", "فورآرلبرغ")},
     ${t("Österreich", "Austria", "النمسا")}
 </strong>
+
+                    </div>
+
+                    <div class="contact-item">
+
+                        <small>Loxone</small>
+
+                        <a href="${CERT.pdf}" target="_blank" rel="noopener">
+                            ${t("Zertifizierter Silver Partner", "Certified Silver Partner", "شريك فضي معتمد")} ↗
+                        </a>
 
                     </div>
 
@@ -5109,6 +5554,7 @@ function render(scrollToTop = true) {
 
     activateGallery();
     activateHeroVisual();
+    activateLeadForms();
 
     loadHouse3d();
 
