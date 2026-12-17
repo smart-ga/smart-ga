@@ -928,13 +928,52 @@ footer {
     display: inline-block;
     margin-top: 12px;
     padding: 5px 10px;
-    border-radius: 999px;
+    border-radius: 10px;
     border: 1px solid rgba(255,255,255,.18);
     background: rgba(3,5,10,.45);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: .04em;
     color: var(--text);
+}
+
+.feature-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 420px;
+}
+
+.feature-grid.two h3 {
+    font-size: clamp(26px, 3vw, 36px);
+}
+
+.feature-grid.two p {
+    max-height: none;
+    opacity: 1;
+    max-width: 520px;
+    font-size: 15px;
+}
+
+.feature-grid.two .feature-body {
+    padding: 34px;
+}
+
+.feature-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.feature-more {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.feature-tile .partner-logo {
+    display: block;
+    margin-top: 14px;
+    max-width: 120px;
 }
 
 @media (hover:hover) {
@@ -1038,7 +1077,9 @@ footer {
 }
 
 @media (max-width: 600px) {
-    .feature-grid { grid-template-columns: 1fr; grid-auto-rows: 300px; }
+    .feature-grid,
+    .feature-grid.two { grid-template-columns: 1fr; grid-auto-rows: 320px; }
+    .feature-grid.two .feature-body { padding: 22px; }
     .feature-hero { grid-column: span 1; grid-row: span 1; }
     .feature-hero .feature-body { padding: 22px; }
     .feature-hero p { font-size: 13.5px; }
@@ -2342,21 +2383,33 @@ function communicationTechnologies() {
    Fehlt ein Foto, erscheint automatisch ein Farbverlauf mit Icon.
 ========================================= */
 
-function featurePhoto(name, alt) {
-    return `<img class="feature-photo" src="media/loxone/${name}.jpg"
+function featurePhoto(name, alt, folder = "loxone") {
+    return `<img class="feature-photo" src="media/${folder}/${name}.jpg"
         alt="${escapeAttr(alt)}" loading="lazy" onerror="this.remove()">`;
 }
 
-function featureTiles(items) {
+/* Fotos je Seite:
+   Smart Home  → media/loxone/<icon>.jpg
+   Engineering → media/engineering/<icon>.jpg  (design, code, network, screen, test)
+   Startseite  → media/bereiche/<icon>.jpg     (home, factory) */
+
+function featureTiles(items, options = {}) {
+
+    const { folder = "loxone", hero = true, layout = "" } = options;
 
     return `
-        <div class="feature-grid">
-            ${items.map((item, index) => `
-                <article class="feature-tile ${index === 0 ? "feature-hero" : ""}"
+        <div class="feature-grid ${layout}">
+            ${items.map((item, index) => {
+
+                const tag = item.link ? "a" : "article";
+                const href = item.link ? `href="${item.link}"` : "";
+
+                return `
+                <${tag} ${href} class="feature-tile ${hero && index === 0 ? "feature-hero" : ""} ${item.link ? "feature-link" : ""}"
                     style="--accent:${colors[index % colors.length]}">
 
                     <div class="feature-fallback">${svg(item.icon)}</div>
-                    ${featurePhoto(item.icon, item.title)}
+                    ${featurePhoto(item.icon, item.title, folder)}
                     <div class="feature-shade"></div>
 
                     <div class="feature-body">
@@ -2364,10 +2417,15 @@ function featureTiles(items) {
                         <h3>${item.title}</h3>
                         <p>${item.description}</p>
                         ${item.tech ? `<span class="feature-tech">${item.tech}</span>` : ""}
+                        ${item.partner ? partnerLogo() : ""}
+                        ${item.link ? `
+                            <span class="feature-more">
+                                ${t("Leistungen ansehen", "Explore services", "عرض الخدمات")} ↗
+                            </span>` : ""}
                     </div>
 
-                </article>
-            `).join("")}
+                </${tag}>
+            `;}).join("")}
         </div>
     `;
 }
@@ -2645,7 +2703,7 @@ function homePage() {
                     )}
                 </h2>
 
-                ${cards(categories(), true)}
+                ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
 
                 ${projectButton()}
 
@@ -2669,7 +2727,7 @@ function servicesPage() {
 
         t("LEISTUNGEN", "SERVICES", "الخدمات"),
 
-        cards(categories(), true) + projectButton()
+        featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" }) + projectButton()
 
     );
 }
@@ -2745,7 +2803,7 @@ function engineeringPage() {
 
             </p>
 
-            ${cards(engineeringServices())}
+            ${featureTiles(engineeringServices(), { folder: "engineering" })}
 
             ${communicationTechnologies()}
 
