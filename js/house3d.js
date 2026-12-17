@@ -353,13 +353,14 @@ export function mount(container) {
     function frame(now) {
         if (!container.isConnected) { renderer.dispose(); return; }
         requestAnimationFrame(frame);
-        if (!visible && !reduce) return;
+        if (!visible) return;
 
-        const sec = reduce ? CYCLE * 0.62 : (now - start) / 1000;
+        // Tag-Nacht-Zyklus läuft immer; bei „Bewegung reduzieren" etwas langsamer
+        const sec = ((now - start) / 1000) * (reduce ? 0.6 : 1);
         const t = (sec / CYCLE + 0.12) % 1;
         applyTime(s, t);
 
-        const ang = reduce ? 0.55 : 0.55 + Math.sin(sec * 0.12) * 0.55;  // Kamera schwenkt sanft
+        const ang = 0.55 + Math.sin(sec * 0.12) * (reduce ? 0.2 : 0.55);  // Kamera schwenkt sanft
         const r = camera.aspect < 1 ? 42 : 31;
         camera.position.set(target.x + Math.sin(ang) * r, 13, target.z + Math.cos(ang) * r);
         camera.lookAt(target);
