@@ -1010,7 +1010,14 @@ footer {
     isolation: isolate;
 }
 
-.app-visual .feature-photo { z-index: 0; }
+.app-visual .feature-photo {
+    z-index: 0;
+    object-fit: contain;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(105,195,45,.25), transparent 65%),
+        linear-gradient(160deg, #13261a, #0b111a);
+}
 
 .app-fallback {
     position: absolute;
@@ -2399,7 +2406,7 @@ const STOCK_PHOTOS = {
         camera: "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-intercom-woman.jpg",
         audio:  "https://loxone-website-prod.nbg1.your-objectstorage.com/uploads/sites/2/2026/03/Audio_Header-scaled.jpg",
         screen: "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/07/PH-TPD-Wohnzimmer-Audio-scaled.jpg",
-        app:    "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/mu-iphone-hand-apps.png"
+        app:    "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/mu-loxone-app-favourites.png"
     },
     engineering: {
         design:  33706880,   // Schaltanlage / Schaltschrankreihe
