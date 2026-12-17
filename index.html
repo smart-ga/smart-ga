@@ -2388,6 +2388,19 @@ function communicationTechnologies() {
    Quelle: https://www.pexels.com/photo/<ID>/ */
 
 const STOCK_PHOTOS = {
+    // Offizielle Loxone-Fotos (SMART GA ist Loxone Partner)
+    loxone: {
+        light:  "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/PH-lighting-scene-1.jpg",
+        heat:   "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-gesundes-raumklima.jpg",
+        shade:  "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-beschattung-smart-home.jpg",
+        energy: "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-energiemanagement-zuhause.jpg",
+        shield: "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-sicherheit-gebauede-reagiert.jpg",
+        lock:   "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-nfc-code-touch-woman.jpg",
+        camera: "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/ph-intercom-woman.jpg",
+        audio:  "https://loxone-website-prod.nbg1.your-objectstorage.com/uploads/sites/2/2026/03/Audio_Header-scaled.jpg",
+        screen: "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/07/PH-TPD-Wohnzimmer-Audio-scaled.jpg",
+        app:    "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/mu-iphone-hand-apps.png"
+    },
     engineering: {
         design:  33706880,   // Schaltanlage / Schaltschrankreihe
         code:    18471532,   // SPS-Arbeitsplatz mit PC
@@ -2396,16 +2409,16 @@ const STOCK_PHOTOS = {
         test:    21812146    // Techniker am Schaltschrank (Inbetriebnahme)
     },
     bereiche: {
-        home:    7045941,    // Modernes Wohnzimmer am Abend
+        home:    "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/loxone-smart-home-neubau.jpg",   // Loxone Smart Home
         chip:    34207359    // Industrieroboter / Fertigung
     }
 };
 
 function stockUrl(folder, name) {
     const id = STOCK_PHOTOS[folder]?.[name];
-    return id
-        ? `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`
-        : "";
+    if (!id) return "";
+    if (typeof id === "string") return id;
+    return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
 }
 
 function photoFallback(img) {
