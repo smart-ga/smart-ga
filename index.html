@@ -445,6 +445,207 @@ h3 {
     50% { transform: translateY(-10px); }
 }
 
+/* ---------- Startseite: 3D-Variante ---------- */
+
+.v3d {
+    perspective: 1100px;
+    perspective-origin: 50% 40%;
+}
+
+.v3d-stage {
+    --rx: 14deg;
+    --ry: 0deg;
+    --sx: 50%;
+    --c: 110px;
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    will-change: transform;
+}
+
+.v3d-floor {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 620px; height: 620px;
+    margin: -310px 0 0 -310px;
+    transform: translateY(95px) rotateX(90deg);
+    background:
+        radial-gradient(circle, rgba(32,243,210,.16), transparent 60%),
+        repeating-radial-gradient(circle, rgba(75,140,255,.16) 0 1px, transparent 1px 38px);
+    -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+            mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.v3d-ring {
+    position: absolute;
+    left: 50%; top: 50%;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+.v3d-ring i {
+    position: absolute;
+    left: 50%; top: -4px;
+    width: 8px; height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan), 0 0 24px rgba(32,243,210,.6);
+}
+.v3d-ring i:nth-child(2) { top: auto; bottom: -4px; background: #8fb4ff; box-shadow: 0 0 12px #6f9bff; }
+.v3d-ring i:nth-child(3) { top: 50%; left: -4px; margin: -4px 0 0; background: #b08bff; box-shadow: 0 0 12px #9a6cff; }
+
+.v3d-ring.r1 { width: 400px; height: 400px; margin: -200px 0 0 -200px;
+    border: 1px solid rgba(32,243,210,.35);
+    animation: ringA 18s linear infinite; }
+.v3d-ring.r2 { width: 470px; height: 470px; margin: -235px 0 0 -235px;
+    border: 1px solid rgba(154,108,255,.28);
+    animation: ringB 26s linear infinite; }
+.v3d-ring.r3 { width: 300px; height: 300px; margin: -150px 0 0 -150px;
+    border: 1px dashed rgba(75,140,255,.5);
+    animation: ringC 14s linear infinite; }
+.v3d-ring.r4 { width: 340px; height: 340px; margin: -170px 0 0 -170px;
+    border: 1px solid rgba(75,140,255,.22);
+    animation: ringD 22s linear infinite; }
+
+@keyframes ringA { from { transform: rotateX(72deg) rotateZ(0); }   to { transform: rotateX(72deg) rotateZ(360deg); } }
+@keyframes ringB { from { transform: rotateX(64deg) rotateY(14deg) rotateZ(360deg); } to { transform: rotateX(64deg) rotateY(14deg) rotateZ(0); } }
+@keyframes ringC { from { transform: rotateY(68deg) rotateZ(0); }   to { transform: rotateY(68deg) rotateZ(360deg); } }
+@keyframes ringD { from { transform: rotateX(-58deg) rotateY(-30deg) rotateZ(0); } to { transform: rotateX(-58deg) rotateY(-30deg) rotateZ(-360deg); } }
+
+.v3d-glow {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 320px; height: 320px;
+    margin: -160px 0 0 -160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(60,130,255,.38), rgba(32,243,210,.08) 45%, transparent 70%);
+    animation: glowPulse 4s ease-in-out infinite;
+    pointer-events: none;
+}
+@keyframes glowPulse { 50% { transform: scale(1.12); opacity: .75; } }
+
+.v3d-core {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: var(--c); height: var(--c);
+    margin: calc(var(--c) / -2) 0 0 calc(var(--c) / -2);
+    transform-style: flat;          /* eigene 3D-Gruppe, Ringe schneiden das Logo nicht */
+    perspective: 700px;
+    animation: coreFloat 5s ease-in-out infinite;
+}
+@keyframes coreFloat { 50% { transform: translateY(-12px); } }
+
+.cube {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    animation: cubeTurn 12s cubic-bezier(.6,0,.4,1) infinite;
+}
+@keyframes cubeTurn {
+    0%, 100% { transform: rotateX(-6deg) rotateY(-32deg); }
+    50%      { transform: rotateX(4deg)  rotateY(32deg); }
+}
+
+/* dickes, abgerundetes Logo-Plättchen aus Schichten */
+.cube { --d: calc(var(--c) * .26); }
+
+.cube .f {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 26%;
+    color: #fff;
+    font-size: calc(var(--c) * .41);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+}
+.cube .front {
+    transform: translateZ(calc(var(--d) / 2));
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 10px 18px rgba(255,255,255,.12), 0 0 50px rgba(75,140,255,.35);
+    text-shadow: 0 3px 10px rgba(0,0,0,.25);
+}
+.cube .back  { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); filter: brightness(.8); }
+.cube .edge  {
+    transform: translateZ(calc(var(--d) * (var(--i) / 13 - .5)));
+    background: linear-gradient(135deg, #129f96, #2a5fc4, #5a3fb8);
+}
+.cube-shadow {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 150%; height: 150%;
+    margin: -75% 0 0 -75%;
+    transform: translateY(calc(var(--c) * .95)) rotateX(90deg);
+    background: radial-gradient(circle, rgba(0,0,0,.55), rgba(40,120,255,.15) 40%, transparent 68%);
+    border-radius: 50%;
+}
+
+.v3d .node {
+    background: none;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+    transform-style: preserve-3d;
+    animation: float3d 6s ease-in-out infinite;
+    --z: 70px;
+}
+.v3d .node-in {
+    position: relative;
+    overflow: hidden;
+    padding: 18px;
+    background: rgba(16,27,43,.88);
+    border: 1px solid rgba(120,170,255,.22);
+    border-radius: 16px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(32,243,210,.04), inset 0 1px 0 rgba(255,255,255,.06);
+    -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+}
+.v3d .node-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--sx) 0%, rgba(120,220,255,.16), transparent 55%);
+}
+.v3d .n1 { --z: 90px;  --ty: 0deg;   }
+.v3d .n2 { --z: 40px;  --ty: -6deg;  }
+.v3d .n3 { --z: 120px; --ty: 6deg;   }
+.v3d .n4 { --z: 60px;  --ty: -4deg;  }
+
+@keyframes float3d {
+    0%, 100% { transform: translateZ(var(--z)) rotateY(var(--ty)) translateY(0); }
+    50%      { transform: translateZ(calc(var(--z) + 18px)) rotateY(var(--ty)) translateY(-10px); }
+}
+
+@media (max-width: 760px) {
+    .v3d { perspective: 800px; }
+    .v3d-stage { --c: 80px; }
+    .v3d-ring.r1 { width: 270px; height: 270px; margin: -135px 0 0 -135px; }
+    .v3d-ring.r2 { width: 320px; height: 320px; margin: -160px 0 0 -160px; }
+    .v3d-ring.r3 { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+    .v3d-ring.r4 { width: 230px; height: 230px; margin: -115px 0 0 -115px; }
+    .v3d-floor { width: 420px; height: 420px; margin: -210px 0 0 -210px; transform: translateY(70px) rotateX(90deg); }
+    .v3d-glow { width: 220px; height: 220px; margin: -110px 0 0 -110px; }
+    .v3d .node { padding: 0; }
+    .v3d .node-in { padding: 12px; }
+    .v3d .n1 { --z: 50px; } .v3d .n2 { --z: 25px; } .v3d .n3 { --z: 70px; } .v3d .n4 { --z: 35px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    /* Bewegung bleibt (auch bei "Animationen aus" in Windows), nur ruhiger */
+    .v3d-ring.r1 { animation: ringA 40s linear infinite !important; }
+    .v3d-ring.r2 { animation: ringB 55s linear infinite !important; }
+    .v3d-ring.r3 { animation: ringC 32s linear infinite !important; }
+    .v3d-ring.r4 { animation: ringD 48s linear infinite !important; }
+    .cube        { animation: cubeTurn 24s cubic-bezier(.6,0,.4,1) infinite !important; }
+    .v3d-core    { animation: coreFloat 9s ease-in-out infinite !important; }
+    .v3d .node   { animation: float3d 11s ease-in-out infinite !important; }
+    .v3d-glow    { animation: glowPulse 8s ease-in-out infinite !important; }
+}
+
 /* =========================================
    PAGES AND SERVICES
 ========================================= */
@@ -3202,6 +3403,62 @@ function hero3d() {
     `;
 }
 
+/* Startseite: 3D-Grafik — reagiert auf Maus (PC) bzw. bewegt sich selbst (Handy) */
+
+let v3dRaf = 0;
+
+function activateHeroVisual() {
+
+    cancelAnimationFrame(v3dRaf);
+
+    const box = document.querySelector(".v3d");
+    if (!box) return;
+
+    const stage = box.querySelector(".v3d-stage");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const speed = reduce ? 0.35 : 1;
+
+    let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9, visible = true;
+
+    const onMove = e => {
+        const r = box.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        if (Math.abs(x) > 0.9 || Math.abs(y) > 0.9) return;
+        tx = x; ty = y; lastMove = performance.now();
+    };
+
+    if (matchMedia("(hover: hover)").matches) {
+        box.addEventListener("pointermove", onMove);
+        box.addEventListener("pointerleave", () => { lastMove = -1e9; });
+    }
+
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
+
+    const loop = now => {
+
+        if (!document.body.contains(box)) return;
+        v3dRaf = requestAnimationFrame(loop);
+        if (!visible) return;
+
+        // ohne Maus: ruhige, automatische 3D-Bewegung
+        if (now - lastMove > 2500) {
+            const t = now / 1000 * speed;
+            tx = Math.sin(t * 0.45) * 0.42;
+            ty = Math.sin(t * 0.31 + 1) * 0.28;
+        }
+
+        cx += (tx - cx) * 0.06;
+        cy += (ty - cy) * 0.06;
+
+        stage.style.setProperty("--ry", (cx * 26).toFixed(2) + "deg");
+        stage.style.setProperty("--rx", (14 - cy * 18).toFixed(2) + "deg");
+        stage.style.setProperty("--sx", (50 + cx * 90).toFixed(1) + "%");
+    };
+
+    v3dRaf = requestAnimationFrame(loop);
+}
+
 function loadHouse3d() {
     if (!document.querySelector(".h3d")) return;
     import("./js/house3d.js")
@@ -3521,24 +3778,40 @@ function heroVisual() {
     ];
 
     return `
-        <div class="visual">
+        <div class="visual v3d" aria-hidden="false">
 
-            <div class="orb"></div>
-            <div class="core">S</div>
+            <div class="v3d-stage">
 
-            ${nodes.map((node, index) => `
+                <div class="v3d-floor"></div>
 
-                <div class="node n${index + 1}">
+                <div class="v3d-ring r1"><i></i><i></i></div>
+                <div class="v3d-ring r2"><i></i></div>
+                <div class="v3d-ring r3"><i></i><i></i><i></i></div>
+                <div class="v3d-ring r4"><i></i></div>
 
-                    ${svg(node.icon)}
+                <div class="v3d-glow"></div>
 
-                    <strong>${node.title}</strong>
-
-                    <small>${node.tech}</small>
-
+                <div class="v3d-core">
+                    <div class="cube">
+                        ${Array.from({length: 14}, (_, i) => `<span class="f edge" style="--i:${i}"></span>`).join("")}
+                        <span class="f back">S</span>
+                        <span class="f front">S</span>
+                    </div>
+                    <div class="cube-shadow"></div>
                 </div>
 
-            `).join("")}
+                ${nodes.map((node, index) => `
+                    <div class="node n${index + 1}">
+                        <div class="node-in">
+                            ${svg(node.icon)}
+                            <strong>${node.title}</strong>
+                            <small>${node.tech}</small>
+                            <span class="node-shine"></span>
+                        </div>
+                    </div>
+                `).join("")}
+
+            </div>
 
         </div>
     `;
@@ -4835,6 +5108,7 @@ function render(scrollToTop = true) {
     activateCards();
 
     activateGallery();
+    activateHeroVisual();
 
     loadHouse3d();
 
