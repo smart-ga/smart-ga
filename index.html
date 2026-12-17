@@ -1917,6 +1917,138 @@ footer {
     .h3d-controls button { padding: 10px 12px; }
 }
 
+/* Smart Home: 3D-Szene und Box als ein Stück */
+
+.benefits { position: relative; overflow: hidden; }
+
+.benefits-stage {
+    position: relative;
+    margin: -40px -40px 0;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+}
+
+.benefits-stage .h3d {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    cursor: grab;
+}
+.benefits-stage .h3d.dragging { cursor: grabbing; }
+
+.benefits-stage .h3d-canvas,
+.benefits-stage .h3d-poster,
+.benefits-stage .h3d-video {
+    -webkit-mask-image: none !important;
+            mask-image: none !important;
+}
+
+.stage-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(12,20,32,.96) 0%, rgba(12,20,32,.82) 30%, rgba(12,20,32,0) 58%),
+        linear-gradient(0deg, #0d1623 0%, rgba(13,22,35,0) 24%),
+        linear-gradient(180deg, rgba(13,22,35,.55) 0%, rgba(13,22,35,0) 20%);
+}
+html[dir="rtl"] .stage-shade {
+    background:
+        linear-gradient(270deg, rgba(12,20,32,.96) 0%, rgba(12,20,32,.82) 30%, rgba(12,20,32,0) 58%),
+        linear-gradient(0deg, #0d1623 0%, rgba(13,22,35,0) 24%),
+        linear-gradient(180deg, rgba(13,22,35,.55) 0%, rgba(13,22,35,0) 20%);
+}
+
+.benefits-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 44%;
+    padding-block: 60px 90px;
+    padding-inline: 56px 0;
+    pointer-events: none;
+}
+.benefits-copy h2 { margin-top: 6px; }
+
+.benefits-copy .benefits-stat {
+    justify-items: start;
+    text-align: start;
+    min-width: 0;
+    width: max-content;
+    margin-top: 22px;
+    padding: 16px 22px;
+    background: rgba(3,5,10,.55);
+    backdrop-filter: blur(6px);
+}
+.benefits-copy .benefits-stat strong { font-size: 44px; }
+.benefits-copy .benefits-stat span { max-width: none; }
+
+.benefits-stage .h3d-controls {
+    position: absolute;
+    z-index: 3;
+    bottom: 26px;
+    inset-inline-end: 26px;
+    gap: 2px;
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 900px) {
+    .benefits-stage {
+        display: block;
+        min-height: 0;
+        margin: -22px -22px 0;
+    }
+    .benefits-stage .h3d {
+        position: relative;
+        height: 380px;
+    }
+    .stage-shade {
+        inset: 0 0 auto 0;
+        height: 380px;
+        background: linear-gradient(0deg, #0d1623 0%, rgba(13,22,35,0) 30%) !important;
+    }
+    .benefits-copy {
+        max-width: none;
+        padding: 8px 22px 0;
+        pointer-events: auto;
+    }
+    .benefits-stage .h3d-controls {
+        position: absolute;
+        top: 318px;
+        bottom: auto;
+        inset-inline: 0;
+        margin: 0 auto;
+        width: max-content;
+    }
+}
+
+.benefits-stage .h3d-video,
+.benefits-stage .h3d-poster {
+    object-fit: contain !important;
+    object-position: 88% 60%;
+    -webkit-mask-image: radial-gradient(ellipse 27% 50% at 66% 50%, #000 60%, transparent 100%) !important;
+            mask-image: radial-gradient(ellipse 27% 50% at 66% 50%, #000 60%, transparent 100%) !important;
+}
+html[dir="rtl"] .benefits-stage .h3d-video,
+html[dir="rtl"] .benefits-stage .h3d-poster {
+    object-position: 12% 60%;
+    -webkit-mask-image: radial-gradient(ellipse 27% 50% at 34% 50%, #000 60%, transparent 100%) !important;
+            mask-image: radial-gradient(ellipse 27% 50% at 34% 50%, #000 60%, transparent 100%) !important;
+}
+@media (max-width: 900px) {
+    .benefits-stage .h3d-video,
+    .benefits-stage .h3d-poster,
+    html[dir="rtl"] .benefits-stage .h3d-video,
+    html[dir="rtl"] .benefits-stage .h3d-poster {
+        object-fit: cover !important;
+        object-position: center;
+        -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 28%) !important;
+                mask-image: linear-gradient(0deg, transparent 0%, #000 28%) !important;
+    }
+}
+
 /* Startseite: Einblicke */
 
 .gallery.teaser {
@@ -3037,7 +3169,7 @@ function featureTiles(items, options = {}) {
    Wird nur geladen, wenn die Seite ein 3D-Haus enthält.
    Ohne WebGL bleibt das CSS-Haus darunter als Ersatz sichtbar. */
 
-function hero3d() {
+function h3dControls() {
 
     const btn = (key, icon, label) => `
         <button type="button" data-h3d="${key}" aria-pressed="false">
@@ -3045,8 +3177,6 @@ function hero3d() {
         </button>`;
 
     return `
-        <div class="h3d-wrap hero-3d">
-            ${house3d("hero")}
             <div class="h3d-controls" role="group"
                 aria-label="${t("Smart-Home-Demo steuern", "Control the smart home demo", "تحكّم بعرض المنزل الذكي")}">
                 ${btn("auto", "auto", t("Automatik", "Auto", "تلقائي"))}
@@ -3054,7 +3184,15 @@ function hero3d() {
                 ${btn("light", "light", t("Licht", "Lights", "الإضاءة"))}
                 ${btn("shade", "shade", t("Beschattung", "Shading", "التظليل"))}
                 ${btn("alarm", "shield", t("Alarm", "Alarm", "إنذار"))}
-            </div>
+            </div>`;
+}
+
+function hero3d() {
+
+    return `
+        <div class="h3d-wrap hero-3d">
+            ${house3d("hero")}
+            ${h3dControls()}
             <p class="h3d-hint">
                 ${t("Probieren Sie es aus – und drehen Sie das Haus mit der Maus oder dem Finger.",
                     "Try it out – and rotate the house with your mouse or finger.",
@@ -3161,8 +3299,13 @@ function smartHomeBenefits() {
     return `
         <section class="benefits">
 
-            <div class="benefits-head">
-                <div>
+            <div class="benefits-stage h3d-wrap">
+
+                ${house3d("stage")}
+
+                <div class="stage-shade" aria-hidden="true"></div>
+
+                <div class="benefits-copy">
                     <div class="eyebrow">
                         ${t("INTELLIGENZ · KOMFORT · ERSPARNIS", "INTELLIGENCE · COMFORT · SAVINGS", "ذكاء · راحة · توفير")}
                     </div>
@@ -3176,16 +3319,15 @@ function smartHomeBenefits() {
                             "نظام ذكي يدير منزلك بكفاءة ويخفّض استهلاك الكهرباء والطاقة بشكل ملموس، مما قد يحقق توفيراً يصل إلى نحو 20% من تكاليف الطاقة السنوية، بحسب طبيعة المبنى وأنماط الاستخدام."
                         )}
                     </p>
-                </div>
-
-                <div class="benefits-visual">
-                    ${hero3d()}
                     <div class="benefits-stat">
                         <span class="stat-pre">${t("bis zu", "up to", "حتى")}</span>
                         <strong>20%</strong>
                         <span>${t("weniger Energiekosten pro Jahr*", "lower annual energy costs*", "أقل في تكاليف الطاقة سنوياً*")}</span>
                     </div>
                 </div>
+
+                ${h3dControls()}
+
             </div>
 
             <div class="benefits-grid">

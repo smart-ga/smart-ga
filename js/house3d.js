@@ -376,7 +376,15 @@ function buildScene() {
         starPos.push(80 * Math.sin(ph) * Math.cos(th), 80 * Math.cos(ph), 80 * Math.sin(ph) * Math.sin(th));
     }
     starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
-    const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false });
+    const dot = (() => {
+        const c = document.createElement("canvas"); c.width = c.height = 32;
+        const g = c.getContext("2d");
+        const r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+        r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.4, "rgba(255,255,255,.6)"); r.addColorStop(1, "rgba(255,255,255,0)");
+        g.fillStyle = r; g.fillRect(0, 0, 32, 32);
+        return new THREE.CanvasTexture(c);
+    })();
+    const starMat = new THREE.PointsMaterial({ color: 0xffffff, map: dot, size: 3, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false });
     scene.add(new THREE.Points(starGeo, starMat));
 
     const moonMat = new THREE.MeshBasicMaterial({ color: 0xfff6dd, transparent: true, opacity: 0 });
@@ -483,14 +491,18 @@ export function mount(container) {
 
 function setup(container) {
 
-    const interactive = container.dataset.mode === "hero";
+    const stage = container.dataset.mode === "stage";              // Szene als Hintergrund einer Box
+    const interactive = container.dataset.mode === "hero" || stage;
     const capture = /h3d-capture/.test(location.search);
     const desktop = window.matchMedia("(pointer: fine)").matches && window.innerWidth > 1000;
 
     const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
 
     // Auf PC-Monitoren (Pixelverhältnis 1) intern höher rendern → scharf wie auf dem Handy
-    const dpr = capture ? 2 : Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
+    // Große Bühne (ganze Box): Auflösung etwas begrenzen, damit es auch auf schwächeren PCs flüssig bleibt
+    const dpr = capture ? 2 : stage
+        ? Math.min(1.5, Math.max(window.devicePixelRatio || 1, 1.25))
+        : Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -545,6 +557,13 @@ function setup(container) {
         composer.setSize(w, h);
         bloom.setSize(w * dpr * 0.5, h * dpr * 0.5);
         camera.aspect = w / h;
+        // Bühne: Haus seitlich neben den Text schieben (rechts, bei Arabisch links)
+        if (stage && w > 900) {
+            const rtl = document.documentElement.dir === "rtl";
+            camera.setViewOffset(w, h, (rtl ? 0.22 : -0.22) * w, 0, w, h);
+        } else {
+            camera.clearViewOffset();
+        }
         camera.updateProjectionMatrix();
     }
     resize();
@@ -638,7 +657,7 @@ function setup(container) {
         if (now - lastUser > 6000) {
             swingTime += dt;
             const ang = 0.5 + Math.sin(swingTime * 0.12) * (reduce ? 0.2 : 0.5);
-            const r = camera.aspect < 1 ? 44 : (interactive ? 30 : 32);
+            const r = camera.aspect < 1 ? 44 : stage ? (camera.aspect > 1.6 ? 27 : 33) : (interactive ? 30 : 32);
             want.set(target.x + Math.sin(ang) * r, 12.5, target.z + Math.cos(ang) * r);
             camera.position.lerp(want, 0.03);
         }
