@@ -1793,6 +1793,105 @@ footer {
     .h3d:not(.webgl-ready) .h3d-scene { transform: scale(.8); }
 }
 
+/* Hero: interaktives 3D-Haus */
+
+.hero-3d {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+}
+
+.hero-3d .h3d {
+    max-width: none;
+    width: 100%;
+    height: 560px;
+    cursor: grab;
+}
+
+.hero-3d .h3d.dragging { cursor: grabbing; }
+
+.hero-3d .h3d-canvas {
+    -webkit-mask-image: radial-gradient(ellipse 60% 56% at 50% 47%, #000 62%, transparent 100%);
+            mask-image: radial-gradient(ellipse 60% 56% at 50% 47%, #000 62%, transparent 100%);
+}
+
+.hero-3d .h3d:not(.webgl-ready) .h3d-scene { transform: scale(1.6); }
+
+.h3d-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(8,12,18,.72);
+    backdrop-filter: blur(10px);
+}
+
+.h3d-controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.h3d-controls button svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.h3d-controls button:hover { color: var(--text); background: rgba(255,255,255,.05); }
+
+.h3d-controls button.on {
+    color: #03130f;
+    background: var(--cyan);
+    border-color: var(--cyan);
+    box-shadow: 0 0 22px rgba(32,243,210,.35);
+}
+
+.h3d-controls button[data-h3d="alarm"].on {
+    color: #fff;
+    background: #e5383b;
+    border-color: #e5383b;
+    box-shadow: 0 0 22px rgba(229,56,59,.45);
+}
+
+.h3d-hint {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.hero-3d:not(:has(.webgl-ready)) .h3d-controls,
+.hero-3d:not(:has(.webgl-ready)) .h3d-hint { display: none; }
+
+@media (max-width: 1000px) {
+    .hero-3d .h3d { height: 420px; }
+}
+
+@media (max-width: 600px) {
+    .hero-3d .h3d { height: 340px; }
+    .h3d-controls button span { display: none; }
+    .h3d-controls button { padding: 10px 12px; }
+}
+
 /* Startseite: Einblicke */
 
 .gallery.teaser {
@@ -2063,6 +2162,16 @@ function t(de, en, ar) {
 ========================================= */
 
 const icons = {
+
+    moon: `
+        <path d="M25 19.5A10 10 0 0 1 12.5 7a10 10 0 1 0 12.5 12.5z"/>
+    `,
+
+    auto: `
+        <path d="M16 4v4M16 24v4M4 16h4M24 16h4"/>
+        <circle cx="16" cy="16" r="6"/>
+        <path d="M16 13v3l2 2"/>
+    `,
 
     home: `
         <path d="M3 14L16 3l13 11
@@ -2903,6 +3012,33 @@ function featureTiles(items, options = {}) {
    Wird nur geladen, wenn die Seite ein 3D-Haus enthält.
    Ohne WebGL bleibt das CSS-Haus darunter als Ersatz sichtbar. */
 
+function hero3d() {
+
+    const btn = (key, icon, label) => `
+        <button type="button" data-h3d="${key}" aria-pressed="false">
+            ${svg(icon)}<span>${label}</span>
+        </button>`;
+
+    return `
+        <div class="h3d-wrap hero-3d">
+            ${house3d("hero")}
+            <div class="h3d-controls" role="group"
+                aria-label="${t("Smart-Home-Demo steuern", "Control the smart home demo", "تحكّم بعرض المنزل الذكي")}">
+                ${btn("auto", "auto", t("Automatik", "Auto", "تلقائي"))}
+                ${btn("night", "moon", t("Nacht", "Night", "ليل"))}
+                ${btn("light", "light", t("Licht", "Lights", "الإضاءة"))}
+                ${btn("shade", "shade", t("Beschattung", "Shading", "التظليل"))}
+                ${btn("alarm", "shield", t("Alarm", "Alarm", "إنذار"))}
+            </div>
+            <p class="h3d-hint">
+                ${t("Probieren Sie es aus – und drehen Sie das Haus mit der Maus oder dem Finger.",
+                    "Try it out – and rotate the house with your mouse or finger.",
+                    "جرّبه بنفسك، ويمكنك تدوير المنزل بالماوس أو بإصبعك.")}
+            </p>
+        </div>
+    `;
+}
+
 function loadHouse3d() {
     if (!document.querySelector(".h3d")) return;
     import("./js/house3d.js")
@@ -2912,7 +3048,7 @@ function loadHouse3d() {
 
 /* Animiertes 3D-Haus (reines CSS, Ersatz ohne WebGL) */
 
-function house3d() {
+function house3d(mode = "") {
 
     const windows = (n) => Array.from({ length: n },
         (_, i) => `<i class="win" style="--d:${i * 1.1}s"></i>`).join("");
@@ -2923,7 +3059,7 @@ function house3d() {
         </div>`;
 
     return `
-        <div class="h3d" aria-hidden="true">
+        <div class="h3d" ${mode ? `data-mode="${mode}"` : ""} aria-hidden="true">
             <div class="h3d-scene">
                 <div class="h3d-ground"><span></span></div>
 
@@ -2942,9 +3078,10 @@ function house3d() {
                 <div class="h3d-roof h3d-roof-back"></div>
             </div>
 
+            ${mode ? "" : `
             ${chip("c1", "energy", '<bdi dir="ltr">−20%</bdi>')}
             ${chip("c2", "shield", t("Sicher", "Secure", "آمن"))}
-            ${chip("c3", "cloud", "App")}
+            ${chip("c3", "cloud", "App")}`}
         </div>
     `;
 }
@@ -3287,7 +3424,7 @@ function homePage() {
 
                 </div>
 
-                ${heroVisual()}
+                ${hero3d()}
 
             </div>
 
