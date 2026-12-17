@@ -1555,6 +1555,228 @@ footer {
     .benefits-grid { grid-template-columns: 1fr; }
 }
 
+/* Animiertes 3D-Haus */
+
+.benefits-visual {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+}
+
+.h3d {
+    --W: 170px;   /* Breite  */
+    --D: 120px;   /* Tiefe   */
+    --H: 96px;    /* Wandhöhe */
+    --R: 52px;    /* Dachhöhe */
+    position: relative;
+    width: 400px;
+    height: 360px;
+    perspective: 1000px;
+}
+
+.h3d-scene {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    animation: h3dTurn 14s ease-in-out infinite alternate;
+}
+
+@keyframes h3dTurn {
+    from { transform: scale(1.3) rotateX(-22deg) rotateY(-38deg); }
+    to   { transform: scale(1.3) rotateX(-22deg) rotateY(38deg); }
+}
+
+.h3d-scene > * {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.h3d-face {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.h3d-front, .h3d-back {
+    width: var(--W);
+    height: var(--H);
+    margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2);
+}
+
+.h3d-left, .h3d-right {
+    width: var(--D);
+    height: var(--H);
+    margin: calc(var(--H) / -2) 0 0 calc(var(--D) / -2);
+}
+
+.h3d-front { transform: translateZ(calc(var(--D) / 2)); background: linear-gradient(180deg, #eef2f6, #d4dbe3); }
+.h3d-back  { transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); background: #c3ccd6; }
+.h3d-right { transform: rotateY(90deg) translateZ(calc(var(--W) / 2)); background: linear-gradient(180deg, #d6dde5, #b8c2cd); }
+.h3d-left  { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); background: linear-gradient(180deg, #d6dde5, #b8c2cd); }
+
+.h3d-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+}
+
+.h3d-row.low { align-items: flex-end; }
+
+.h3d .win {
+    width: 26px;
+    height: 24px;
+    border-radius: 3px;
+    background: #1c2836;
+    border: 2px solid #9aa6b3;
+    animation: winGlow 6s ease-in-out infinite;
+    animation-delay: var(--d);
+}
+
+@keyframes winGlow {
+    0%, 20%   { background: #1c2836; box-shadow: none; }
+    30%, 70%  { background: #ffd27a; box-shadow: 0 0 14px 3px rgba(255,200,110,.75); }
+    80%, 100% { background: #1c2836; box-shadow: none; }
+}
+
+.h3d .door {
+    width: 22px;
+    height: 34px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, #3c4a5a, #26313d);
+    box-shadow: inset -4px 0 0 #8fd16a;
+}
+
+/* Giebel */
+.h3d-gable {
+    width: var(--D);
+    height: var(--R);
+    margin: calc(var(--H) / -2 - var(--R)) 0 0 calc(var(--D) / -2);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: linear-gradient(180deg, #c9d1da, #b4bec9);
+}
+.h3d-gable-r { transform: rotateY(90deg) translateZ(calc(var(--W) / 2)); }
+.h3d-gable-l { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); }
+
+/* Dach: Länge = sqrt((D/2)^2 + R^2) ≈ 80px, Neigung ≈ 49° */
+.h3d-roof {
+    width: calc(var(--W) + 18px);
+    height: 84px;
+    margin: -42px 0 0 calc(var(--W) / -2 - 9px);
+    background: linear-gradient(180deg, #2d3744, #1d252f);
+    border-radius: 2px;
+}
+.h3d-roof-front {
+    transform:
+        translateY(calc(var(--H) / -2 - var(--R) / 2))
+        translateZ(calc(var(--D) / 4))
+        rotateX(49deg);
+}
+.h3d-roof-back {
+    transform:
+        rotateY(180deg)
+        translateY(calc(var(--H) / -2 - var(--R) / 2))
+        translateZ(calc(var(--D) / 4))
+        rotateX(49deg);
+}
+
+/* PV-Module mit Lichtreflex */
+.h3d .pv {
+    position: absolute;
+    inset: 12px 18px 14px;
+    border-radius: 2px;
+    overflow: hidden;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 17px, rgba(140,200,255,.35) 17px 18px),
+        repeating-linear-gradient(0deg, transparent 0 13px, rgba(140,200,255,.35) 13px 14px),
+        linear-gradient(160deg, #1f4f8f, #12305a);
+}
+.h3d .pv::after {
+    content: "";
+    position: absolute;
+    inset: -50% auto -50% -60%;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+    transform: skewX(-20deg);
+    animation: pvShine 5s ease-in-out infinite;
+}
+@keyframes pvShine {
+    0%, 55% { left: -60%; }
+    100%    { left: 130%; }
+}
+
+/* Boden mit pulsierendem Netzwerk-Ring */
+.h3d-ground {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+    transform: translateY(calc(var(--H) / 2)) rotateX(90deg);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(32,243,210,.20), transparent 62%),
+        repeating-radial-gradient(circle, transparent 0 22px, rgba(32,243,210,.12) 22px 23px);
+}
+.h3d-ground span {
+    position: absolute;
+    inset: 30%;
+    border-radius: 50%;
+    border: 2px solid rgba(32,243,210,.6);
+    animation: groundPulse 3s ease-out infinite;
+}
+@keyframes groundPulse {
+    from { transform: scale(.6); opacity: 1; }
+    to   { transform: scale(1.6); opacity: 0; }
+}
+
+/* Schwebende Labels */
+.h3d-chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(8,12,18,.85);
+    backdrop-filter: blur(6px);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    animation: chipFloat 4s ease-in-out infinite;
+}
+.h3d-chip .feature-icon {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border-radius: 50%;
+}
+.h3d-chip .feature-icon svg { width: 16px; height: 16px; }
+.h3d-chip.c1 { top: 18px;  inset-inline-start: 6px;  --accent: #1f9f6e; }
+.h3d-chip.c2 { top: 70px;  inset-inline-end: 0;      --accent: #4b5bd6; animation-delay: -1.3s; }
+.h3d-chip.c3 { bottom: 34px; inset-inline-start: 18px; --accent: #2a7fd4; animation-delay: -2.6s; }
+
+@keyframes chipFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .h3d-scene, .h3d .win, .h3d .pv::after, .h3d-ground span, .h3d-chip { animation: none; }
+    .h3d-scene { transform: scale(1.3) rotateX(-22deg) rotateY(-30deg); }
+}
+
+@media (max-width: 600px) {
+    .h3d { transform: scale(.8); margin: -40px -40px -30px; }
+}
+
 /* Startseite: Einblicke */
 
 .gallery.teaser {
@@ -2661,6 +2883,45 @@ function featureTiles(items, options = {}) {
     `;
 }
 
+/* Animiertes 3D-Haus (reines CSS, ohne externe Bibliotheken) */
+
+function house3d() {
+
+    const windows = (n) => Array.from({ length: n },
+        (_, i) => `<i class="win" style="--d:${i * 1.1}s"></i>`).join("");
+
+    const chip = (cls, icon, label) => `
+        <div class="h3d-chip ${cls}">
+            <span class="feature-icon">${svg(icon)}</span>${label}
+        </div>`;
+
+    return `
+        <div class="h3d" aria-hidden="true">
+            <div class="h3d-scene">
+                <div class="h3d-ground"><span></span></div>
+
+                <div class="h3d-face h3d-front">
+                    <div class="h3d-row">${windows(3)}</div>
+                    <div class="h3d-row low"><i class="win" style="--d:3.3s"></i><b class="door"></b><i class="win" style="--d:4.4s"></i></div>
+                </div>
+                <div class="h3d-face h3d-back"><div class="h3d-row">${windows(3)}</div></div>
+                <div class="h3d-face h3d-right"><div class="h3d-row">${windows(2)}</div></div>
+                <div class="h3d-face h3d-left"><div class="h3d-row">${windows(2)}</div></div>
+
+                <div class="h3d-gable h3d-gable-r"></div>
+                <div class="h3d-gable h3d-gable-l"></div>
+
+                <div class="h3d-roof h3d-roof-front"><div class="pv"></div></div>
+                <div class="h3d-roof h3d-roof-back"></div>
+            </div>
+
+            ${chip("c1", "energy", '<bdi dir="ltr">−20%</bdi>')}
+            ${chip("c2", "shield", t("Sicher", "Secure", "آمن"))}
+            ${chip("c3", "cloud", "App")}
+        </div>
+    `;
+}
+
 /* Smart Home: Vorteile (Intelligenz, Komfort, Ersparnis) */
 
 function smartHomeBenefits() {
@@ -2708,10 +2969,13 @@ function smartHomeBenefits() {
                     </p>
                 </div>
 
-                <div class="benefits-stat">
-                    <span class="stat-pre">${t("bis zu", "up to", "حتى")}</span>
-                    <strong>20%</strong>
-                    <span>${t("weniger Energiekosten pro Jahr*", "lower annual energy costs*", "أقل في تكاليف الطاقة سنوياً*")}</span>
+                <div class="benefits-visual">
+                    ${house3d()}
+                    <div class="benefits-stat">
+                        <span class="stat-pre">${t("bis zu", "up to", "حتى")}</span>
+                        <strong>20%</strong>
+                        <span>${t("weniger Energiekosten pro Jahr*", "lower annual energy costs*", "أقل في تكاليف الطاقة سنوياً*")}</span>
+                    </div>
                 </div>
             </div>
 
