@@ -1032,6 +1032,82 @@ footer {
     border-top: 1px solid var(--line);
 }
 
+.loxone-tv {
+    margin: 30px 0 40px;
+    padding: 28px;
+    border: 1px solid rgba(105,195,45,.35);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #13261a, #0b111a);
+}
+
+.loxone-tv-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.loxone-tv-head h3 {
+    margin: 0 0 6px;
+}
+
+.loxone-tv-head p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.loxone-tv-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+}
+
+.loxone-tv-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(3,5,10,.45);
+    color: var(--text);
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+.loxone-tv-card svg {
+    width: 30px;
+    height: 30px;
+    stroke: #8fd16a;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.loxone-tv-card span {
+    color: #8fd16a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (hover:hover) {
+    .loxone-tv-card:hover {
+        border-color: #8fd16a;
+        transform: translateY(-3px);
+    }
+}
+
+@media (max-width: 1000px) {
+    .loxone-tv-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .loxone-tv { padding: 20px; }
+    .loxone-tv-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* Startseite: Einblicke */
 
 .gallery.teaser {
@@ -2935,6 +3011,56 @@ function visibleMedia() {
         );
 }
 
+/* Loxone Experience TV (loxone.tv) – Anwendungsgebiete.
+   Die Videos gibt es nur in der Experience-TV-App (keine Einzel-Links),
+   daher öffnet jede Karte loxone.tv in einem neuen Tab. */
+
+const LOXONE_TV_URL = "https://loxone.tv/";
+
+const LOXONE_TV_TOPICS = [
+    ["light",  "Beleuchtung", "Lighting",     "الإضاءة"],
+    ["energy", "Energie",     "Energy",       "الطاقة"],
+    ["lock",   "Zutritt",     "Access",       "الدخول"],
+    ["heat",   "Klima",       "Climate",      "التكييف"],
+    ["shield", "Sicherheit",  "Security",     "الأمان"],
+    ["shade",  "Beschattung", "Shading",      "التظليل"]
+];
+
+function loxoneTvTopics() {
+
+    return `
+        <div class="loxone-tv">
+            <div class="loxone-tv-head">
+                <div>
+                    <h3>
+                        ${t("Anwendungsgebiete auf Loxone Experience TV",
+                            "Application areas on Loxone Experience TV",
+                            "مجالات التطبيق على Loxone Experience TV")}
+                    </h3>
+                    <p>
+                        ${t("Kurze Videos von Loxone zu jedem Bereich. Öffnet loxone.tv in einem neuen Tab.",
+                            "Short Loxone videos for each area. Opens loxone.tv in a new tab.",
+                            "فيديوهات قصيرة من Loxone لكل مجال. يفتح loxone.tv في نافذة جديدة.")}
+                    </p>
+                </div>
+                <a class="btn" href="${LOXONE_TV_URL}" target="_blank" rel="noopener">
+                    ${t("Loxone TV öffnen", "Open Loxone TV", "افتح Loxone TV")} ↗
+                </a>
+            </div>
+            <div class="loxone-tv-grid">
+                ${LOXONE_TV_TOPICS.map(([icon, de, en, ar]) => `
+                    <a class="loxone-tv-card" href="${LOXONE_TV_URL}"
+                        target="_blank" rel="noopener">
+                        ${svg(icon)}
+                        <strong>${t(de, en, ar)}</strong>
+                        <span>▶ ${t("Video ansehen", "Watch video", "شاهد الفيديو")} ↗</span>
+                    </a>
+                `).join("")}
+            </div>
+        </div>
+    `;
+}
+
 function loxoneVideos() {
 
     return `
@@ -2948,6 +3074,8 @@ function loxoneVideos() {
                     "فيديوهات رسمية من Loxone تُظهر إمكانيات المنزل الذكي. وبصفتنا شريكاً لـ Loxone نتولى تصميم نظامك وبرمجته وتشغيله."
                 )}
             </p>
+            ${loxoneTvTopics()}
+
             <div class="gallery">
                 ${LOXONE_VIDEOS.map((item, i) => mediaCard(item, i, "loxone")).join("")}
             </div>
