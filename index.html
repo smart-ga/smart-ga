@@ -805,6 +805,229 @@ footer {
 }
 
 /* =========================================
+   GALERIE (FOTOS & VIDEOS)
+========================================= */
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0 30px;
+}
+
+.gallery-filters button {
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #0d1623;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.gallery-filters button.on {
+    border-color: var(--cyan);
+    color: var(--text);
+    background: #102b3a;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.media-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: #0b111a;
+    text-align: start;
+    cursor: pointer;
+}
+
+.media-item .thumb {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: linear-gradient(145deg, #162131, #0b111a);
+}
+
+.media-item img,
+.media-item video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+
+@media (hover:hover) {
+    .media-item:hover img,
+    .media-item:hover video {
+        transform: scale(1.05);
+    }
+    .media-item:hover {
+        border-color: rgba(32,243,210,.35);
+    }
+}
+
+.media-item .play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+}
+
+.media-item .play span {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(3,5,10,.65);
+    border: 1px solid rgba(32,243,210,.6);
+    color: var(--cyan);
+    font-size: 22px;
+    backdrop-filter: blur(4px);
+}
+
+.media-item figcaption {
+    padding: 16px 18px 18px;
+}
+
+.media-item figcaption strong {
+    display: block;
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.media-item figcaption small {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.gallery-empty {
+    padding: 40px;
+    border: 1px dashed rgba(32,243,210,.35);
+    border-radius: var(--radius);
+    background: #0b131f;
+    text-align: center;
+}
+
+/* Lightbox */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 30px;
+    background: rgba(3,5,10,.94);
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox-stage {
+    width: min(1100px, 100%);
+    text-align: center;
+}
+
+.lightbox-stage img,
+.lightbox-stage video,
+.lightbox-stage iframe {
+    max-width: 100%;
+    max-height: 78vh;
+    border-radius: 12px;
+    background: #000;
+}
+
+.lightbox-stage iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 0;
+}
+
+.lightbox-stage p {
+    margin: 14px 0 0;
+    color: var(--text);
+}
+
+.lightbox > button {
+    position: absolute;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    background: #0d1623;
+    font-size: 20px;
+}
+
+.lightbox .lb-close { top: 16px; inset-inline-end: 16px; }
+.lightbox .lb-prev  { inset-inline-start: 16px; top: 50%; }
+.lightbox .lb-next  { inset-inline-end: 16px; top: 50%; }
+
+.yt-consent {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 14px;
+    aspect-ratio: 16 / 9;
+    padding: 30px;
+    border-radius: 12px;
+    background: #0b131f;
+    border: 1px solid var(--line);
+}
+
+.yt-consent p {
+    max-width: 560px;
+    font-size: 14px;
+}
+
+/* Startseite: Einblicke */
+
+.gallery.teaser {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 1000px) {
+    .gallery.teaser {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery,
+    .gallery.teaser {
+        grid-template-columns: 1fr;
+    }
+    .lightbox .lb-prev,
+    .lightbox .lb-next {
+        top: auto;
+        bottom: 16px;
+    }
+}
+
+/* =========================================
    ARABIC
 ========================================= */
 
@@ -991,6 +1214,8 @@ html[dir="rtl"] .eyebrow {
             </div>
 
             <a href="#projekte" data-nav="projekte">Projekte</a>
+
+            <a href="#galerie" data-nav="galerie">Galerie</a>
 
             <a href="#ueber-uns" data-nav="ueber-uns">Über uns</a>
 
@@ -1984,6 +2209,8 @@ function homePage() {
             </div>
 
         </section>
+
+        ${galleryTeaser()}
     `;
 }
 
@@ -2557,6 +2784,321 @@ function privacyPage() {
 }
 
 /* =========================================
+   GALERIE – FOTOS & VIDEOS
+   -----------------------------------------
+   Neue Fotos/Videos hinzufügen:
+   1. Datei in den Ordner "media/" hochladen
+      (Fotos: .jpg/.webp, max. ca. 1600 px breit;
+       Videos: .mp4, max. ca. 50 MB)
+   2. Unten eine Zeile in MEDIA ergänzen.
+
+   type:     "photo" | "video" | "youtube"
+   src:      Dateipfad (z. B. "media/schaltschrank.jpg")
+             bei YouTube: nur die Video-ID (z. B. "dQw4w9WgXcQ")
+   poster:   (nur Videos, optional) Vorschaubild
+   category: "smart-home" | "engineering" | "inbetriebnahme"
+   title:    [Deutsch, Englisch, Arabisch]
+
+   Beispiele:
+   { type: "photo",   src: "media/loxone-verteiler.jpg", category: "smart-home",
+     title: ["Loxone Verteiler", "Loxone distribution board", "لوحة توزيع Loxone"] },
+   { type: "video",   src: "media/visualisierung.mp4", poster: "media/visualisierung.jpg",
+     category: "engineering",
+     title: ["Visualisierung im Einsatz", "Visualisation in use", "واجهة التحكم أثناء التشغيل"] },
+   { type: "youtube", src: "VIDEO-ID", category: "smart-home",
+     title: ["Smart Home Rundgang", "Smart home tour", "جولة في منزل ذكي"] },
+========================================= */
+
+const MEDIA = [
+
+];
+
+const mediaCategories = {
+    "smart-home": () => t("Smart Home", "Smart Home", "المنازل الذكية"),
+    "engineering": () => t("Engineering", "Engineering", "الهندسة"),
+    "inbetriebnahme": () => t("Inbetriebnahme", "Commissioning", "التشغيل")
+};
+
+let galleryFilter = "all";
+
+function mediaTitle(item) {
+    const [de, en, ar] = item.title || [];
+    return t(de, en || de, ar || en || de) || "";
+}
+
+function escapeAttr(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+}
+
+function mediaThumb(item) {
+
+    const title = escapeAttr(mediaTitle(item));
+
+    if (item.type === "photo") {
+        return `<img src="${escapeAttr(item.src)}" alt="${title}" loading="lazy">`;
+    }
+
+    if (item.type === "youtube") {
+        // Kein automatisches Vorschaubild von YouTube (Datenschutz):
+        // eigenes Vorschaubild über "poster" angeben.
+        return item.poster
+            ? `<img src="${escapeAttr(item.poster)}" alt="${title}" loading="lazy">`
+            : "";
+    }
+
+    return item.poster
+        ? `<img src="${escapeAttr(item.poster)}" alt="${title}" loading="lazy">`
+        : `<video src="${escapeAttr(item.src)}#t=0.5" muted playsinline preload="metadata"></video>`;
+}
+
+function mediaCard(item, index) {
+
+    const isVideo = item.type !== "photo";
+    const category = mediaCategories[item.category];
+
+    return `
+        <button class="media-item" data-media="${index}"
+            aria-label="${escapeAttr(mediaTitle(item))}">
+            <div class="thumb">
+                ${mediaThumb(item)}
+                ${isVideo ? `<div class="play"><span>▶</span></div>` : ""}
+            </div>
+            <figcaption>
+                ${category ? `<small>${category()}</small>` : ""}
+                <strong>${mediaTitle(item)}</strong>
+            </figcaption>
+        </button>
+    `;
+}
+
+function visibleMedia() {
+    return MEDIA
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) =>
+            galleryFilter === "all" ||
+            (galleryFilter === "photo" && item.type === "photo") ||
+            (galleryFilter === "video" && item.type !== "photo")
+        );
+}
+
+function galleryPage() {
+
+    const filters = [
+        ["all", t("Alle", "All", "الكل")],
+        ["photo", t("Fotos", "Photos", "الصور")],
+        ["video", t("Videos", "Videos", "الفيديوهات")]
+    ];
+
+    const items = visibleMedia();
+
+    const content = MEDIA.length === 0
+        ? `
+            <div class="gallery-empty">
+                <p>
+                    ${t(
+                        "Fotos und Videos unserer Projekte folgen in Kürze.",
+                        "Photos and videos of our projects are coming soon.",
+                        "ستتوفر قريباً صور وفيديوهات من مشاريعنا."
+                    )}
+                </p>
+            </div>
+        `
+        : `
+            <div class="gallery-filters" role="group">
+                ${filters.map(([key, label]) => `
+                    <button data-filter="${key}"
+                        class="${galleryFilter === key ? "on" : ""}"
+                        aria-pressed="${galleryFilter === key}">
+                        ${label}
+                    </button>
+                `).join("")}
+            </div>
+
+            <div class="gallery">
+                ${items.map(({ item, index }) => mediaCard(item, index)).join("")}
+            </div>
+        `;
+
+    return page(
+
+        t("Einblicke in unsere Arbeit", "Inside our work", "لمحة عن أعمالنا"),
+
+        t("GALERIE", "GALLERY", "المعرض"),
+
+        `
+            <p class="intro">
+                ${t(
+                    "Fotos und Videos aus Smart-Home- und Automationsprojekten: von der Planung über den Schaltschrank bis zur fertigen Visualisierung.",
+                    "Photos and videos from smart home and automation projects: from planning and control cabinets to the finished visualisation.",
+                    "صور وفيديوهات من مشاريع المنازل الذكية والأتمتة: من التخطيط ولوحات التحكم حتى واجهة التحكم النهائية."
+                )}
+            </p>
+
+            ${content}
+
+            ${projectButton()}
+        `
+    );
+}
+
+function galleryTeaser() {
+
+    if (MEDIA.length === 0) return "";
+
+    return `
+        <section class="section">
+            <div class="wrap">
+
+                <div class="eyebrow">
+                    ${t("GALERIE", "GALLERY", "المعرض")}
+                </div>
+
+                <h2>
+                    ${t("Einblicke in unsere Arbeit", "Inside our work", "لمحة عن أعمالنا")}
+                </h2>
+
+                <div class="gallery teaser">
+                    ${MEDIA.slice(0, 3).map(mediaCard).join("")}
+                </div>
+
+                <div class="cta">
+                    <p>
+                        ${t(
+                            "Mehr Fotos und Videos aus unseren Projekten.",
+                            "More photos and videos from our projects.",
+                            "المزيد من الصور والفيديوهات من مشاريعنا."
+                        )}
+                    </p>
+                    <a href="#galerie" class="btn">
+                        ${t("Zur Galerie", "View gallery", "عرض المعرض")} ↗
+                    </a>
+                </div>
+
+            </div>
+        </section>
+    `;
+}
+
+/* ---------- Lightbox ---------- */
+
+let lightboxIndex = null;
+
+const lightbox = document.createElement("div");
+lightbox.className = "lightbox";
+lightbox.setAttribute("role", "dialog");
+lightbox.setAttribute("aria-modal", "true");
+lightbox.innerHTML = `
+    <button class="lb-close" aria-label="Close">✕</button>
+    <button class="lb-prev" aria-label="Previous">‹</button>
+    <div class="lightbox-stage"></div>
+    <button class="lb-next" aria-label="Next">›</button>
+`;
+document.body.appendChild(lightbox);
+
+function youtubeFrame(id) {
+    return `<iframe
+        src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0"
+        title="YouTube"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen></iframe>`;
+}
+
+function showMedia(index) {
+
+    lightboxIndex = index;
+
+    const item = MEDIA[index];
+    const title = mediaTitle(item);
+    const stage = lightbox.querySelector(".lightbox-stage");
+
+    let body;
+
+    if (item.type === "photo") {
+        body = `<img src="${escapeAttr(item.src)}" alt="${escapeAttr(title)}">`;
+    } else if (item.type === "video") {
+        body = `<video src="${escapeAttr(item.src)}" controls autoplay playsinline
+            ${item.poster ? `poster="${escapeAttr(item.poster)}"` : ""}></video>`;
+    } else {
+        body = `
+            <div class="yt-consent">
+                <p>
+                    ${t(
+                        "Dieses Video wird von YouTube abgespielt. Beim Laden werden Daten an Google übertragen.",
+                        "This video is played via YouTube. Loading it transfers data to Google.",
+                        "يتم تشغيل هذا الفيديو عبر YouTube، وعند تحميله تُنقل بيانات إلى Google."
+                    )}
+                </p>
+                <button class="btn yt-load">
+                    ${t("Video laden", "Load video", "تشغيل الفيديو")}
+                </button>
+            </div>
+        `;
+    }
+
+    stage.innerHTML = `${body}<p>${title}</p>`;
+
+    const load = stage.querySelector(".yt-load");
+    if (load) {
+        load.addEventListener("click", () => {
+            stage.querySelector(".yt-consent").outerHTML = youtubeFrame(item.src);
+        });
+    }
+
+    const multiple = MEDIA.length > 1;
+    lightbox.querySelector(".lb-prev").style.display = multiple ? "" : "none";
+    lightbox.querySelector(".lb-next").style.display = multiple ? "" : "none";
+
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lightbox.querySelector(".lb-close").focus();
+}
+
+function closeLightbox() {
+    lightbox.classList.remove("open");
+    lightbox.querySelector(".lightbox-stage").innerHTML = "";
+    document.body.style.overflow = "";
+    const card = document.querySelector(`[data-media="${lightboxIndex}"]`);
+    lightboxIndex = null;
+    if (card) card.focus();
+}
+
+function stepMedia(direction) {
+    if (lightboxIndex === null) return;
+    showMedia((lightboxIndex + direction + MEDIA.length) % MEDIA.length);
+}
+
+lightbox.querySelector(".lb-close").addEventListener("click", closeLightbox);
+lightbox.querySelector(".lb-prev").addEventListener("click", () => stepMedia(-1));
+lightbox.querySelector(".lb-next").addEventListener("click", () => stepMedia(1));
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", event => {
+    if (lightboxIndex === null) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowRight") stepMedia(language === "ar" ? -1 : 1);
+    if (event.key === "ArrowLeft") stepMedia(language === "ar" ? 1 : -1);
+});
+
+function activateGallery() {
+
+    document.querySelectorAll("[data-media]").forEach(card => {
+        card.addEventListener("click", () => showMedia(Number(card.dataset.media)));
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+            galleryFilter = button.dataset.filter;
+            render(false);
+        });
+    });
+}
+
+/* =========================================
    ROUTING
 ========================================= */
 
@@ -2567,6 +3109,7 @@ const routes = {
     "smart-home": smartHomePage,
     "engineering": engineeringPage,
     "projekte": projectsPage,
+    "galerie": galleryPage,
     "ueber-uns": aboutPage,
     "kontakt": contactPage,
     "impressum": legalPage,
@@ -2611,6 +3154,10 @@ function updateNavigation() {
 
         "projekte": t(
             "Projekte", "Projects", "المشاريع"
+        ),
+
+        "galerie": t(
+            "Galerie", "Gallery", "المعرض"
         ),
 
         "ueber-uns": t(
@@ -2719,6 +3266,8 @@ function render(scrollToTop = true) {
     updateNavigation();
 
     activateCards();
+
+    activateGallery();
 
     closeMenu();
 
