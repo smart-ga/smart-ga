@@ -265,7 +265,7 @@ function buildScene() {
     const pv = new THREE.Group();
     for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
         const p = box(1.35, 0.05, 0.95, M.pv, c * 1.45 - 2.2, 0.12, r * 1.4 - 1.4, pv);
-        p.rotation.x = -0.24;
+        p.rotation.x = 0.24;                                   // zur Kamera/Süden geneigt
         box(0.05, 0.3, 0.05, M.frame, c * 1.45 - 2.2, -0.05, r * 1.4 - 1.0, pv);
     }
     pv.position.set(-1.8, 6.78, 0.6);
@@ -342,6 +342,48 @@ function buildScene() {
     }
     tree(-11.5, -4, 1.25); tree(10.8, -4.2, 1.1); tree(-5.8, -6.8, 0.95); tree(12, 5.8, 0.8); tree(-14, 7, 0.9);
 
+    /* Kontaktschatten (weiche Bodenverdunkelung unter Haus und Auto) */
+    const cTex = (() => {
+        const c = document.createElement("canvas"); c.width = c.height = 128;
+        const g = c.getContext("2d");
+        const r = g.createRadialGradient(64, 64, 8, 64, 64, 64);
+        r.addColorStop(0, "rgba(0,0,0,.75)"); r.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+        return new THREE.CanvasTexture(c);
+    })();
+    const cMat = new THREE.MeshBasicMaterial({ map: cTex, transparent: true, depthWrite: false });
+    [[1, 0, 17, 12], [6.4, 6.6, 3.2, 6.2]].forEach(([x, z, w, d]) => {
+        const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), cMat);
+        p.rotation.x = -Math.PI / 2;
+        p.position.set(x, 0.02, z);
+        p.renderOrder = 1;
+        scene.add(p);
+    });
+
+    /* Himmel: Verlauf + Sterne + Mond */
+    const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false,
+        uniforms: { top: { value: new THREE.Color(0x3f78c4) }, bottom: { value: new THREE.Color(0xcfe3f5) } },
+        vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        fragmentShader: "uniform vec3 top; uniform vec3 bottom; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.6 + 0.05, 0.0, 1.0); gl_FragColor = vec4(mix(bottom, top, pow(h, 0.8)), 1.0); }"
+    });
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(90, 32, 16), skyMat));
+
+    const starGeo = new THREE.BufferGeometry();
+    const starPos = [];
+    for (let i = 0; i < 900; i++) {
+        const th = Math.random() * Math.PI * 2, ph = Math.acos(rand(0.08, 1));
+        starPos.push(80 * Math.sin(ph) * Math.cos(th), 80 * Math.cos(ph), 80 * Math.sin(ph) * Math.sin(th));
+    }
+    starGeo.setAttribute("position", new THREE.Float32BufferAttribute(starPos, 3));
+    const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0, depthWrite: false });
+    scene.add(new THREE.Points(starGeo, starMat));
+
+    const moonMat = new THREE.MeshBasicMaterial({ color: 0xfff6dd, transparent: true, opacity: 0 });
+    const moon = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 16), moonMat);
+    moon.position.set(-30, 34, -55);
+    scene.add(moon);
+
     /* Licht */
     const hemi = new THREE.HemisphereLight(0xcfe6ff, 0x3a4a30, 0.8);
     scene.add(hemi);
@@ -354,15 +396,15 @@ function buildScene() {
     sun.shadow.normalBias = 0.03;
     scene.add(sun, sun.target);
 
-    const inside = new THREE.PointLight(0xffc27a, 0, 16, 2);
-    inside.position.set(-1, 2.2, 5);
+    const inside = new THREE.PointLight(0xffc27a, 0, 20, 2);
+    inside.position.set(-1, 1.2, 8);
     scene.add(inside);
 
     const alarmLight = new THREE.PointLight(0xff2a2a, 0, 18, 2);
     alarmLight.position.set(2.9, 3.4, 4.2);
     scene.add(alarmLight);
 
-    return { scene, sun, hemi, windows, blinds, inside, poolLight, alarmLight, M };
+    return { scene, sun, hemi, windows, blinds, inside, poolLight, alarmLight, M, skyMat, starMat, moonMat };
 }
 
 /* ---------- Zustand anwenden ---------- */
@@ -370,7 +412,11 @@ function buildScene() {
 const cDay = new THREE.Color(0xfff4e3), cDusk = new THREE.Color(0xff9150), cNight = new THREE.Color(0x6c86d0);
 const tmp = new THREE.Color();
 
-function applyState(s, st, now, renderer) {
+const skyDay = [new THREE.Color(0x3d7fd6), new THREE.Color(0xb9d6f0)];
+const skyDusk = [new THREE.Color(0x2b3a6b), new THREE.Color(0xf29a62)];
+const skyNight = [new THREE.Color(0x03060f), new THREE.Color(0x0d1a33)];
+
+function applyState(s, st, now, renderer, instant = false) {
 
     const day = st.day;
     const az = st.sunAngle;
@@ -382,13 +428,20 @@ function applyState(s, st, now, renderer) {
     s.hemi.intensity = lerp(0.22, 0.85, day);
     s.hemi.color.set(day > 0.5 ? 0xcfe6ff : 0x7f95cf);
     renderer.toneMappingExposure = lerp(0.95, 1.05, day);
+    if (s.bloom) { s.bloom.strength = lerp(0.7, 0.18, day); s.bloom.threshold = lerp(0.82, 0.97, day); }
+
+    const dusk = smooth(0.15, 0.5, day) * (1 - smooth(0.55, 0.9, day));
+    s.skyMat.uniforms.top.value.copy(skyNight[0]).lerp(skyDay[0], smooth(0.3, 0.9, day)).lerp(skyDusk[0], dusk * 0.6);
+    s.skyMat.uniforms.bottom.value.copy(skyNight[1]).lerp(skyDay[1], smooth(0.3, 0.9, day)).lerp(skyDusk[1], dusk);
+    s.starMat.opacity = 1 - smooth(0.05, 0.4, day);
+    s.moonMat.opacity = 1 - smooth(0.1, 0.45, day);
 
     s.windows.forEach(w => {
         const target = clamp01(st.light * 1.4 - w.order * 0.08);
-        w.level = lerp(w.level, target, 0.08);
+        w.level = instant ? target : lerp(w.level, target, 0.08);
         w.room.emissiveIntensity = w.level * 2.1;
     });
-    s.inside.intensity = st.light * 22;
+    s.inside.intensity = st.light * 9;
 
     s.blinds.forEach(b => {
         const k = Math.max(0.03, st.shade);
@@ -396,8 +449,8 @@ function applyState(s, st, now, renderer) {
         b.mesh.position.y = b.top - (b.h * k) / 2;
     });
 
-    s.M.water.emissiveIntensity = st.outdoor * 1.2;
-    s.poolLight.intensity = st.outdoor * 14;
+    s.M.water.emissiveIntensity = st.outdoor * 1.5;
+    s.poolLight.intensity = 0;
     s.M.bollard.emissiveIntensity = st.outdoor * 3;
     s.M.head.emissiveIntensity = st.outdoor * 1.5;
 
@@ -419,16 +472,25 @@ export function mount(container) {
     if (!container || mounted.has(container)) return;
     mounted.add(container);
 
-    const interactive = container.dataset.mode === "hero";
-
-    let renderer;
     try {
-        renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
+        setup(container);
     } catch (e) {
-        return;
+        console.warn("SMART GA 3D: WebGL nicht verfügbar, zeige Video.", e);
+        container.querySelector(".h3d-canvas")?.remove();
+        window.h3dFallback?.(container);
     }
+}
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+function setup(container) {
+
+    const interactive = container.dataset.mode === "hero";
+    const capture = /h3d-capture/.test(location.search);
+    const desktop = window.matchMedia("(pointer: fine)").matches && window.innerWidth > 1000;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: "high-performance" });
+
+    // Auf PC-Monitoren (Pixelverhältnis 1) intern höher rendern → scharf wie auf dem Handy
+    const dpr = capture ? 2 : Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -441,6 +503,7 @@ export function mount(container) {
     container.prepend(canvas);
 
     const s = buildScene();
+    if (desktop && !capture) s.sun.shadow.mapSize.set(4096, 4096);
     const pmrem = new THREE.PMREMGenerator(renderer);
     s.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     s.scene.environmentIntensity = 0.45;
@@ -452,7 +515,8 @@ export function mount(container) {
     const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
     const composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(s.scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.6, 0.82);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.6, 0.9);
+    s.bloom = bloom;
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
 
@@ -585,6 +649,31 @@ export function mount(container) {
 
     camera.position.set(target.x + Math.sin(0.5) * 32, 12.5, target.z + Math.cos(0.5) * 32);
     container.classList.add("webgl-ready");
+
+    // Aufnahme-Modus (nur zum Erzeugen des Ersatz-Videos): Bild für Zeitpunkt sec
+    if (capture) {
+        window.__h3d = {
+            renderAt(sec) {
+                const t = (sec / CYCLE + 0.1) % 1;
+                const elev = Math.sin(t * Math.PI * 2 - Math.PI * 0.25);
+                state.day = smooth(-0.15, 0.35, elev);
+                state.light = smooth(0.35, 0.75, 1 - state.day);
+                state.shade = smooth(0.55, 0.85, elev);
+                state.outdoor = smooth(0.45, 0.85, 1 - state.day);
+                state.alarm = 0;
+                state.sunAngle = t * Math.PI * 2;
+                applyState(s, state, sec * 1000, renderer, true);
+                const ang = 0.5 + Math.sin(sec / CYCLE * Math.PI * 2) * 0.5;
+                const r = interactive ? 30 : 32;
+                camera.position.set(target.x + Math.sin(ang) * r, 12.5, target.z + Math.cos(ang) * r);
+                camera.lookAt(target);
+                composer.render();
+                return renderer.domElement.toDataURL("image/jpeg", 0.92);
+            }
+        };
+        return;
+    }
+
     requestAnimationFrame(frame);
 }
 
