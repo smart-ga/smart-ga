@@ -1042,6 +1042,43 @@ html[dir="rtl"] .cert-seal { right: auto; left: -18px; }
 .form-error { margin: 0; color: #ff8d8d; font-size: 13px; }
 .form-note { color: var(--muted); font-size: 12px; }
 
+
+.hero-call { display: inline-flex; align-items: center; gap: 8px; padding: 14px 6px; color: var(--text); font-weight: 600; font-size: 14px; text-decoration: none; }
+.hero-call svg { width: 18px; height: 18px; fill: none; stroke: var(--cyan); stroke-width: 2; }
+.hero-trust { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--muted); font-size: 13px; }
+.hero-trust svg { width: 18px; height: 18px; fill: none; stroke: #cfd6df; stroke-width: 2; }
+
+.help-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; margin: 30px 0 28px; }
+.help-card { padding: 24px; border-radius: 16px; border: 1px solid var(--line); background: #0c1320; }
+.help-card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 15px; }
+.help-card .help-quote { margin: 16px 0 8px; color: var(--text); font-weight: 700; font-size: 17px; }
+.help-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+    background: rgba(32,243,210,.08); border: 1px solid rgba(32,243,210,.22); }
+.help-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--cyan); stroke-width: 1.8; }
+
+.about-home { background: radial-gradient(ellipse at 15% 50%, rgba(75,140,255,.09), transparent 60%), var(--surface); }
+.about-grid { display: grid; grid-template-columns: 220px minmax(0,1fr) 220px; gap: 44px; align-items: center; }
+.about-person { text-align: center; }
+.about-person img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(32,243,210,.35); }
+.about-person strong { display: block; margin-top: 14px; }
+.about-person small { color: var(--muted); }
+.cert-card { display: block; padding: 10px 10px 14px; border-radius: 14px; text-decoration: none; color: var(--text);
+    background: linear-gradient(145deg, #eef1f5, #b9c1cc); box-shadow: 0 20px 50px rgba(0,0,0,.45); transition: transform .3s; }
+.cert-card:hover { transform: translateY(-4px); }
+.cert-card img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.cert-card span { display: block; text-align: center; margin-top: 10px; color: #26303c; }
+.cert-card strong { display: block; font-size: 14px; }
+.cert-card small { font-size: 12px; color: #4b5563; }
+
+.process-step h3 { margin: 16px 0 0; }
+
+@media (max-width: 980px) {
+    .help-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; }
+    .about-grid .section-lead { margin-inline: auto; }
+    .cert-card { max-width: 260px; margin: 0 auto; }
+}
+
 @media (max-width: 980px) {
     .trust-row, .pain-grid, .process { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .process-step::after { display: none; }
@@ -1049,7 +1086,10 @@ html[dir="rtl"] .cert-seal { right: auto; left: -18px; }
     .cert-frame { max-width: 420px; }
 }
 @media (max-width: 560px) {
-    .trust-row, .pain-grid, .process, .form-row { grid-template-columns: 1fr; }
+    .trust-row, .pain-grid, .form-row { grid-template-columns: 1fr; }
+    .process { gap: 10px; }
+    .process-step { padding: 16px; }
+    .process-step h3 { font-size: 14px; }
     .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
     .cert-seal { width: 76px; height: 76px; right: -8px; bottom: -12px; }
 }
@@ -2639,6 +2679,10 @@ function t(de, en, ar) {
 
 const icons = {
 
+    phone: `
+        <path d="M8 5h5l2 6-3 2a15 15 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A21 21 0 0 1 6 7a2 2 0 0 1 2-2z"/>
+    `,
+
     check: `
         <path d="M7 16.5l6 6L25 10"/>
     `,
@@ -3960,57 +4004,39 @@ function homePage() {
 
                     <span class="eyebrow">
                         ${t(
-                            "GEBÄUDEAUTOMATION & ENGINEERING",
-                            "BUILDING AUTOMATION & ENGINEERING",
-                            "هندسة وأتمتة المباني"
+                            "SMART HOME & GEBÄUDEAUTOMATION · BREGENZ",
+                            "SMART HOME & BUILDING AUTOMATION · BREGENZ",
+                            "المنازل الذكية وأتمتة المباني · بريغنز"
                         )}
                     </span>
 
                     <h1>
-
                         ${t("GEBÄUDE", "BUILDINGS", "مبانٍ")}
-
                         <br>
-
-                        <span class="soft">
-                            ${t("VERNETZT", "CONNECTED", "مترابطة")}
-                        </span>
-
+                        <span class="soft">${t("VERNETZT", "CONNECTED", "مترابطة")}</span>
                         <br>
-
-                        <span class="glow">
-                            ${t("GEREGELT", "CONTROLLED", "ذكية")}
-                        </span>
-
+                        <span class="glow">${t("GEREGELT", "CONTROLLED", "ذكية")}</span>
                     </h1>
 
                     <p class="lead">
                         ${t(
-                            "Mehr Komfort, mehr Sicherheit und bis zu rund 20 % weniger Energiekosten: Wir planen, programmieren und betreuen Ihr Smart Home und Ihre Gebäudeautomation – aus einer Hand.",
-                            "More comfort, more security and up to around 20% lower energy costs: we design, program and support your smart home and building automation – all from one source.",
-                            "راحة أكبر وأمان أعلى وتوفير يصل إلى نحو 20% من تكاليف الطاقة: نخطط ونبرمج وندعم منزلك الذكي وأتمتة مبناك – من جهة واحدة."
+                            "Ein Zuhause, das mitdenkt – und Gebäude, die einfach funktionieren. Ich plane und programmiere Ihre Technik so, dass Sie sich um nichts mehr kümmern müssen.",
+                            "A home that thinks ahead – and buildings that simply work. I design and program your technology so you don't have to worry about it.",
+                            "منزل يفكّر معك ومبانٍ تعمل ببساطة. أخطط وأبرمج أنظمتك بحيث لا تحتاج إلى القلق بشأن أي شيء."
                         )}
                     </p>
 
                     <div class="hero-cta">
-                        <a href="#kontakt" class="btn">
-                            ${t("Kostenlose Beratung", "Free consultation", "استشارة مجانية")} ↗
+                        <a href="#anfrage" class="btn" data-scroll="anfrage">
+                            ${t("Kostenlos beraten lassen", "Get free advice", "احصل على استشارة مجانية")} ↗
                         </a>
-                        <a href="#smart-home" class="btn btn-ghost">
-                            ${svg("home")} ${t("Für Bauherren", "For homeowners", "لأصحاب المنازل")}
-                        </a>
-                        <a href="#engineering" class="btn btn-ghost">
-                            ${svg("chip")} ${t("Für Unternehmen", "For businesses", "للشركات")}
-                        </a>
+                        <a href="tel:+436764749969" class="hero-call" dir="ltr">${svg("phone")} +43 676 4749969</a>
                     </div>
 
-                    <a href="#zertifikat" class="partner-pill" data-scroll="zertifikat">
-                        <span class="pill-medal" aria-hidden="true">${svg("shield")}</span>
-                        <span>
-                            <strong>${t("Zertifizierter Loxone Silver Partner", "Certified Loxone Silver Partner", "شريك لوكسون الفضي المعتمد")}</strong>
-                            <small>${t("Planung · Konfiguration · Installation", "Design · Configuration · Installation", "تخطيط · إعداد · تركيب")}</small>
-                        </span>
-                    </a>
+                    <p class="hero-trust">
+                        ${svg("shield")}
+                        ${t("Zertifizierter Loxone Silver Partner", "Certified Loxone Silver Partner", "شريك لوكسون الفضي المعتمد")}
+                    </p>
 
                 </div>
 
@@ -4020,45 +4046,11 @@ function homePage() {
 
         </header>
 
-        ${trustStrip()}
+        ${helpSection()}
 
-        ${problemSection()}
-
-        <section class="section">
-
-            <div class="wrap">
-
-                <div class="eyebrow">
-                    ${t("IHRE LÖSUNG", "YOUR SOLUTION", "الحل المناسب لك")}
-                </div>
-
-                <h2>
-                    ${t(
-                        "Zwei Wege – ein Partner",
-                        "Two paths – one partner",
-                        "طريقان – شريك واحد"
-                    )}
-                </h2>
-
-                <p class="section-lead">
-                    ${t(
-                        "Für private Bauherren setzen wir auf Loxone. Für Unternehmen arbeiten wir herstellerunabhängig mit offenen Systemen (z. B. Siemens, SPS, DDC, KNX, BACnet, Modbus).",
-                        "For homeowners we rely on Loxone. For businesses we work vendor-independently with open systems (e.g. Siemens, PLC, DDC, KNX, BACnet, Modbus).",
-                        "لأصحاب المنازل نعتمد على لوكسون، وللشركات نعمل بأنظمة مفتوحة ومستقلة عن المصنّع (مثل Siemens وPLC وDDC وKNX وBACnet وModbus)."
-                    )}
-                </p>
-
-                ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
-
-            </div>
-
-        </section>
-
-        ${certificateSection()}
+        ${aboutSection()}
 
         ${processSection()}
-
-        ${galleryTeaser()}
 
         ${faqSection()}
 
@@ -4067,117 +4059,87 @@ function homePage() {
 }
 
 /* =========================================
-   HOME: MARKETING-BAUSTEINE
-   Reihenfolge: Versprechen → Vertrauen → Problem → Lösung →
-   Nachweis → Ablauf → Beispiele → Fragen → Anfrage
+   STARTSEITE – einfach und persönlich:
+   Versprechen → Wobei ich helfe → Wer ich bin → Ablauf → Fragen → Anfrage
 ========================================= */
 
 const CERT = {
-    img: "media/loxone/silver-zertifikat.jpg",
     preview: "media/loxone/silver-zertifikat-vorschau.jpg",
     pdf: "media/loxone/smart-ga-loxone-silver-partner-zertifikat.pdf"
 };
 
-function trustStrip() {
+function helpSection() {
 
+    // Problem und Lösung in einem Satz – kein doppelter Text
     const items = [
-        ["shield", t("Loxone Silver Partner", "Loxone Silver Partner", "شريك لوكسون الفضي"),
-            t("zertifiziert seit 12/2026", "certified since 12/2026", "معتمد منذ 12/2026")],
-        ["chip", t("Erfahrung Gebäudeautomation", "Building automation experience", "خبرة في أتمتة المباني"),
-            t("u. a. bei Siemens", "incl. at Siemens", "منها لدى Siemens")],
-        ["design", t("Master Mechatronik", "MSc Mechatronics", "ماجستير ميكاترونيكس"),
-            t("Planung bis Inbetriebnahme", "design to commissioning", "من التخطيط حتى التشغيل")],
-        ["network", t("Alles aus einer Hand", "One single contact", "جهة واحدة لكل شيء"),
-            t("Beratung · Programmierung · Support", "advice · programming · support", "استشارة · برمجة · دعم")]
+        ["energy",
+            t("„Unsere Energiekosten sind zu hoch.“", "“Our energy bills are too high.”", "«فواتير الطاقة لدينا مرتفعة جداً.»"),
+            t("Heizung, Licht und Beschattung regeln sich automatisch – nur dann, wenn sie gebraucht werden.", "Heating, lighting and shading run automatically – only when they are needed.", "تعمل التدفئة والإضاءة والتظليل تلقائياً – فقط عند الحاجة.")],
+        ["screen",
+            t("„Ich will alles einfach bedienen.“", "“I want everything to be easy to control.”", "«أريد التحكم بكل شيء بسهولة.»"),
+            t("Eine App für das ganze Haus – zu Hause und unterwegs.", "One app for the whole house – at home and on the go.", "تطبيق واحد للمنزل كله – في البيت وخارجه.")],
+        ["shield",
+            t("„Ist zu Hause alles in Ordnung?“", "“Is everything OK at home?”", "«هل كل شيء على ما يرام في المنزل؟»"),
+            t("Alarm, Kameras und Zutritt melden sich, wenn etwas passiert – sonst nicht.", "Alarm, cameras and access control alert you when something happens – and stay quiet otherwise.", "ينبهك الإنذار والكاميرات ونظام الدخول عند حدوث شيء – وإلا فلا إزعاج.")]
     ];
 
     return `
-        <section class="trust-strip" aria-label="${t("Warum SMART GA", "Why SMART GA", "لماذا SMART GA")}">
-            <div class="wrap trust-row">
-                ${items.map(([icon, title, sub]) => `
-                    <div class="trust-item">
-                        <span class="trust-icon">${svg(icon)}</span>
-                        <span><strong>${title}</strong><small>${sub}</small></span>
-                    </div>
-                `).join("")}
-            </div>
-        </section>
-    `;
-}
-
-function problemSection() {
-
-    const pains = [
-        ["energy", t("Hohe Energiekosten", "High energy bills", "فواتير طاقة مرتفعة"),
-            t("Heizung und Licht laufen, obwohl niemand im Raum ist.", "Heating and lights run while nobody is in the room.", "التدفئة والإضاءة تعمل رغم عدم وجود أحد في الغرفة.")],
-        ["screen", t("Zu viele Apps & Schalter", "Too many apps and switches", "تطبيقات ومفاتيح كثيرة"),
-            t("Jedes Gerät hat ein eigenes System – nichts spricht miteinander.", "Every device has its own system – nothing talks to each other.", "لكل جهاز نظامه الخاص – ولا شيء يتواصل مع الآخر.")],
-        ["shield", t("Sorge um Sicherheit", "Worried about security", "قلق على الأمان"),
-            t("Ist zu Hause alles in Ordnung, wenn ich unterwegs bin?", "Is everything fine at home while I'm away?", "هل كل شيء على ما يرام في المنزل أثناء غيابي؟")],
-        ["code", t("Anlagen ohne Überblick", "Systems without overview", "أنظمة بلا رؤية شاملة"),
-            t("Unternehmen: veraltete Technik, fehlende Doku, kein klarer Ansprechpartner.", "Businesses: outdated technology, missing documentation, no clear contact.", "للشركات: تقنيات قديمة، توثيق ناقص، ولا جهة مسؤولة واضحة.")]
-    ];
-
-    return `
-        <section class="section pain-section">
+        <section class="section">
             <div class="wrap">
-                <div class="eyebrow">${t("KENNEN SIE DAS?", "SOUND FAMILIAR?", "هل يبدو هذا مألوفاً؟")}</div>
-                <h2>${t("Typische Probleme, die wir lösen", "Typical problems we solve", "مشكلات شائعة نحلّها")}</h2>
-                <div class="pain-grid">
-                    ${pains.map(([icon, title, text]) => `
-                        <article class="pain-card">
-                            <span class="pain-icon">${svg(icon)}</span>
-                            <h3>${title}</h3>
-                            <p>${text}</p>
+
+                <div class="eyebrow">${t("WOBEI ICH HELFE", "HOW I HELP", "كيف أساعدك")}</div>
+                <h2>${t("Sie sagen, was Sie stört. Ich sorge dafür, dass es funktioniert.", "You tell me what bothers you. I make it work.", "أخبرني بما يزعجك، وأنا أجعله يعمل.")}</h2>
+
+                <div class="help-grid">
+                    ${items.map(([icon, quote, answer]) => `
+                        <article class="help-card">
+                            <span class="help-icon">${svg(icon)}</span>
+                            <p class="help-quote">${quote}</p>
+                            <p>${answer}</p>
                         </article>
                     `).join("")}
                 </div>
-                <p class="pain-answer">
-                    ${svg("check")}
-                    ${t(
-                        "Unsere Antwort: ein durchdachtes System, das alles verbindet, automatisch spart und sich einfach bedienen lässt.",
-                        "Our answer: one well-planned system that connects everything, saves automatically and is easy to use.",
-                        "حلّنا: نظام واحد مدروس يربط كل شيء ويوفّر تلقائياً وسهل الاستخدام."
-                    )}
-                </p>
+
+                ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
+
             </div>
         </section>
     `;
 }
 
-function certificateSection() {
+function aboutSection() {
 
     return `
-        <section class="section cert-section" id="zertifikat">
-            <div class="wrap cert-grid">
+        <section class="section about-home">
+            <div class="wrap about-grid">
 
-                <a class="cert-frame" href="${CERT.pdf}" target="_blank" rel="noopener"
-                   aria-label="${t("Zertifikat als PDF öffnen", "Open certificate as PDF", "فتح الشهادة بصيغة PDF")}">
-                    <img src="${CERT.preview}" alt="${t("Zertifikat Loxone Silver Partner – SMART GA", "Certificate Loxone Silver Partner – SMART GA", "شهادة شريك لوكسون الفضي – SMART GA")}" width="1075" height="973" decoding="async">
-                    <span class="cert-seal">${svg("shield")}<b>SILVER<br>PARTNER</b></span>
-                </a>
-
-                <div>
-                    <div class="eyebrow">${t("GEPRÜFTE QUALITÄT", "VERIFIED QUALITY", "جودة معتمدة")}</div>
-                    <h2>${t("Zertifizierter Loxone Silver Partner", "Certified Loxone Silver Partner", "شريك لوكسون الفضي المعتمد")}</h2>
-                    <p class="section-lead">
-                        ${t(
-                            "Loxone Electronics hat SMART GA nach dem Qualification Training als Silver Partner zertifiziert – für Planung, Konfiguration, Installation und Verkauf im Bereich der Gebäudeautomatisierung.",
-                            "After completing the Qualification Training, Loxone Electronics certified SMART GA as a Silver Partner – for design, configuration, installation and sales in building automation.",
-                            "بعد إتمام برنامج التدريب التأهيلي، اعتمدت Loxone Electronics شركة SMART GA شريكاً فضياً في تخطيط أنظمة أتمتة المباني وإعدادها وتركيبها وبيعها."
-                        )}
-                    </p>
-                    <ul class="check-list">
-                        <li>${svg("check")}${t("Originale Loxone-Komponenten und Herstellergarantie", "Genuine Loxone components and manufacturer warranty", "مكوّنات لوكسون أصلية مع ضمان الشركة المصنّعة")}</li>
-                        <li>${svg("check")}${t("Geschulte Planung und Programmierung nach Loxone-Standard", "Trained design and programming to Loxone standards", "تخطيط وبرمجة وفق معايير لوكسون")}</li>
-                        <li>${svg("check")}${t("Direkter Draht zu Loxone bei Support und Updates", "Direct line to Loxone for support and updates", "تواصل مباشر مع لوكسون للدعم والتحديثات")}</li>
-                    </ul>
-                    <div class="hero-cta">
-                        <a href="${CERT.pdf}" target="_blank" rel="noopener" class="btn btn-ghost">
-                            ${svg("file")} ${t("Zertifikat ansehen (PDF)", "View certificate (PDF)", "عرض الشهادة (PDF)")}
-                        </a>
+                <div class="about-person">
+                    <img src="founder.png" alt="Ahmad Alkasem" width="220" height="220">
+                    <div>
+                        <strong>Ahmad Alkasem, BSc MSc</strong>
+                        <small>${t("Gründer von SMART GA", "Founder of SMART GA", "مؤسس SMART GA")}</small>
                     </div>
                 </div>
+
+                <div>
+                    <div class="eyebrow">${t("WER HINTER SMART GA STEHT", "WHO IS BEHIND SMART GA", "من يقف وراء SMART GA")}</div>
+                    <h2>${t("Ein Ansprechpartner – von der Idee bis zur Übergabe", "One contact – from the first idea to handover", "شخص واحد تتعامل معه – من الفكرة حتى التسليم")}</h2>
+                    <p class="section-lead">
+                        ${t(
+                            "Ich bin Mechatronik-Ingenieur (Master) und habe mehrere Jahre in der Gebäudeautomation gearbeitet, unter anderem bei Siemens. Mit SMART GA bringe ich diese Erfahrung direkt zu Ihnen: Ich höre zu, erkläre verständlich und bleibe auch nach dem Einzug für Sie da.",
+                            "I'm a mechatronics engineer (Master's) and have worked in building automation for several years, including at Siemens. With SMART GA I bring that experience directly to you: I listen, explain things clearly and stay there for you after you move in.",
+                            "أنا مهندس ميكاترونيكس (ماجستير) وعملت عدة سنوات في أتمتة المباني، منها لدى Siemens. ومع SMART GA أنقل هذه الخبرة إليك مباشرة: أستمع إليك، وأشرح بوضوح، وأبقى إلى جانبك حتى بعد الانتقال."
+                        )}
+                    </p>
+                </div>
+
+                <a class="cert-card" href="${CERT.pdf}" target="_blank" rel="noopener">
+                    <img src="${CERT.preview}" alt="${t("Zertifikat Loxone Silver Partner", "Loxone Silver Partner certificate", "شهادة شريك لوكسون الفضي")}" width="1075" height="973" decoding="async">
+                    <span>
+                        <strong>Loxone Silver Partner</strong>
+                        <small>${t("Zertifikat ansehen ↗", "View certificate ↗", "عرض الشهادة ↗")}</small>
+                    </span>
+                </a>
 
             </div>
         </section>
@@ -4187,28 +4149,20 @@ function certificateSection() {
 function processSection() {
 
     const steps = [
-        [t("Kostenlose Erstberatung", "Free first consultation", "استشارة أولى مجانية"),
-            t("Wir hören zu: Gebäude, Wünsche, Budget – telefonisch oder vor Ort.", "We listen: building, wishes, budget – by phone or on site.", "نستمع إليك: المبنى والرغبات والميزانية – هاتفياً أو في الموقع.")],
-        [t("Planung & Angebot", "Design & quote", "التخطيط والعرض"),
-            t("Sie erhalten ein klares Konzept und ein transparentes Angebot.", "You receive a clear concept and a transparent quote.", "تحصل على مفهوم واضح وعرض سعر شفاف.")],
-        [t("Installation & Programmierung", "Installation & programming", "التركيب والبرمجة"),
-            t("Wir setzen um, programmieren und testen jede Funktion.", "We implement, program and test every function.", "ننفّذ ونبرمج ونختبر كل وظيفة.")],
-        [t("Übergabe & Betreuung", "Handover & support", "التسليم والدعم"),
-            t("Einweisung, Dokumentation und Support – auch nach dem Einzug.", "Training, documentation and support – also after you move in.", "تدريب وتوثيق ودعم – حتى بعد الانتقال.")]
+        t("Wir sprechen über Ihr Projekt", "We talk about your project", "نتحدث عن مشروعك"),
+        t("Sie bekommen Konzept & Angebot", "You get a concept & quote", "تحصل على مفهوم وعرض سعر"),
+        t("Ich setze um und teste alles", "I build and test everything", "أنفّذ وأختبر كل شيء"),
+        t("Übergabe – und ich bleibe erreichbar", "Handover – and I stay available", "التسليم – وأبقى متاحاً لك")
     ];
 
     return `
         <section class="section process-section">
             <div class="wrap">
-                <div class="eyebrow">${t("SO EINFACH GEHT'S", "HOW IT WORKS", "كيف نعمل")}</div>
-                <h2>${t("In 4 Schritten zum smarten Gebäude", "4 steps to a smart building", "4 خطوات نحو مبنى ذكي")}</h2>
+                <div class="eyebrow">${t("SO LÄUFT ES AB", "HOW IT WORKS", "كيف نعمل")}</div>
+                <h2>${t("Vier Schritte, kein Stress", "Four steps, no stress", "أربع خطوات بلا عناء")}</h2>
                 <ol class="process">
-                    ${steps.map(([title, text], i) => `
-                        <li class="process-step">
-                            <span class="step-no">${i + 1}</span>
-                            <h3>${title}</h3>
-                            <p>${text}</p>
-                        </li>
+                    ${steps.map((title, i) => `
+                        <li class="process-step"><span class="step-no">${i + 1}</span><h3>${title}</h3></li>
                     `).join("")}
                 </ol>
             </div>
@@ -4219,44 +4173,34 @@ function processSection() {
 function faqSection() {
 
     const faq = [
-        [t("Was kostet ein Smart Home?", "How much does a smart home cost?", "كم تكلفة المنزل الذكي؟"),
-            t("Das hängt von Größe und gewünschten Funktionen ab. Nach der kostenlosen Erstberatung erhalten Sie ein transparentes Angebot – ohne versteckte Kosten.",
-              "It depends on size and the functions you want. After the free first consultation you receive a transparent quote – no hidden costs.",
-              "يعتمد ذلك على حجم المبنى والوظائف المطلوبة. بعد الاستشارة الأولى المجانية تحصل على عرض سعر شفاف دون تكاليف خفية.")],
-        [t("Geht das auch im Bestand oder Altbau?", "Does it work in existing buildings?", "هل يمكن تطبيقه في المباني القائمة؟"),
-            t("Ja. Neben dem Neubau rüsten wir auch bestehende Gebäude nach – z. B. mit Loxone Funk-Komponenten (Air), ganz ohne Stemmarbeiten.",
-              "Yes. Besides new builds we also retrofit existing buildings – e.g. with Loxone wireless components (Air), without chiselling walls.",
-              "نعم. إلى جانب المباني الجديدة نحدّث المباني القائمة أيضاً – مثلاً بمكوّنات لوكسون اللاسلكية (Air) دون تكسير الجدران.")],
-        [t("Funktioniert alles auch ohne Internet?", "Does it work without internet?", "هل يعمل النظام دون إنترنت؟"),
-            t("Ja. Der Loxone Miniserver arbeitet lokal in Ihrem Gebäude. Das Internet brauchen Sie nur für den Fernzugriff per App.",
-              "Yes. The Loxone Miniserver runs locally in your building. Internet is only needed for remote access via the app.",
-              "نعم. يعمل Loxone Miniserver محلياً داخل مبناك، ولا تحتاج الإنترنت إلا للتحكم عن بُعد عبر التطبيق.")],
-        [t("Arbeiten Sie nur mit Loxone?", "Do you only work with Loxone?", "هل تعملون مع لوكسون فقط؟"),
-            t("Im privaten Smart Home ja. Für Unternehmen arbeiten wir herstellerunabhängig – z. B. mit Siemens, SPS, DDC, KNX, BACnet und Modbus.",
-              "For private smart homes, yes. For businesses we work vendor-independently – e.g. with Siemens, PLC, DDC, KNX, BACnet and Modbus.",
-              "في المنازل الذكية الخاصة نعم. أما للشركات فنعمل بشكل مستقل عن المصنّع – مثل Siemens وPLC وDDC وKNX وBACnet وModbus.")],
-        [t("Wer hilft mir nach der Übergabe?", "Who helps me after handover?", "من يساعدني بعد التسليم؟"),
-            t("Wir. Sie bekommen eine Einweisung, eine Dokumentation und einen festen Ansprechpartner für Änderungen, Erweiterungen und Support.",
-              "We do. You get training, documentation and a fixed contact for changes, extensions and support.",
-              "نحن. تحصل على تدريب وتوثيق وجهة تواصل ثابتة للتعديلات والتوسعات والدعم.")],
-        [t("In welcher Region sind Sie tätig?", "Which region do you cover?", "في أي منطقة تعملون؟"),
-            t("Unser Sitz ist in Bregenz, Vorarlberg. Wir betreuen Projekte in Vorarlberg und Umgebung – Engineering-Leistungen auch überregional.",
-              "We are based in Bregenz, Vorarlberg, and handle projects in Vorarlberg and the surrounding area – engineering services also nationwide.",
-              "مقرّنا في بريغنز، فورآرلبرغ. ننفّذ المشاريع في فورآرلبرغ والمناطق المحيطة – وخدمات الهندسة على نطاق أوسع.")]
+        [t("Was kostet das?", "What does it cost?", "كم يكلّف ذلك؟"),
+            t("Das hängt von Ihrem Gebäude und Ihren Wünschen ab. Nach dem ersten Gespräch bekommen Sie ein klares Angebot – ohne versteckte Kosten.",
+              "That depends on your building and your wishes. After our first talk you get a clear quote – no hidden costs.",
+              "يعتمد ذلك على مبناك ورغباتك. بعد المحادثة الأولى تحصل على عرض واضح دون تكاليف خفية.")],
+        [t("Geht das auch in einem bestehenden Haus?", "Does it work in an existing house?", "هل يمكن تطبيقه في منزل قائم؟"),
+            t("Ja. Mit Funk-Komponenten von Loxone lässt sich vieles nachrüsten – ohne Wände aufzustemmen.",
+              "Yes. With Loxone wireless components a lot can be retrofitted – without opening up walls.",
+              "نعم. بمكوّنات لوكسون اللاسلكية يمكن تحديث الكثير دون تكسير الجدران.")],
+        [t("Brauche ich dafür Internet?", "Do I need internet?", "هل أحتاج إلى الإنترنت؟"),
+            t("Nein. Alles läuft lokal in Ihrem Haus. Internet brauchen Sie nur, wenn Sie von unterwegs zugreifen möchten.",
+              "No. Everything runs locally in your house. You only need internet to control it while you're away.",
+              "لا. كل شيء يعمل محلياً في منزلك، والإنترنت مطلوب فقط للتحكم عن بُعد.")],
+        [t("Arbeiten Sie auch für Firmen?", "Do you also work for companies?", "هل تعملون مع الشركات أيضاً؟"),
+            t("Ja – herstellerunabhängig, z. B. mit Siemens, SPS, KNX oder BACnet. Für Privathäuser setze ich auf Loxone.",
+              "Yes – vendor-independent, e.g. with Siemens, PLC, KNX or BACnet. For private homes I use Loxone.",
+              "نعم – بشكل مستقل عن المصنّع، مثل Siemens وPLC وKNX وBACnet. أما للمنازل فأعتمد على لوكسون.")]
     ];
 
     return `
         <section class="section faq-section">
             <div class="wrap faq-wrap">
                 <div>
-                    <div class="eyebrow">${t("HÄUFIGE FRAGEN", "FAQ", "أسئلة شائعة")}</div>
-                    <h2>${t("Gut zu wissen", "Good to know", "من المفيد معرفته")}</h2>
-                    <p class="section-lead">${t("Ihre Frage ist nicht dabei? Rufen Sie uns einfach an.", "Your question isn't here? Just give us a call.", "سؤالك غير موجود؟ اتصل بنا.")}</p>
-                    <a href="tel:+436764749969" class="btn btn-ghost" dir="ltr">+43 676 4749969</a>
+                    <div class="eyebrow">${t("FRAGEN", "QUESTIONS", "أسئلة")}</div>
+                    <h2>${t("Was Kunden mich oft fragen", "What clients often ask me", "ما يسألني عنه العملاء غالباً")}</h2>
                 </div>
                 <div class="faq">
-                    ${faq.map(([q, a], i) => `
-                        <details class="faq-item" ${i === 0 ? "open" : ""}>
+                    ${faq.map(([q, a]) => `
+                        <details class="faq-item">
                             <summary>${q}<span class="faq-plus" aria-hidden="true"></span></summary>
                             <p>${a}</p>
                         </details>
@@ -4292,7 +4236,7 @@ function leadForm() {
             </label>
             <p class="form-error" hidden>${t("Bitte Name und Telefon oder E-Mail angeben.", "Please enter your name and phone or email.", "يرجى إدخال الاسم والهاتف أو البريد الإلكتروني.")}</p>
             <button type="submit" class="btn">${t("Anfrage senden", "Send request", "إرسال الطلب")} ↗</button>
-            <small class="form-note">${t("Öffnet Ihr E-Mail-Programm mit der fertigen Anfrage an office@smart-ga.at.", "Opens your email app with the request to office@smart-ga.at ready to send.", "يفتح تطبيق البريد لديك مع الطلب جاهزاً للإرسال إلى office@smart-ga.at.")}</small>
+            <small class="form-note">${t("Öffnet Ihr E-Mail-Programm – die Nachricht geht direkt an mich.", "Opens your email app – the message comes straight to me.", "يفتح تطبيق البريد لديك – وتصلني الرسالة مباشرة.")}</small>
         </form>
     `;
 }
@@ -4326,21 +4270,16 @@ function activateLeadForms() {
 function leadSection() {
 
     return `
-        <section class="section lead-section">
+        <section class="section lead-section" id="anfrage">
             <div class="wrap lead-grid">
                 <div>
-                    <div class="eyebrow">${t("JETZT STARTEN", "GET STARTED", "ابدأ الآن")}</div>
-                    <h2>${t("Kostenlose Erstberatung sichern", "Book your free first consultation", "احجز استشارتك الأولى المجانية")}</h2>
+                    <div class="eyebrow">${t("LASSEN SIE UNS REDEN", "LET'S TALK", "لنتحدث")}</div>
+                    <h2>${t("Erzählen Sie mir von Ihrem Projekt", "Tell me about your project", "أخبرني عن مشروعك")}</h2>
                     <p class="section-lead">${t(
-                        "Erzählen Sie uns kurz von Ihrem Projekt. Wir melden uns innerhalb von 24 Stunden (werktags) bei Ihnen.",
-                        "Tell us briefly about your project. We get back to you within 24 hours (working days).",
-                        "أخبرنا باختصار عن مشروعك، وسنتواصل معك خلال 24 ساعة (في أيام العمل)."
+                        "Das erste Gespräch ist kostenlos und unverbindlich. Ich melde mich persönlich bei Ihnen – auf Deutsch, Englisch oder Arabisch.",
+                        "The first conversation is free and without obligation. I'll get back to you personally – in German, English or Arabic.",
+                        "المحادثة الأولى مجانية ودون أي التزام. سأتواصل معك شخصياً – بالألمانية أو الإنجليزية أو العربية."
                     )}</p>
-                    <ul class="check-list">
-                        <li>${svg("check")}${t("Unverbindlich und kostenlos", "Free and without obligation", "مجانية ودون أي التزام")}</li>
-                        <li>${svg("check")}${t("Persönlicher Ansprechpartner", "Personal contact person", "جهة تواصل شخصية")}</li>
-                        <li>${svg("check")}${t("Beratung auf Deutsch, Englisch und Arabisch", "Advice in German, English and Arabic", "استشارة بالألمانية والإنجليزية والعربية")}</li>
-                    </ul>
                 </div>
                 ${leadForm()}
             </div>
