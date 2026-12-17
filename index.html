@@ -1464,7 +1464,7 @@ footer {
 
 .benefits-head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
     gap: 40px;
     align-items: center;
 }
@@ -1571,7 +1571,7 @@ footer {
     --R: 52px;    /* Dachhöhe */
     position: relative;
     width: 100%;
-    max-width: 500px;
+    max-width: 580px;
     height: 380px;
     perspective: 1000px;
 }
@@ -1901,6 +1901,11 @@ footer {
 
 .hero-3d:not(:has(.webgl-ready)) .h3d-controls,
 .hero-3d:not(:has(.webgl-ready)) .h3d-hint { display: none; }
+
+/* Smart Home: interaktives Haus im Abschnitt „Ein Zuhause, das mitdenkt" */
+.benefits .hero-3d .h3d { height: 440px; }
+.benefits .h3d-controls { gap: 2px; flex-wrap: nowrap; }
+.benefits .h3d-controls button { padding: 8px 11px; font-size: 12.5px; }
 
 @media (max-width: 1000px) {
     .hero-3d .h3d { height: 420px; }
@@ -3174,7 +3179,7 @@ function smartHomeBenefits() {
                 </div>
 
                 <div class="benefits-visual">
-                    ${house3d()}
+                    ${hero3d()}
                     <div class="benefits-stat">
                         <span class="stat-pre">${t("bis zu", "up to", "حتى")}</span>
                         <strong>20%</strong>
@@ -3464,7 +3469,7 @@ function homePage() {
 
                 </div>
 
-                ${hero3d()}
+                ${heroVisual()}
 
             </div>
 
