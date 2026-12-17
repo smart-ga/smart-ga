@@ -936,6 +936,15 @@ h3 {
     background: #2b71c7;
 }
 
+.contact-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 48px; align-items: start; }
+.contact-layout .founder-profile { grid-column: 1; }
+.contact-layout .contact-box { grid-column: 1; margin-top: 30px; }
+.contact-form-block { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 900px) {
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-form-block { grid-column: 1; grid-row: auto; margin-top: 30px; }
+}
+
 /* =========================================
    HOME: MARKETING-ABSCHNITTE
 ========================================= */
@@ -4027,10 +4036,9 @@ function homePage() {
                     </p>
 
                     <div class="hero-cta">
-                        <a href="#anfrage" class="btn" data-scroll="anfrage">
+                        <a href="#kontakt" class="btn">
                             ${t("Kostenlos beraten lassen", "Get free advice", "احصل على استشارة مجانية")} ↗
                         </a>
-                        <a href="tel:+436764749969" class="hero-call" dir="ltr">${svg("phone")} +43 676 4749969</a>
                     </div>
 
                     <p class="hero-trust">
@@ -4051,10 +4059,6 @@ function homePage() {
         ${aboutSection()}
 
         ${processSection()}
-
-        ${faqSection()}
-
-        ${leadSection()}
     `;
 }
 
@@ -4170,47 +4174,6 @@ function processSection() {
     `;
 }
 
-function faqSection() {
-
-    const faq = [
-        [t("Was kostet das?", "What does it cost?", "كم يكلّف ذلك؟"),
-            t("Das hängt von Ihrem Gebäude und Ihren Wünschen ab. Nach dem ersten Gespräch bekommen Sie ein klares Angebot – ohne versteckte Kosten.",
-              "That depends on your building and your wishes. After our first talk you get a clear quote – no hidden costs.",
-              "يعتمد ذلك على مبناك ورغباتك. بعد المحادثة الأولى تحصل على عرض واضح دون تكاليف خفية.")],
-        [t("Geht das auch in einem bestehenden Haus?", "Does it work in an existing house?", "هل يمكن تطبيقه في منزل قائم؟"),
-            t("Ja. Mit Funk-Komponenten von Loxone lässt sich vieles nachrüsten – ohne Wände aufzustemmen.",
-              "Yes. With Loxone wireless components a lot can be retrofitted – without opening up walls.",
-              "نعم. بمكوّنات لوكسون اللاسلكية يمكن تحديث الكثير دون تكسير الجدران.")],
-        [t("Brauche ich dafür Internet?", "Do I need internet?", "هل أحتاج إلى الإنترنت؟"),
-            t("Nein. Alles läuft lokal in Ihrem Haus. Internet brauchen Sie nur, wenn Sie von unterwegs zugreifen möchten.",
-              "No. Everything runs locally in your house. You only need internet to control it while you're away.",
-              "لا. كل شيء يعمل محلياً في منزلك، والإنترنت مطلوب فقط للتحكم عن بُعد.")],
-        [t("Arbeiten Sie auch für Firmen?", "Do you also work for companies?", "هل تعملون مع الشركات أيضاً؟"),
-            t("Ja – herstellerunabhängig und offen für Ihre bestehenden oder gewünschten Systeme.",
-              "Yes – vendor-independent and open to your existing or preferred systems.",
-              "نعم – بشكل مستقل عن المصنّع ومنفتح على أنظمتك الحالية أو التي ترغب بها.")]
-    ];
-
-    return `
-        <section class="section faq-section">
-            <div class="wrap faq-wrap">
-                <div>
-                    <div class="eyebrow">${t("FRAGEN", "QUESTIONS", "أسئلة")}</div>
-                    <h2>${t("Was Kunden mich oft fragen", "What clients often ask me", "ما يسألني عنه العملاء غالباً")}</h2>
-                </div>
-                <div class="faq">
-                    ${faq.map(([q, a]) => `
-                        <details class="faq-item">
-                            <summary>${q}<span class="faq-plus" aria-hidden="true"></span></summary>
-                            <p>${a}</p>
-                        </details>
-                    `).join("")}
-                </div>
-            </div>
-        </section>
-    `;
-}
-
 function leadForm() {
 
     return `
@@ -4265,26 +4228,6 @@ function activateLeadForms() {
             if (el) { e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
         };
     });
-}
-
-function leadSection() {
-
-    return `
-        <section class="section lead-section" id="anfrage">
-            <div class="wrap lead-grid">
-                <div>
-                    <div class="eyebrow">${t("LASSEN SIE UNS REDEN", "LET'S TALK", "لنتحدث")}</div>
-                    <h2>${t("Erzählen Sie mir von Ihrem Projekt", "Tell me about your project", "أخبرني عن مشروعك")}</h2>
-                    <p class="section-lead">${t(
-                        "Das erste Gespräch ist kostenlos und unverbindlich. Ich melde mich persönlich bei Ihnen – auf Deutsch, Englisch oder Arabisch.",
-                        "The first conversation is free and without obligation. I'll get back to you personally – in German, English or Arabic.",
-                        "المحادثة الأولى مجانية ودون أي التزام. سأتواصل معك شخصياً – بالألمانية أو الإنجليزية أو العربية."
-                    )}</p>
-                </div>
-                ${leadForm()}
-            </div>
-        </section>
-    `;
 }
 
 /* =========================================
@@ -4809,6 +4752,10 @@ function contactPage() {
 
                     </div>
 
+                </div>
+
+                <div class="contact-form-block">
+                    ${leadForm()}
                 </div>
 
             </div>
