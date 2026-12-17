@@ -19,6 +19,7 @@ import { EffectComposer } from "../vendor/three/jsm/postprocessing/EffectCompose
 import { RenderPass } from "../vendor/three/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "../vendor/three/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "../vendor/three/jsm/postprocessing/OutputPass.js";
+import { GTAOPass } from "../vendor/three/jsm/postprocessing/GTAOPass.js";
 
 const CYCLE = 26;                     // Sekunden für einen Tag im Automatikmodus
 const rand = (a, b) => a + Math.random() * (b - a);
@@ -36,8 +37,16 @@ function canvasTex(w, h, draw, rx = 1, ry = 1, srgb = true) {
     if (srgb) t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(rx, ry);
-    t.anisotropy = 8;
+    t.anisotropy = 16;
     return t;
+}
+
+// Relief (Bump-Map) aus derselben Zeichnung → Holzfugen, Putz, Pflaster wirken plastisch
+function bumpOf(tex) {
+    const b = tex.clone();
+    b.colorSpace = THREE.NoColorSpace;
+    b.needsUpdate = true;
+    return b;
 }
 
 const noise = (g, w, h, n, a, light = true) => {
@@ -48,22 +57,30 @@ const noise = (g, w, h, n, a, light = true) => {
 };
 
 const TEX = {
-    wood: () => canvasTex(512, 512, (g, w, h) => {
-        for (let x = 0; x < w; x += 24) {
+    wood: () => canvasTex(1024, 1024, (g, w, h) => {
+        for (let x = 0; x < w; x += 48) {
             g.fillStyle = `hsl(${24 + rand(-3, 3)}, ${rand(38, 50)}%, ${rand(34, 46)}%)`;
-            g.fillRect(x, 0, 21, h);
-            for (let y = 0; y < h; y += 3) {
-                g.fillStyle = `rgba(70,35,12,${rand(0, .18)})`;
-                g.fillRect(x + rand(0, 20), y, rand(1, 3), rand(8, 40));
+            g.fillRect(x, 0, 43, h);
+            // Maserung
+            for (let y = 0; y < h; y += 2) {
+                g.fillStyle = `rgba(70,35,12,${rand(0, .16)})`;
+                g.fillRect(x + rand(0, 42), y, rand(1, 2.5), rand(14, 70));
             }
-            g.fillStyle = "rgba(20,10,5,.55)";
-            g.fillRect(x + 21, 0, 3, h);
+            for (let k = 0; k < 6; k++) {
+                g.fillStyle = `rgba(255,220,170,${rand(.03, .08)})`;
+                g.fillRect(x + rand(2, 38), 0, rand(1, 3), h);
+            }
+            // Fuge mit Lichtkante
+            g.fillStyle = "rgba(15,8,4,.8)";
+            g.fillRect(x + 43, 0, 5, h);
+            g.fillStyle = "rgba(255,230,200,.12)";
+            g.fillRect(x, 0, 2, h);
         }
     }, 3, 1),
 
-    plaster: () => canvasTex(256, 256, (g, w, h) => {
+    plaster: () => canvasTex(512, 512, (g, w, h) => {
         g.fillStyle = "#eeebe5"; g.fillRect(0, 0, w, h);
-        noise(g, w, h, 5000, .05, false); noise(g, w, h, 3000, .25);
+        noise(g, w, h, 22000, .05, false); noise(g, w, h, 12000, .22);
     }, 4, 4),
 
     concrete: () => canvasTex(256, 256, (g, w, h) => {
@@ -71,9 +88,9 @@ const TEX = {
         noise(g, w, h, 6000, .08, false); noise(g, w, h, 4000, .12);
     }, 4, 4),
 
-    gravel: () => canvasTex(256, 256, (g, w, h) => {
+    gravel: () => canvasTex(512, 512, (g, w, h) => {
         g.fillStyle = "#4b4f55"; g.fillRect(0, 0, w, h);
-        noise(g, w, h, 9000, .25, false); noise(g, w, h, 6000, .18);
+        noise(g, w, h, 36000, .25, false); noise(g, w, h, 24000, .18);
     }, 5, 5),
 
     pv: () => canvasTex(512, 320, (g, w, h) => {
@@ -94,18 +111,19 @@ const TEX = {
         }
     }),
 
-    paving: () => canvasTex(512, 512, (g, w, h) => {
-        g.fillStyle = "#8d8a85"; g.fillRect(0, 0, w, h);
-        for (let y = 0; y < h; y += 64) for (let x = (y / 64) % 2 ? -64 : 0; x < w; x += 128) {
+    paving: () => canvasTex(1024, 1024, (g, w, h) => {
+        g.fillStyle = "#5e5b57"; g.fillRect(0, 0, w, h);
+        for (let y = 0; y < h; y += 128) for (let x = (y / 128) % 2 ? -128 : 0; x < w; x += 256) {
             g.fillStyle = `hsl(36, 5%, ${rand(58, 70)}%)`;
-            g.fillRect(x + 3, y + 3, 122, 58);
+            g.fillRect(x + 5, y + 5, 246, 118);
+            g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(x + 5, y + 5, 246, 3);
         }
-        noise(g, w, h, 6000, .08, false);
+        noise(g, w, h, 30000, .08, false); noise(g, w, h, 12000, .06);
     }, 2, 3),
 
-    grass: () => canvasTex(512, 512, (g, w, h) => {
+    grass: () => canvasTex(1024, 1024, (g, w, h) => {
         g.fillStyle = "#3b5631"; g.fillRect(0, 0, w, h);
-        for (let i = 0; i < 16000; i++) {
+        for (let i = 0; i < 60000; i++) {
             g.fillStyle = `hsl(${rand(80, 110)}, ${rand(22, 38)}%, ${rand(18, 34)}%)`;
             g.fillRect(Math.random() * w, Math.random() * h, 1.5, rand(2, 5));
         }
@@ -149,7 +167,7 @@ function mesh(geo, mat, x = 0, y = 0, z = 0, parent, shadow = true) {
     return m;
 }
 const box = (w, h, d, mat, x, y, z, p, s) => mesh(new THREE.BoxGeometry(w, h, d), mat, x, y, z, p, s);
-const rbox = (w, h, d, r, mat, x, y, z, p) => mesh(new RoundedBoxGeometry(w, h, d, 4, r), mat, x, y, z, p);
+const rbox = (w, h, d, r, mat, x, y, z, p) => mesh(new RoundedBoxGeometry(w, h, d, 3, r), mat, x, y, z, p);
 
 /* ---------- Szene ---------- */
 
@@ -157,21 +175,23 @@ function buildScene() {
 
     const scene = new THREE.Scene();
 
+    const tWood = TEX.wood(), tPlaster = TEX.plaster(), tPaving = TEX.paving(), tConcrete = TEX.concrete(), tGravel = TEX.gravel();
+
     const M = {
-        plaster: new THREE.MeshStandardMaterial({ map: TEX.plaster(), roughness: 0.92 }),
-        concrete: new THREE.MeshStandardMaterial({ map: TEX.concrete(), roughness: 0.95 }),
+        plaster: new THREE.MeshStandardMaterial({ map: tPlaster, bumpMap: bumpOf(tPlaster), bumpScale: 0.6, roughness: 0.9 }),
+        concrete: new THREE.MeshStandardMaterial({ map: tConcrete, bumpMap: bumpOf(tConcrete), bumpScale: 0.8, roughness: 0.95 }),
         slab:    new THREE.MeshStandardMaterial({ color: 0x272c33, roughness: 0.55, metalness: 0.25 }),
-        gravel:  new THREE.MeshStandardMaterial({ map: TEX.gravel(), roughness: 1 }),
+        gravel:  new THREE.MeshStandardMaterial({ map: tGravel, bumpMap: bumpOf(tGravel), bumpScale: 2, roughness: 1 }),
         frame:   new THREE.MeshStandardMaterial({ color: 0x1f2328, roughness: 0.35, metalness: 0.7 }),
-        wood:    new THREE.MeshStandardMaterial({ map: TEX.wood(), roughness: 0.75 }),
+        wood:    new THREE.MeshStandardMaterial({ map: tWood, bumpMap: bumpOf(tWood), bumpScale: 2.2, roughness: 0.68 }),
         garage:  new THREE.MeshStandardMaterial({ map: TEX.garage(), roughness: 0.45, metalness: 0.5 }),
         pv:      new THREE.MeshPhysicalMaterial({ map: TEX.pv(), roughness: 0.18, metalness: 0.5, clearcoat: 1, clearcoatRoughness: 0.08 }),
-        paving:  new THREE.MeshStandardMaterial({ map: TEX.paving(), roughness: 0.9 }),
+        paving:  new THREE.MeshStandardMaterial({ map: tPaving, bumpMap: bumpOf(tPaving), bumpScale: 1.6, roughness: 0.85 }),
         grass:   new THREE.MeshStandardMaterial({ map: TEX.grass(), roughness: 1, alphaMap: TEX.fade(), transparent: true, depthWrite: false }),
-        deck:    new THREE.MeshStandardMaterial({ map: TEX.wood(), color: 0xc49a72, roughness: 0.8 }),
+        deck:    new THREE.MeshStandardMaterial({ map: tWood, bumpMap: bumpOf(tWood), bumpScale: 2, color: 0xc49a72, roughness: 0.7 }),
         blind:   new THREE.MeshStandardMaterial({ color: 0x59616b, roughness: 0.45, metalness: 0.6 }),
         trunk:   new THREE.MeshStandardMaterial({ color: 0x4e3a2b, roughness: 1 }),
-        leaves:  [0x41753a, 0x35662f, 0x4d8442, 0x2f5a2a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 })),
+        leaves:  [0x41753a, 0x35662f, 0x4d8442, 0x2f5a2a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82 })),
         hedge:   new THREE.MeshStandardMaterial({ color: 0x2f5b2c, roughness: 0.9 }),
         coping:  new THREE.MeshStandardMaterial({ color: 0xe4e0d8, roughness: 0.7 }),
         water:   new THREE.MeshPhysicalMaterial({ color: 0x1593b8, roughness: 0.03, metalness: 0.1, clearcoat: 1, emissive: 0x18c6ff, emissiveIntensity: 0 }),
@@ -200,14 +220,18 @@ function buildScene() {
     const house = new THREE.Group();
     scene.add(house);
 
-    box(9.4, 0.25, 6.9, M.concrete, -0.5, 0.12, 0, house);                 // Sockel
-    box(9, 3, 6.5, M.plaster, -0.5, 1.75, 0, house);                       // EG
-    box(9.7, 0.34, 7.2, M.slab, -0.5, 3.42, 0, house);                     // Deckenplatte
-    box(6.4, 2.8, 6.2, M.wood, -1.8, 5.0, 0.6, house);                     // OG Holz
-    box(7.1, 0.32, 6.9, M.slab, -1.8, 6.56, 0.6, house);                   // Flachdach
+    // leicht gerundete Kanten fangen Licht ein → wirkt wie echtes Bauteil statt Computer-Kiste
+    rbox(9.4, 0.25, 6.9, 0.03, M.concrete, -0.5, 0.12, 0, house);          // Sockel
+    rbox(9, 3, 6.5, 0.04, M.plaster, -0.5, 1.75, 0, house);                // EG
+    rbox(9.7, 0.34, 7.2, 0.04, M.slab, -0.5, 3.42, 0, house);              // Deckenplatte
+    rbox(6.4, 2.8, 6.2, 0.03, M.wood, -1.8, 5.0, 0.6, house);              // OG Holz
+    rbox(7.1, 0.32, 6.9, 0.04, M.slab, -1.8, 6.56, 0.6, house);            // Flachdach
     box(6.7, 0.04, 6.5, M.gravel, -1.8, 6.74, 0.6, house, false);          // Kies
-    box(4.3, 2.75, 6, M.plaster, 6.35, 1.6, -0.25, house);                 // Garage
-    box(4.7, 0.3, 6.4, M.slab, 6.35, 3.1, -0.25, house);
+    // Attika-Blech rund um das Dach
+    [[7.14, 0.12, 0.1, -1.8, 6.78, 4.03], [7.14, 0.12, 0.1, -1.8, 6.78, -2.83],
+     [0.1, 0.12, 6.9, -5.35, 6.78, 0.6], [0.1, 0.12, 6.9, 1.75, 6.78, 0.6]].forEach(([w, h, d, x, y, z]) => box(w, h, d, M.frame, x, y, z, house));
+    rbox(4.3, 2.75, 6, 0.04, M.plaster, 6.35, 1.6, -0.25, house);          // Garage
+    rbox(4.7, 0.3, 6.4, 0.04, M.slab, 6.35, 3.1, -0.25, house);
     box(3.4, 2.2, 0.08, M.garage, 6.35, 1.35, 2.78, house);                // Tor
 
     // Wallbox
@@ -238,6 +262,7 @@ function buildScene() {
         box(0.09, h, 0.14, M.frame, -w / 2, 0, 0, g);
         box(0.09, h, 0.14, M.frame, w / 2, 0, 0, g);
         if (w > 2) box(0.06, h, 0.1, M.frame, 0, 0, 0, g);
+        box(w + 0.3, 0.05, 0.26, M.frame, 0, -h / 2 - 0.07, 0.1, g);      // Fensterbank (Alu)
         g.position.set(x, y, z);
         g.rotation.y = rotY;
         house.add(g);
@@ -330,9 +355,9 @@ function buildScene() {
     function tree(x, z, s) {
         const t = new THREE.Group();
         mesh(new THREE.CylinderGeometry(0.12 * s, 0.2 * s, 2.2 * s, 10), M.trunk, 0, 1.1 * s, 0, t);
-        for (let i = 0; i < 7; i++) {
-            const r = rand(0.7, 1.15) * s;
-            const c = mesh(new THREE.IcosahedronGeometry(r, 3), M.leaves[i % 4],
+        for (let i = 0; i < 13; i++) {
+            const r = rand(0.5, 1.0) * s;
+            const c = mesh(new THREE.IcosahedronGeometry(r, 4), M.leaves[i % 4],
                 rand(-0.7, 0.7) * s, rand(2.3, 3.3) * s, rand(-0.7, 0.7) * s, t);
             c.scale.y = rand(0.85, 1.05);
         }
@@ -341,6 +366,64 @@ function buildScene() {
         scene.add(t);
     }
     tree(-11.5, -4, 1.25); tree(10.8, -4.2, 1.1); tree(-5.8, -6.8, 0.95); tree(12, 5.8, 0.8); tree(-14, 7, 0.9);
+
+    /* Echte Grashalme (Instancing) mit leichtem Wind */
+    const grassUniforms = { uTime: { value: 0 } };
+    {
+        const many = window.matchMedia("(pointer: fine)").matches ? 60000 : 22000;
+        const blade = new THREE.PlaneGeometry(0.045, 0.26, 1, 3);
+        const pos = blade.attributes.position;
+        for (let i = 0; i < pos.count; i++) {                   // nach oben spitz zulaufen
+            const y = pos.getY(i) + 0.13;
+            pos.setX(i, pos.getX(i) * (1 - y / 0.26));
+            pos.setY(i, y);
+        }
+        blade.computeVertexNormals();
+        const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, side: THREE.DoubleSide });
+        mat.onBeforeCompile = sh => {
+            sh.uniforms.uTime = grassUniforms.uTime;
+            sh.vertexShader = "uniform float uTime;\n" + sh.vertexShader.replace("#include <begin_vertex>", `
+                #include <begin_vertex>
+                vec4 ip = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+                float k = position.y / 0.26;
+                transformed.x += sin(uTime * 1.6 + ip.x * 0.7 + ip.z * 0.5) * 0.05 * k * k;
+                transformed.z += cos(uTime * 1.3 + ip.x * 0.4) * 0.03 * k * k;
+            `);
+            // Halme bekommen von unten nach oben einen Farbverlauf
+            sh.vertexShader = sh.vertexShader.replace("void main() {", "varying float vK;\nvoid main() { vK = position.y / 0.26;");
+            sh.fragmentShader = "varying float vK;\n" + sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n diffuseColor.rgb *= mix(0.45, 1.15, vK);");
+        };
+        const blocked = (x, z) =>
+            (x > -5.6 && x < 8.8 && z > -3.8 && z < 3.8) ||          // Haus + Garage
+            (x > 3.9 && x < 8.7 && z > 2 && z < 13) ||               // Einfahrt
+            (x > 2.3 && x < 4.2 && z > 3 && z < 8.6) ||              // Weg
+            (x > -6.1 && x < 1.7 && z > 3.4 && z < 6.8) ||           // Terrasse
+            (x > -12.1 && x < -6.5 && z > 2.6 && z < 5.8) ||         // Pool
+            (x > -13.1 && x < -12.1 && z > -2.1 && z < 5.1) ||       // Hecke
+            (x > -12.6 && x < -5 && z > -3.1 && z < -2.1);
+        const grass = new THREE.InstancedMesh(blade, mat, many);
+        const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+        const col = new THREE.Color();
+        let n = 0, guard = 0;
+        while (n < many && guard++ < many * 4) {
+            const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 13.5;
+            const x = Math.cos(a) * r, z = Math.sin(a) * r;
+            if (blocked(x, z)) continue;
+            if (r > 8.5 && Math.random() < Math.pow((r - 8.5) / 5, 1.4)) continue; // zum Rand hin ausdünnen
+            e.set(rand(-0.25, 0.25), Math.random() * Math.PI, rand(-0.25, 0.25));
+            q.setFromEuler(e);
+            const h = rand(0.55, 1.25);
+            sc.set(rand(0.8, 1.3), h, 1);
+            m4.compose(v.set(x, 0, z), q, sc);
+            grass.setMatrixAt(n, m4);
+            grass.setColorAt(n, col.setHSL(rand(0.22, 0.3), rand(0.35, 0.55), rand(0.2, 0.32)));
+            n++;
+        }
+        grass.count = n;
+        grass.receiveShadow = true;
+        grass.castShadow = false;
+        scene.add(grass);
+    }
 
     /* Kontaktschatten (weiche Bodenverdunkelung unter Haus und Auto) */
     const cTex = (() => {
@@ -399,7 +482,7 @@ function buildScene() {
     const sun = new THREE.DirectionalLight(0xffffff, 2.4);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 });
+    Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15, near: 1, far: 70 });
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.03;
     scene.add(sun, sun.target);
@@ -412,7 +495,7 @@ function buildScene() {
     alarmLight.position.set(2.9, 3.4, 4.2);
     scene.add(alarmLight);
 
-    return { scene, sun, hemi, windows, blinds, inside, poolLight, alarmLight, M, skyMat, starMat, moonMat };
+    return { scene, sun, hemi, windows, blinds, inside, poolLight, alarmLight, M, skyMat, starMat, moonMat, grassUniforms };
 }
 
 /* ---------- Zustand anwenden ---------- */
@@ -429,7 +512,7 @@ function applyState(s, st, now, renderer, instant = false) {
     const day = st.day;
     const az = st.sunAngle;
 
-    s.sun.position.set(Math.cos(az) * 20, lerp(3, 22, day), Math.sin(az) * 10 + 12);
+    s.sun.position.set(Math.cos(az) * 22, lerp(3, 15, day), Math.sin(az) * 10 + 7);   // flacher → lange, sichtbare Schatten
     s.sun.intensity = lerp(0.12, 2.7, day);
     tmp.copy(cNight).lerp(cDusk, smooth(0, 0.45, day)).lerp(cDay, smooth(0.45, 1, day));
     s.sun.color.copy(tmp);
@@ -500,9 +583,9 @@ function setup(container) {
 
     // Auf PC-Monitoren (Pixelverhältnis 1) intern höher rendern → scharf wie auf dem Handy
     // Große Bühne (ganze Box): Auflösung etwas begrenzen, damit es auch auf schwächeren PCs flüssig bleibt
-    const dpr = capture ? 2 : stage
-        ? Math.min(1.5, Math.max(window.devicePixelRatio || 1, 1.25))
-        : Math.min(2, Math.max(window.devicePixelRatio || 1, 1.5));
+    // Höchste Qualität: intern mit doppelter Auflösung rendern. Ist der Rechner zu langsam,
+    // wird automatisch eine Stufe zurückgeschaltet (siehe "adaptiv" unten).
+    let dpr = capture ? 2 : Math.min(2, Math.max(window.devicePixelRatio || 1, desktop ? 2 : 1.5));
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -524,9 +607,20 @@ function setup(container) {
     const target = new THREE.Vector3(-0.6, 2.4, 1.4);
 
     /* Nachbearbeitung: Kantenglättung (MSAA) + Leuchten (Bloom) */
-    const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+    const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: desktop || capture ? 8 : 4 });
     const composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(s.scene, camera));
+
+    // Umgebungsverdeckung (GTAO): weiche Kontaktschatten in Ecken, unter Dach, Fenstern, Auto
+    let ao = null;
+    if (desktop || capture) {
+        ao = new GTAOPass(s.scene, camera, 1, 1);
+        ao.output = GTAOPass.OUTPUT.Default;
+        ao.blendIntensity = 1;
+        ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.5, scale: 1.3, samples: 16, distanceFallOff: 1 });
+        ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
+        composer.addPass(ao);
+    }
     const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.6, 0.9);
     s.bloom = bloom;
     composer.addPass(bloom);
@@ -555,6 +649,7 @@ function setup(container) {
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         composer.setSize(w, h);
+        if (ao) ao.setSize(w * dpr, h * dpr);
         bloom.setSize(w * dpr * 0.5, h * dpr * 0.5);
         camera.aspect = w / h;
         // Bühne: Haus seitlich neben den Text schieben (rechts, bei Arabisch links)
@@ -663,8 +758,23 @@ function setup(container) {
         }
         controls.update();
 
+        s.grassUniforms.uTime.value = now / 1000;
         composer.render();
+
+        // adaptiv: läuft es zu langsam, eine Qualitätsstufe zurück (erst Auflösung, dann AO)
+        if (perf.n++ >= 0) perf.sum += dt;
+        if (perf.n === 91) {
+            const avg = perf.sum / 90;
+            perf.n = 0; perf.sum = 0;
+            if (avg > 0.034 && perf.level < 2) {
+                perf.level++;
+                if (perf.level === 1) { dpr = Math.max(1.25, dpr - 0.5); renderer.setPixelRatio(dpr); }
+                if (perf.level === 2 && ao) { ao.enabled = false; }
+                resize();
+            }
+        }
     }
+    const perf = { n: -30, sum: 0, level: 0 };
 
     camera.position.set(target.x + Math.sin(0.5) * 32, 12.5, target.z + Math.cos(0.5) * 32);
     container.classList.add("webgl-ready");
@@ -672,6 +782,7 @@ function setup(container) {
     // Aufnahme-Modus (nur zum Erzeugen des Ersatz-Videos): Bild für Zeitpunkt sec
     if (capture) {
         window.__h3d = {
+            s, ao, renderer,
             renderAt(sec) {
                 const t = (sec / CYCLE + 0.1) % 1;
                 const elev = Math.sin(t * Math.PI * 2 - Math.PI * 0.25);
@@ -682,6 +793,7 @@ function setup(container) {
                 state.alarm = 0;
                 state.sunAngle = t * Math.PI * 2;
                 applyState(s, state, sec * 1000, renderer, true);
+                s.grassUniforms.uTime.value = sec;
                 const ang = 0.5 + Math.sin(sec / CYCLE * Math.PI * 2) * 0.5;
                 const r = interactive ? 30 : 32;
                 camera.position.set(target.x + Math.sin(ang) * r, 12.5, target.z + Math.cos(ang) * r);
