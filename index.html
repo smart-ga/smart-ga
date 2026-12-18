@@ -2715,6 +2715,18 @@ html[dir="rtl"] .eyebrow {
     /* Galerie: 2 Spalten */
     .gallery, .gallery.teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
+
+/* Smart Home: Zielgruppen / Gebäudetypen */
+.sectors { margin: 10px 0 60px; }
+.sectors h2 { margin-top: 6px; }
+.feature-grid.sectors-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 300px; margin-top: 26px; }
+.feature-grid.sectors-grid p { max-height: none; opacity: 1; font-size: 13px; }
+@media (max-width: 1000px) { .feature-grid.sectors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+    .feature-grid.sectors-grid { grid-auto-rows: 210px; }
+    .feature-grid.sectors-grid .feature-tile p {
+        display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 11.5px; line-height: 1.4; }
+}
 </style>
 </head>
 
@@ -2815,6 +2827,15 @@ function t(de, en, ar) {
 ========================================= */
 
 const icons = {
+
+    house: `<path d="M4 15L16 5l12 10"/><path d="M7 13v13h18V13"/><path d="M13 26v-7h6v7"/>`,
+    building: `<path d="M7 28V5h18v23"/><path d="M4 28h24"/><path d="M11 10h3M18 10h3M11 15h3M18 15h3M11 20h3M18 20h3"/><path d="M14 28v-4h4v4"/>`,
+    hotel: `<path d="M4 25V8"/><path d="M4 20h24v5"/><path d="M28 20v-4a4 4 0 0 0-4-4H14v8"/><circle cx="9" cy="15" r="2.6"/>`,
+    food: `<path d="M9 4v9a3 3 0 0 0 6 0V4M12 4v24"/><path d="M22 28V4c-3 2-4 6-4 10h4"/>`,
+    cart: `<path d="M3 5h4l3 15h15l3-11H9"/><circle cx="12" cy="25" r="2"/><circle cx="23" cy="25" r="2"/>`,
+    school: `<path d="M3 12l13-6 13 6-13 6z"/><path d="M8 15v6c3 3 13 3 16 0v-6"/><path d="M29 12v8"/>`,
+    bag: `<path d="M6 10h20l-2 18H8z"/><path d="M11 13V8a5 5 0 0 1 10 0v5"/>`,
+    office: `<rect x="4" y="10" width="24" height="16" rx="2"/><path d="M12 10V6h8v4M4 17h24"/>`,
 
     phone: `
         <path d="M8 5h5l2 6-3 2a15 15 0 0 0 7 7l2-3 6 2v5a2 2 0 0 1-2 2A21 21 0 0 1 6 7a2 2 0 0 1 2-2z"/>
@@ -3577,6 +3598,16 @@ const STOCK_PHOTOS = {
         screen:  18471537,   // Anlagen mit HMI-Touchpanels
         test:    21812146    // Techniker am Schaltschrank (Inbetriebnahme)
     },
+    sektoren: {
+        haus:       4626268,    // modernes Einfamilienhaus in der Dämmerung
+        wohnbau:    19963723,   // Wohnanlage mit Balkonen
+        hotel:      271639,     // Hotelzimmer
+        gastro:     31491025,   // Restaurant
+        markt:      264636,     // Supermarkt
+        handel:     1488463,    // Geschäft / Shopping
+        bildung:    19216238,   // Klassenzimmer
+        buero:      380768      // Büro
+    },
     bereiche: {
         home:    "https://www.loxone.com/dede/wp-content/uploads/sites/2/2026/03/loxone-smart-home-neubau.jpg",   // Loxone Smart Home
         chip:    34207359    // Industrieroboter / Fertigung
@@ -3643,7 +3674,7 @@ function featureTiles(items, options = {}) {
                     style="--accent:${colors[index % colors.length]}">
 
                     <div class="feature-fallback">${svg(item.icon)}</div>
-                    ${featurePhoto(item.icon, item.title, folder)}
+                    ${featurePhoto(item.photo || item.icon, item.title, folder)}
                     ${extraPhoto(item.icon, item.title, folder)}
                     <div class="feature-shade"></div>
 
@@ -3973,6 +4004,57 @@ function loxoneAppShowcase() {
                 </ul>
             </div>
 
+        </section>
+    `;
+}
+
+function smartHomeSectors() {
+
+    const items = [
+        { photo: "haus", icon: "house",
+          title: t("Einfamilienhäuser", "Family homes", "المنازل والفلل"),
+          description: t("Komfort, Sicherheit und niedrigere Energiekosten – im Neubau und im Bestand.", "Comfort, security and lower energy costs – in new and existing homes.", "راحة وأمان وتكاليف طاقة أقل – في البناء الجديد والقائم."),
+          tech: t("Licht · Klima · Beschattung · Alarm", "Lighting · climate · shading · alarm", "إضاءة · مناخ · تظليل · إنذار") },
+        { photo: "wohnbau", icon: "building",
+          title: t("Wohnungen & Wohnanlagen", "Apartments & residential", "الشقق والمجمعات السكنية"),
+          description: t("Jede Wohnung smart, zentrale Zutritts- und Energieverwaltung für Bauträger und Hausverwaltungen.", "Every flat smart, central access and energy management for developers and property managers.", "كل شقة ذكية، مع إدارة مركزية للدخول والطاقة للمطورين وإدارات العقارات."),
+          tech: t("Gegensprechanlage · Zähler · Zutritt", "Intercom · metering · access", "إنتركم · عدادات · دخول") },
+        { photo: "hotel", icon: "hotel",
+          title: t("Hotels & Ferienwohnungen", "Hotels & holiday rentals", "الفنادق والشقق الفندقية"),
+          description: t("Zimmer heizen erst beim Check-in, Licht aus beim Verlassen, Zutritt per Code – zufriedene Gäste, weniger Kosten.", "Rooms heat up at check-in, lights off when guests leave, keyless access – happier guests, lower costs.", "تدفئة الغرفة عند تسجيل الدخول، وإطفاء الإضاءة عند المغادرة، ودخول بالرمز – ضيوف أسعد وتكاليف أقل."),
+          tech: t("Check-in · Zimmersteuerung · Zutritt", "Check-in · room control · access", "تسجيل الدخول · التحكم بالغرف · الدخول") },
+        { photo: "gastro", icon: "food",
+          title: t("Restaurants & Cafés", "Restaurants & cafés", "المطاعم والمقاهي"),
+          description: t("Lichtstimmungen auf Knopfdruck, Musik in jedem Bereich und Lüftung, die sich nach Besucherzahl richtet.", "Lighting moods at a touch, music in every zone and ventilation that follows the number of guests.", "أجواء إضاءة بلمسة، موسيقى في كل منطقة، وتهوية حسب عدد الزوار."),
+          tech: t("Lichtszenen · Audio · Lüftung", "Light scenes · audio · ventilation", "مشاهد إضاءة · صوت · تهوية") },
+        { photo: "markt", icon: "cart",
+          title: t("Märkte & Supermärkte", "Markets & supermarkets", "الأسواق والسوبرماركت"),
+          description: t("Kühlung, Beleuchtung und Klima zentral überwacht – mit Alarm bei Störungen, bevor Ware verdirbt.", "Refrigeration, lighting and climate monitored centrally – with alerts before goods spoil.", "مراقبة مركزية للتبريد والإضاءة والمناخ – مع تنبيه قبل تلف البضائع."),
+          tech: t("Kühlüberwachung · Energie · Licht", "Cooling monitor · energy · light", "مراقبة التبريد · طاقة · إضاءة") },
+        { photo: "handel", icon: "bag",
+          title: t("Geschäfte & Einkaufszentren", "Shops & malls", "المحلات والمولات"),
+          description: t("Schaufenster und Flächen automatisch beleuchtet, Öffnungszeiten-Steuerung und Energie-Monitoring je Mieter.", "Automatic lighting for windows and floors, opening-hours control and energy monitoring per tenant.", "إضاءة تلقائية للواجهات والمساحات، تحكم حسب ساعات العمل ومراقبة الطاقة لكل مستأجر."),
+          tech: t("Zeitprogramme · Zähler · Sicherheit", "Schedules · metering · security", "جداول زمنية · عدادات · أمان") },
+        { photo: "bildung", icon: "school",
+          title: t("Schulen & Kindergärten", "Schools & kindergartens", "المدارس ورياض الأطفال"),
+          description: t("Gute Luft im Klassenzimmer, Licht nur bei Belegung und einfache Bedienung für Lehrkräfte.", "Healthy air in classrooms, lights only when occupied and simple controls for teachers.", "هواء صحي في الصفوف، إضاءة عند الاستخدام فقط، وتحكم سهل للمعلمين."),
+          tech: t("CO₂-Lüftung · Präsenz · Zeitpläne", "CO₂ ventilation · presence · schedules", "تهوية CO₂ · حضور · جداول") },
+        { photo: "buero", icon: "office",
+          title: t("Büros & Praxen", "Offices & practices", "المكاتب والعيادات"),
+          description: t("Arbeitsplätze mit optimalem Licht und Klima, Zutritt für Mitarbeitende und weniger Verbrauch nach Feierabend.", "Workplaces with ideal light and climate, staff access control and less consumption after hours.", "بيئة عمل بإضاءة ومناخ مثاليين، تحكم بدخول الموظفين، واستهلاك أقل بعد الدوام."),
+          tech: t("Raumklima · Zutritt · Energie", "Room climate · access · energy", "مناخ الغرف · دخول · طاقة") }
+    ];
+
+    return `
+        <section class="sectors">
+            <div class="eyebrow">${t("FÜR JEDES GEBÄUDE", "FOR EVERY BUILDING", "لكل أنواع المباني")}</div>
+            <h2>${t("Smarte Lösungen für Ihr Gebäude", "Smart solutions for your building", "حلول ذكية لمبناك")}</h2>
+            <p class="section-lead">${t(
+                "Ob Einfamilienhaus, Hotel oder Supermarkt – wir planen das System passend zu Ihrem Gebäude, Ihrem Betrieb und Ihrem Budget.",
+                "Whether a family home, hotel or supermarket – we design the system to fit your building, your operation and your budget.",
+                "سواء كان منزلاً أو فندقاً أو سوبرماركت – نصمم النظام بما يناسب مبناك وطبيعة عملك وميزانيتك."
+            )}</p>
+            ${featureTiles(items, { folder: "sektoren", hero: false, layout: "sectors-grid" })}
         </section>
     `;
 }
@@ -4391,6 +4473,8 @@ function smartHomePage() {
             ${smartHomeBenefits()}
 
             ${featureTiles(smartHomeServices())}
+
+            ${smartHomeSectors()}
 
             ${loxoneAppShowcase()}
 
