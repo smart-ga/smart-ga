@@ -370,7 +370,7 @@ function buildScene() {
     /* Echte Grashalme (Instancing) mit leichtem Wind */
     const grassUniforms = { uTime: { value: 0 } };
     {
-        const many = window.matchMedia("(pointer: fine)").matches ? 40000 : 14000;   // breitere Halme gleichen die geringere Anzahl aus
+        const many = window.matchMedia("(pointer: fine)").matches ? 28000 : 10000;   // breitere Halme gleichen die geringere Anzahl aus
         const blade = new THREE.PlaneGeometry(0.056, 0.26, 1, 3);
         const pos = blade.attributes.position;
         for (let i = 0; i < pos.count; i++) {                   // nach oben spitz zulaufen
@@ -586,7 +586,7 @@ function setup(container) {
     // Große Bühne (ganze Box): Auflösung etwas begrenzen, damit es auch auf schwächeren PCs flüssig bleibt
     // Höchste Qualität: intern mit doppelter Auflösung rendern. Ist der Rechner zu langsam,
     // wird automatisch eine Stufe zurückgeschaltet (siehe "adaptiv" unten).
-    let dpr = capture ? 2 : Math.min(1.5, Math.max(window.devicePixelRatio || 1, 1.25));
+    let dpr = capture ? 2 : Math.min(1.25, window.devicePixelRatio || 1);
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -600,6 +600,7 @@ function setup(container) {
 
     const s = buildScene();
     if (capture) s.sun.shadow.mapSize.set(4096, 4096);
+    else if (!desktop) s.sun.shadow.mapSize.set(1024, 1024);
     renderer.shadowMap.autoUpdate = capture;   // Schatten nur jedes 3. Bild neu berechnen (Sonne bewegt sich langsam)
     const pmrem = new THREE.PMREMGenerator(renderer);
     s.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -615,7 +616,7 @@ function setup(container) {
 
     // Umgebungsverdeckung (GTAO): weiche Kontaktschatten in Ecken, unter Dach, Fenstern, Auto
     let ao = null;
-    if (desktop || capture) {
+    if (capture) {   // Umgebungsschatten nur noch für das Video (spart viel Rechenleistung)
         ao = new GTAOPass(s.scene, camera, 1, 1);
         ao.output = GTAOPass.OUTPUT.Default;
         ao.blendIntensity = 1;
