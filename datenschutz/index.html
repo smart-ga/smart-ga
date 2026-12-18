@@ -2875,8 +2875,12 @@ footer { padding: 56px 0 26px; }
 }
 
 /* Zertifikat nur noch im Footer */
-.about-grid.no-photo { grid-template-columns: minmax(0, 1fr); }
+.about-grid.no-photo { grid-template-columns: minmax(0, 1fr) 220px; }
 .about-grid.no-photo > div { max-width: 860px; }
+@media (max-width: 980px) {
+    .about-grid.no-photo { grid-template-columns: 1fr; }
+    .about-grid.no-photo .cert-card { max-width: 240px; margin: 0 auto; }
+}
 .about-grid.no-cert { grid-template-columns: 220px minmax(0, 1fr); }
 @media (max-width: 980px) { .about-grid.no-cert { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
@@ -4517,6 +4521,14 @@ function founderBlock(full = false) {
                     <h2>${t("Smarte Technik. Echte Erfahrung.", "Smart technology. Real experience.", "تقنية ذكية. خبرة حقيقية.")}</h2>
                     ${text}
                 </div>
+                ${full ? "" : `
+                <a class="cert-card" href="${CERT.pdf}" target="_blank" rel="noopener">
+                    <img src="${CERT.preview}" alt="${t("Zertifikat Loxone Silver Partner", "Loxone Silver Partner certificate", "شهادة شريك Loxone الفضي")}" width="1075" height="973" decoding="async">
+                    <span>
+                        <strong>Loxone Silver Partner</strong>
+                        <small>${t("Zertifikat ansehen ↗", "View certificate ↗", "عرض الشهادة ↗")}</small>
+                    </span>
+                </a>`}
     `;
 }
 
@@ -5886,7 +5898,6 @@ function footerContent() {
                     "Smart home and building automation from Vorarlberg. For more comfort, security and energy efficiency.",
                     "منازل ذكية وأتمتة مبانٍ من فورارلبرغ، لراحة وأمان وكفاءة طاقة أعلى."
                 )}</p>
-                <a class="footer-badge" href="${CERT.pdf}" target="_blank" rel="noopener">${svg("shield")} Loxone Silver Partner</a>
             </div>
 
             <div>
