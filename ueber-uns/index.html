@@ -2850,24 +2850,29 @@ footer { padding: 56px 0 26px; }
     .footer-brand { grid-column: 1 / -1; }
 }
 
-/* Mobile Kontaktleiste */
-.mobile-cta { display: none; }
-@media (max-width: 600px) {
-    .mobile-cta { display: flex; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 60;
-        padding: 8px; border-radius: 16px; background: rgba(8,11,17,.92); border: 1px solid var(--line);
-        box-shadow: 0 10px 30px rgba(0,0,0,.45); }
-    .mobile-cta a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border-radius: 11px;
-        font-weight: 700; font-size: 14px; text-decoration: none; color: var(--text); }
-    .mobile-cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
-    .mcta-call { border: 1px solid rgba(255,255,255,.18); flex: 0 0 auto; }
-    .mcta-main { flex: 1; background: linear-gradient(135deg, #1f5fbf, #2a74e0); }
-    body { padding-bottom: 82px; }
-    body.on-contact .mobile-cta { display: none; }
-    body.on-contact { padding-bottom: 0; }
-}
 
 .footer-grid .brand span { color: var(--text); font-size: inherit; }
 .footer-grid .brand .mark { color: #fff; }
+
+/* Weniger Wiederholungen: Navigation-Button, Hero-Hinweis, Kontakt-Ansprechpartner, Startseite ohne Foto */
+.links a.nav-cta { padding: 7px 14px; border-radius: 10px; background: linear-gradient(135deg, #1f5fbf, #2a74e0); color: #fff; }
+.links a.nav-cta:hover, .links a.nav-cta.active { color: #fff; filter: brightness(1.12); }
+.hero-note { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.contact-layout .founder-profile { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 16px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+.contact-layout .founder-profile img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    border: 2px solid rgba(32,243,210,.35); }
+.contact-layout .founder-profile small { display: block; color: var(--cyan); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+.contact-layout .founder-profile strong { display: block; font-size: 17px; margin: 3px 0 2px; }
+.contact-layout .founder-profile span { color: var(--muted); font-size: 14px; }
+.about-grid.no-photo { grid-template-columns: minmax(0, 1fr) 220px; }
+@media (max-width: 980px) { .about-grid.no-photo { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+    .about-grid.no-photo { grid-template-columns: 1fr; grid-template-areas: none; }
+    .about-grid.no-photo > * { grid-area: auto !important; }
+    .about-grid.no-photo .cert-card { max-width: 220px; margin: 0 auto; }
+    .links a.nav-cta { padding: 5px 9px; border-radius: 8px; }
+}
 </style>
 </head>
 
@@ -2915,7 +2920,7 @@ footer { padding: 56px 0 26px; }
 
             <a href="/ueber-uns/" data-nav="ueber-uns">Über uns</a>
 
-            <a href="/kontakt/" data-nav="kontakt">Kontakt</a>
+            <a href="/kontakt/" data-nav="kontakt" class="nav-cta">Kontakt</a>
 
         </div>
 
@@ -2932,8 +2937,6 @@ footer { padding: 56px 0 26px; }
 <main id="app"></main>
 
 <footer id="siteFooter"></footer>
-
-<div class="mobile-cta" id="mobileCta"></div>
 
 <script>
 
@@ -3133,27 +3136,27 @@ function partnerLogo() {
     `;
 }
 
-function projectButton() {
+function projectButton(kind = "default") {
+
+    const text = {
+        "smart-home": [
+            t("Bereit für Ihr Smart Home?", "Ready for your smart home?", "هل أنت جاهز لمنزلك الذكي؟"),
+            t("Beratung anfragen", "Request a consultation", "اطلب استشارة")
+        ],
+        "engineering": [
+            t("Sie planen ein Automatisierungsprojekt?", "Planning an automation project?", "هل تخطط لمشروع أتمتة؟"),
+            t("Projekt anfragen", "Discuss your project", "ناقش مشروعك")
+        ],
+        "default": [
+            t("Sie haben ein Vorhaben?", "Have a project in mind?", "هل لديك مشروع؟"),
+            t("Kontakt aufnehmen", "Get in touch", "تواصل معنا")
+        ]
+    }[kind] || [];
 
     return `
         <div class="cta">
-
-            <p>
-                ${t(
-                    "Erzählen Sie uns von Ihrem Vorhaben. Das Erstgespräch ist kostenlos und unverbindlich.",
-                    "Tell us about your plans. The first consultation is free and without obligation.",
-                    "أخبرنا عن مشروعك، فالاستشارة الأولى مجانية ودون أي التزام."
-                )}
-            </p>
-
-            <a href="/kontakt/" class="btn">
-                ${t(
-                    "Kostenlose Beratung anfragen",
-                    "Request a free consultation",
-                    "اطلب استشارة مجانية"
-                )} ↗
-            </a>
-
+            <p>${text[0]}</p>
+            <a href="/kontakt/" class="btn">${text[1]} ↗</a>
         </div>
     `;
 }
@@ -4415,9 +4418,10 @@ function homePage() {
 
                     <div class="hero-cta">
                         <a href="/kontakt/" class="btn">
-                            ${t("Kostenlose Beratung anfragen", "Request a free consultation", "اطلب استشارة مجانية")} ↗
+                            ${t("Beratung anfragen", "Request a consultation", "اطلب استشارة")} ↗
                         </a>
                     </div>
+                    <p class="hero-note">${t("Erstgespräch kostenlos und unverbindlich", "First consultation free and without obligation", "الاستشارة الأولى مجانية ودون التزام")}</p>
 
                     <p class="hero-trust">
                         ${svg("shield")}
@@ -4496,15 +4500,13 @@ function founderBlock(full = false) {
     `;
 
     return `
-                <div class="about-person">
+                ${full ? `<div class="about-person">
                     <img src="founder.webp" alt="${t("Ahmad Alkasem", "Ahmad Alkasem", "أحمد القسيم")}" width="220" height="220">
                     <div>
                         <strong>${t("Ahmad Alkasem, BSc MSc", "Ahmad Alkasem, BSc MSc", "م. أحمد القسيم")}</strong>
                         <small>${t("Gründer von SMART GA", "Founder of SMART GA", "مؤسس SMART GA")}</small>
                     </div>
-                </div>
-
-                
+                </div>` : ""}
                 <div>
                     <div class="eyebrow">${t("WER HINTER SMART GA STEHT", "WHO IS BEHIND SMART GA", "من يقف وراء SMART GA")}</div>
                     <h2>${t("Smarte Technik. Echte Erfahrung.", "Smart technology. Real experience.", "تقنية ذكية. خبرة حقيقية.")}</h2>
@@ -4525,7 +4527,7 @@ function aboutSection() {
 
     return `
         <section class="section about-home">
-            <div class="wrap about-grid">
+            <div class="wrap about-grid no-photo">
                 ${founderBlock(false)}
             </div>
         </section>
@@ -4561,9 +4563,7 @@ function processSection() {
                         <li class="process-step"><span class="step-no">${i + 1}</span><h3>${title}</h3><p>${text}</p></li>
                     `).join("")}
                 </ol>
-                <div class="process-cta">
-                    <a href="/kontakt/" class="btn">${t("Kostenlose Beratung anfragen", "Request a free consultation", "اطلب استشارة مجانية")} ↗</a>
-                </div>
+
             </div>
         </section>
     `;
@@ -4722,7 +4722,7 @@ function servicesPage() {
 
         t("LEISTUNGEN", "SERVICES", "الخدمات"),
 
-        featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" }) + projectButton()
+        featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })
 
     );
 }
@@ -4770,7 +4770,7 @@ function smartHomePage() {
 
             ${loxoneShowcaseVideo()}
 
-            ${projectButton()}
+            ${projectButton("smart-home")}
         `
     );
 }
@@ -4808,7 +4808,7 @@ function engineeringPage() {
 
             ${engineeringApplications()}
 
-            ${projectButton()}
+            ${projectButton("engineering")}
         `
     );
 }
@@ -4949,9 +4949,6 @@ function aboutPage() {
 
         </section>
 
-
-        ${projectButton()}
-
         `
     );
 }
@@ -4965,9 +4962,9 @@ function contactPage() {
     return page(
 
         t(
-            "Kostenlose Beratung anfragen",
-            "Request a Free Consultation",
-            "اطلب استشارة مجانية"
+            "Beratung anfragen",
+            "Request a Consultation",
+            "اطلب استشارة"
         ),
 
         t("KONTAKT", "CONTACT", "التواصل"),
@@ -4976,9 +4973,9 @@ function contactPage() {
             <p class="intro">
 
                 ${t(
-                    "Beschreiben Sie uns kurz Ihr Vorhaben, ob Smart Home für Ihr Zuhause oder technische Unterstützung für Ihr Unternehmen. Ihr Ansprechpartner, Gründer Ahmad Alkasem, meldet sich persönlich bei Ihnen. Das Erstgespräch ist kostenlos und unverbindlich.",
-                    "Tell us briefly about your plans, whether a smart home for your house or technical support for your company. Your contact, founder Ahmad Alkasem, will get back to you personally. The first consultation is free and without obligation.",
-                    "صف لنا مشروعك باختصار، سواء كان منزلاً ذكياً لبيتك أو دعماً تقنياً لشركتك. وسيتواصل معك شخصياً المؤسس المهندس أحمد القسيم. الاستشارة الأولى مجانية ودون أي التزام."
+                    "Beschreiben Sie uns kurz Ihr Vorhaben, ob Smart Home für Ihr Zuhause oder technische Unterstützung für Ihr Unternehmen. Wir melden uns persönlich bei Ihnen. Das Erstgespräch ist kostenlos und unverbindlich.",
+                    "Tell us briefly about your plans, whether a smart home for your house or technical support for your company. We'll get back to you personally. The first consultation is free and without obligation.",
+                    "صف لنا مشروعك باختصار، سواء كان منزلاً ذكياً لبيتك أو دعماً تقنياً لشركتك. وسنتواصل معك شخصياً. الاستشارة الأولى مجانية ودون أي التزام."
                 )}
 
             </p>
@@ -4986,30 +4983,12 @@ function contactPage() {
             <div class="contact-layout">
 
                 <div class="founder-profile">
-
-                   <img
-    src="founder.webp"
-    alt="Ahmad Alkasem - Founder SMART GA"
-    class="founder-image"
-    style="
-        width: 190px !important;
-        height: 190px !important;
-        max-width: 190px !important;
-        object-fit: cover;
-        border-radius: 50%;
-    "
->
-
-                    <h3>${t("Ahmad Alkasem, BSc MSc", "Ahmad Alkasem, BSc MSc", "م. أحمد القسيم")}</h3>
-
-                    <p class="founder-title">
-                        ${t("Gründer", "Founder", "المؤسس")}
-                    </p>
-
-                    <p class="founder-company">
-                        SMART GA
-                    </p>
-
+                    <img src="founder.webp" alt="${t("Ahmad Alkasem", "Ahmad Alkasem", "أحمد القسيم")}" class="founder-image" width="72" height="72">
+                    <div>
+                        <small>${t("Ihr Ansprechpartner", "Your contact", "مسؤول التواصل")}</small>
+                        <strong>${t("Ahmad Alkasem, BSc MSc", "Ahmad Alkasem, BSc MSc", "م. أحمد القسيم")}</strong>
+                        <span>${t("Gründer, SMART GA", "Founder, SMART GA", "المؤسس، SMART GA")}</span>
+                    </div>
                 </div>
 
                 <div class="contact-box">
@@ -5930,7 +5909,7 @@ function footerContent() {
                 <a href="/smart-home/">Smart Home</a>
                 <a href="/engineering/">Engineering & Automation</a>
                 <a href="/ueber-uns/">${t("Über uns", "About us", "من نحن")}</a>
-                <a href="/kontakt/">${t("Kostenlose Beratung", "Free consultation", "استشارة مجانية")}</a>
+                <a href="/kontakt/">${t("Kontakt", "Contact", "التواصل")}</a>
             </div>
 
             <div>
@@ -5953,13 +5932,6 @@ function footerContent() {
     `;
 }
 
-function mobileCtaContent() {
-    return `
-        <a href="tel:+436764749969" class="mcta-call">${svg("phone")} ${t("Anrufen", "Call", "اتصال")}</a>
-        <a href="/kontakt/" class="mcta-main">${t("Kostenlose Beratung", "Free consultation", "استشارة مجانية")} ↗</a>
-    `;
-}
-
 function render(scrollToTop = true) {
 
     document.documentElement.lang = language;
@@ -5974,7 +5946,6 @@ function render(scrollToTop = true) {
     updateMeta(route);
 
     document.getElementById("siteFooter").innerHTML = footerContent();
-    document.getElementById("mobileCta").innerHTML = mobileCtaContent();
     document.body.classList.toggle("on-contact", route === "kontakt");
 
     updateNavigation();
