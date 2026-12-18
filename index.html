@@ -2611,6 +2611,82 @@ html[dir="rtl"] .eyebrow {
     }
 }
 
+
+/* =========================================
+   HANDY WIE PC: Raster statt langer Liste
+   (nur unter 600 px – PC bleibt unverändert)
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Foto-Kacheln: 2 nebeneinander, große Kachel oben über die ganze Breite */
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 158px;
+        gap: 10px;
+        margin: 22px 0 36px;
+    }
+    .feature-hero { grid-column: span 2; grid-row: span 2; }
+    .feature-tile .feature-body { padding: 12px; }
+    .feature-tile .feature-icon { width: 32px; height: 32px; margin-bottom: 8px; border-radius: 9px; }
+    .feature-tile .feature-icon svg { width: 18px; height: 18px; }
+    .feature-tile h3 { font-size: 15px; line-height: 1.2; margin: 0; }
+    .feature-tile:not(.feature-hero) p,
+    .feature-tile:not(.feature-hero) .feature-tech { display: none; }
+    .feature-hero .feature-body { padding: 18px; }
+    .feature-hero h3 { font-size: 24px; margin-bottom: 6px; }
+    .feature-hero p { font-size: 13px; line-height: 1.5; }
+    .feature-hero .feature-tech { font-size: 10px; margin-top: 8px; }
+    .feature-tile .partner-logo { max-width: 90px; margin-top: 8px; }
+
+    /* Startseite: Smart Home und Engineering nebeneinander */
+    .feature-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 300px; }
+    .feature-grid.two .feature-body { padding: 14px; }
+    .feature-grid.two h3 { font-size: 18px; margin-bottom: 6px; }
+    .feature-grid.two .feature-tile p {
+        display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+        overflow: hidden; max-height: none; opacity: 1; font-size: 12px; line-height: 1.45;
+    }
+    .feature-grid.two .feature-tech { display: none; }
+    .feature-grid.two .feature-more { margin-top: 8px; font-size: 12px; }
+
+    /* Vorteile (Smart Home): 2 × 2 statt 4 untereinander */
+    .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+    .benefit { padding: 14px; }
+    .benefit .feature-icon { width: 32px; height: 32px; margin-bottom: 8px; }
+    .benefit .feature-icon svg { width: 18px; height: 18px; }
+    .benefit h3 { font-size: 14px; margin-bottom: 4px; }
+    .benefit p { font-size: 12px; line-height: 1.45; }
+
+    /* Loxone App: Punkte als 2er-Raster */
+    .app-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .app-points li { display: block; }
+    .app-points .feature-icon { margin-bottom: 6px; }
+    .app-points strong { font-size: 14px; }
+    .app-points p { font-size: 12px; line-height: 1.45; }
+
+    /* Startseite "Wer hinter SMART GA steht": Foto und Zertifikat nebeneinander */
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: "person cert" "text text";
+        gap: 18px 14px;
+        align-items: start;
+    }
+    .about-grid > .about-person { grid-area: person; }
+    .about-grid > div:not(.about-person) { grid-area: text; }
+    .about-grid > .cert-card { grid-area: cert; max-width: none; margin: 0; }
+    .about-person img { width: 120px; height: 120px; }
+    .about-person strong { font-size: 14px; }
+    .about-person small { font-size: 12px; }
+
+    /* lange deutsche Wörter (z. B. Kommunikationstechnologien) nicht über den Rand */
+    h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
+    .tech-section h2 { font-size: 26px; }
+    .tech-group-title { font-size: 15px; }
+
+    /* Galerie: 2 Spalten */
+    .gallery, .gallery.teaser { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
 </style>
 </head>
 
