@@ -2745,6 +2745,21 @@ html[dir="rtl"] .eyebrow {
     .home-benefits .benefit p { font-size: 12.5px; line-height: 1.5; }
 }
 @media (max-width: 400px) { .links a, .dropdown-trigger { font-size: 10.5px; } }
+
+/* Über uns: Werte + Gründer-Panel */
+.about-values { margin-top: 64px; }
+.about-values .benefits-grid { margin-top: 26px; }
+.founder-panel { margin: 64px 0 0; padding: 44px 40px; border-radius: 24px; border: 1px solid var(--line);
+    background: radial-gradient(ellipse at 15% 50%, rgba(75,140,255,.09), transparent 60%), var(--surface); }
+.founder-more { margin-top: 22px; }
+.founder-panel + .about-highlight { margin-top: 56px; }
+@media (max-width: 600px) {
+    .founder-panel { padding: 22px 16px; border-radius: 18px; margin-top: 44px; }
+    .about-values { margin-top: 44px; }
+    .about-values .benefit h3 { font-size: 15px; }
+    .about-values .benefit p { font-size: 12.5px; line-height: 1.5; }
+    .founder-more { width: 100%; justify-content: center; }
+}
 </style>
 </head>
 
@@ -4320,23 +4335,9 @@ function helpSection() {
     `;
 }
 
-function aboutSection() {
+function founderBlock(full = false) {
 
-    return `
-        <section class="section about-home">
-            <div class="wrap about-grid">
-
-                <div class="about-person">
-                    <img src="founder.webp" alt="${t("Ahmad Alkasem", "Ahmad Alkasem", "أحمد القسيم")}" width="220" height="220">
-                    <div>
-                        <strong>${t("Ahmad Alkasem, BSc MSc", "Ahmad Alkasem, BSc MSc", "م. أحمد القسيم")}</strong>
-                        <small>${t("Gründer von SMART GA", "Founder of SMART GA", "مؤسس SMART GA")}</small>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="eyebrow">${t("WER HINTER SMART GA STEHT", "WHO IS BEHIND SMART GA", "من يقف وراء SMART GA")}</div>
-                    <h2>${t("Smarte Technik. Echte Erfahrung.", "Smart technology. Real experience.", "تقنية ذكية. خبرة حقيقية.")}</h2>
+    const text = full ? `
                     <p class="section-lead">
                         ${t(
                             "Hinter SMART GA steht ein Mechatronik-Ingenieur mit Bachelor- und Masterabschluss in Mechatronik und mehrjähriger Praxis in Gebäudeautomation, Industrieautomatisierung und smarter Infrastruktur. Fundiertes Ingenieurwissen trifft hier auf Erfahrung aus realen Projekten, mit einem persönlichen Ansprechpartner von der ersten Idee über Planung und Programmierung bis zur Übergabe. Das Ziel: Lösungen, die zuverlässig laufen, Energie sparen und sich einfach bedienen lassen, vom Einfamilienhaus bis zum Gewerbe- und Industriegebäude.",
@@ -4352,6 +4353,31 @@ function aboutSection() {
                         <li>${t("IoT & Vernetzung", "IoT & connectivity", "إنترنت الأشياء والاتصال الشبكي")}</li>
                         <li>${t("Energiemanagement", "Energy management", "إدارة الطاقة")}</li>
                     </ul>
+    ` : `
+                    <p class="section-lead">
+                        ${t(
+                            "Hinter SMART GA steht ein Mechatronik-Ingenieur mit Bachelor- und Masterabschluss und mehrjähriger Praxis in Gebäude- und Industrieautomation. Für Sie bedeutet das: fundiertes Fachwissen und ein persönlicher Ansprechpartner von der ersten Idee bis zur Übergabe.",
+                            "Behind SMART GA is a mechatronics engineer with a bachelor's and master's degree and several years of practical experience in building and industrial automation. For you, that means solid expertise and one personal contact from the first idea to handover.",
+                            "يقف خلف SMART GA مهندس ميكاترونكس حاصل على البكالوريوس والماجستير، ويمتلك خبرة عملية لعدة سنوات في أتمتة المباني والأتمتة الصناعية. وهذا يعني لك: معرفة تخصصية متينة ومسؤول تواصل شخصي من الفكرة الأولى حتى التسليم."
+                        )}
+                    </p>
+                    <a href="#ueber-uns" class="btn btn-ghost founder-more">${t("Mehr über uns", "More about us", "المزيد عنا")} ↗</a>
+    `;
+
+    return `
+                <div class="about-person">
+                    <img src="founder.webp" alt="${t("Ahmad Alkasem", "Ahmad Alkasem", "أحمد القسيم")}" width="220" height="220">
+                    <div>
+                        <strong>${t("Ahmad Alkasem, BSc MSc", "Ahmad Alkasem, BSc MSc", "م. أحمد القسيم")}</strong>
+                        <small>${t("Gründer von SMART GA", "Founder of SMART GA", "مؤسس SMART GA")}</small>
+                    </div>
+                </div>
+
+                
+                <div>
+                    <div class="eyebrow">${t("WER HINTER SMART GA STEHT", "WHO IS BEHIND SMART GA", "من يقف وراء SMART GA")}</div>
+                    <h2>${t("Smarte Technik. Echte Erfahrung.", "Smart technology. Real experience.", "تقنية ذكية. خبرة حقيقية.")}</h2>
+                    ${text}
                 </div>
 
                 <a class="cert-card" href="${CERT.pdf}" target="_blank" rel="noopener">
@@ -4361,7 +4387,15 @@ function aboutSection() {
                         <small>${t("Zertifikat ansehen ↗", "View certificate ↗", "عرض الشهادة ↗")}</small>
                     </span>
                 </a>
+    `;
+}
 
+function aboutSection() {
+
+    return `
+        <section class="section about-home">
+            <div class="wrap about-grid">
+                ${founderBlock(false)}
             </div>
         </section>
     `;
@@ -4668,200 +4702,44 @@ function aboutPage() {
                 )}
             </p>
 
-            <div class="eyebrow about-sub">${t("LEISTUNGEN FÜR UNTERNEHMEN", "SERVICES FOR BUSINESSES", "خدمات للشركات")}</div>
+        </section>
+
+
+        <!-- VALUES -->
+
+        <section class="about-values">
+
+            <div class="eyebrow">${t("UNSERE WERTE", "OUR VALUES", "قيمنا")}</div>
+            <h2>${t("Wofür wir stehen", "What we stand for", "ما نؤمن به")}</h2>
+
+            <div class="benefits-grid">
+                ${[
+                    ["screen", t("Verständlich", "Clear", "الوضوح"),
+                        t("Wir erklären Technik in klarer Sprache, damit Sie jederzeit wissen, was Sie bekommen.", "We explain technology in plain language, so you always know what you're getting.", "نشرح التقنية بلغة واضحة، لتعرف دائماً ما الذي ستحصل عليه.")],
+                    ["shield", t("Zuverlässig", "Reliable", "الموثوقية"),
+                        t("Sorgfältige Planung, gründliche Tests und saubere Dokumentation für Anlagen, die dauerhaft funktionieren.", "Careful planning, thorough testing and clean documentation for systems that keep working.", "تخطيط دقيق واختبارات شاملة وتوثيق منظّم لأنظمة تعمل باستمرار.")],
+                    ["energy", t("Effizient", "Efficient", "الكفاءة"),
+                        t("Lösungen, die Energie und Betriebskosten sparen und Ressourcen schonen.", "Solutions that save energy and operating costs and conserve resources.", "حلول توفّر الطاقة وتكاليف التشغيل وتحافظ على الموارد.")],
+                    ["home", t("Persönlich", "Personal", "التواصل الشخصي"),
+                        t("Ein fester Ansprechpartner, von der ersten Idee bis über die Übergabe hinaus.", "One fixed contact, from the first idea to beyond handover.", "مسؤول تواصل ثابت، من الفكرة الأولى حتى ما بعد التسليم.")]
+                ].map(([icon, title, text], i) => `
+                    <div class="benefit" style="--accent:${colors[i % colors.length]}">
+                        <div class="feature-icon">${svg(icon)}</div>
+                        <h3>${title}</h3>
+                        <p>${text}</p>
+                    </div>
+                `).join("")}
+            </div>
 
         </section>
 
 
-        <!-- SERVICES -->
+        <!-- FOUNDER -->
 
-        <section class="about-services">
-
-
-            <!-- 1. BUILDING AUTOMATION -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Gebäudeautomation & MSR-Technik",
-                        "Building Automation & Control Systems",
-                        "أتمتة المباني وأنظمة التحكم"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Programmierung und Optimierung von Heizungs-, Lüftungs- und Klimaanlagen sowie technischen Gebäudeanlagen.",
-                        "Programming and optimization of heating, ventilation and air conditioning systems, as well as technical building equipment.",
-                        "برمجة وتحسين أنظمة التدفئة والتهوية وتكييف الهواء (HVAC) وسائر الأنظمة الفنية في المباني."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 2. ENGINEERING SUPPORT -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Engineering-Unterstützung",
-                        "Engineering Support",
-                        "الدعم الهندسي"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Technische Konzepte, Prinzipschemata und Datenpunktlisten in Zusammenarbeit mit Planern und ausführenden Unternehmen.",
-                        "Technical concepts, control system schematics and I/O lists, developed in collaboration with engineering consultants and installation contractors.",
-                        "إعداد التصاميم المبدئية والمخططات المبدئية لأنظمة التحكم وقوائم نقاط الإدخال والإخراج (I/O)، بالتعاون مع المكاتب الهندسية وشركات التنفيذ."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 3. PLC PROGRAMMING -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "SPS-Programmierung",
-                        "PLC Programming",
-                        "برمجة المتحكمات المنطقية القابلة للبرمجة (PLC)"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Entwicklung, Anpassung und Optimierung von Steuerungsprogrammen für technische und industrielle Anwendungen.",
-                        "Development, modification and optimization of control programs for technical and industrial applications.",
-                        "تطوير وتعديل وتحسين برامج التحكم المستخدمة في التطبيقات التقنية والصناعية."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 4. CONTROL SYSTEMS -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Steuerungs- und Regelungstechnik",
-                        "Control Systems Engineering",
-                        "هندسة التحكم الآلي"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Entwicklung und Umsetzung technischer Steuerungs- und Regelungsfunktionen für einen zuverlässigen und effizienten Anlagenbetrieb.",
-                        "Development and implementation of control and regulation functions for reliable and efficient system operation.",
-                        "تطوير وتنفيذ وظائف التحكم والتنظيم لضمان تشغيل الأنظمة بكفاءة وموثوقية."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 5. VISUALIZATION -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Visualisierung & Bedienoberflächen",
-                        "HMI & SCADA Visualization",
-                        "واجهات المراقبة والتحكم"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Erstellung und Anpassung übersichtlicher Visualisierungen und Bedienoberflächen zur Überwachung und Steuerung technischer Anlagen.",
-                        "Development and customization of HMI and SCADA interfaces for monitoring and controlling technical systems.",
-                        "تصميم وتطوير واجهات تشغيل ومراقبة واضحة للتحكم بالأنظمة التقنية ومتابعة أدائها."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 6. SYSTEM INTEGRATION -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Systemintegration",
-                        "System Integration",
-                        "تكامل الأنظمة"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Verbindung unterschiedlicher Systeme und Hersteller über standardisierte Kommunikationsprotokolle und Schnittstellen.",
-                        "Connecting systems and equipment from different manufacturers through standard communication protocols and interfaces.",
-                        "ربط الأنظمة والأجهزة من شركات مصنّعة مختلفة باستخدام بروتوكولات الاتصال والواجهات القياسية."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 7. COMMISSIONING -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Inbetriebnahme & Optimierung",
-                        "Commissioning & Optimization",
-                        "التشغيل التجريبي وتحسين الأداء"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Funktionsprüfung, Inbetriebnahme, Fehleranalyse und technische Optimierung bestehender und neuer Automatisierungssysteme.",
-                        "Functional testing, commissioning, troubleshooting and technical optimization of new and existing automation systems.",
-                        "الاختبارات الوظيفية والتشغيل التجريبي وتحليل الأعطال وتحسين أداء أنظمة الأتمتة الجديدة والقائمة."
-                    )}
-                </p>
-
-            </article>
-
-
-            <!-- 8. BUILDING MANAGEMENT -->
-
-            <article class="about-service">
-
-                <h4>
-                    ${t(
-                        "Gebäudeleittechnik",
-                        "Building Management Systems (BMS)",
-                        "أنظمة إدارة المباني"
-                    )}
-                </h4>
-
-                <p>
-                    ${t(
-                        "Integration und Visualisierung technischer Gebäudeanlagen sowie zentrale Überwachung und Bedienung unterschiedlicher Systeme.",
-                        "Integration and visualization of technical building systems, enabling centralized monitoring and operation of different systems.",
-                        "تكامل الأنظمة التقنية في المباني وعرض بياناتها، مع توفير إمكانية المراقبة والتحكم المركزي بالأنظمة المختلفة."
-                    )}
-                </p>
-
-            </article>
-
-
+        <section class="founder-panel">
+            <div class="about-grid">
+                ${founderBlock(true)}
+            </div>
         </section>
 
 
