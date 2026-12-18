@@ -2873,6 +2873,16 @@ footer { padding: 56px 0 26px; }
     .about-grid.no-photo .cert-card { max-width: 220px; margin: 0 auto; }
     .links a.nav-cta { padding: 5px 9px; border-radius: 8px; }
 }
+
+/* Zertifikat nur noch im Footer */
+.about-grid.no-photo { grid-template-columns: minmax(0, 1fr); }
+.about-grid.no-photo > div { max-width: 860px; }
+.about-grid.no-cert { grid-template-columns: 220px minmax(0, 1fr); }
+@media (max-width: 980px) { .about-grid.no-cert { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+    .about-grid.no-cert { grid-template-columns: 1fr; grid-template-areas: none; }
+    .about-grid.no-cert > * { grid-area: auto !important; }
+}
 </style>
 </head>
 
@@ -4002,10 +4012,10 @@ function smartHomeBenefits() {
               "Every function is tailored to your habits, not to a standard template.",
               "تُضبط كل وظيفة حسب عاداتك اليومية، وليس وفق قالب جاهز.")],
         ["shield",
-            t("Zertifizierter Loxone Partner", "Certified Loxone Partner", "شريك Loxone معتمد"),
-            t("Geschult und zertifiziert als Loxone Silver Partner.",
-              "Trained and certified as a Loxone Silver Partner.",
-              "مُدرَّب ومعتمد كشريك Loxone الفضي.")],
+            t("Beratung in drei Sprachen", "Advice in three languages", "استشارة بثلاث لغات"),
+            t("Wir beraten Sie auf Deutsch, Englisch oder Arabisch, ganz wie es Ihnen lieber ist.",
+              "We advise you in German, English or Arabic, whichever you prefer.",
+              "نقدّم لك الاستشارة بالألمانية أو الإنجليزية أو العربية، حسب ما يناسبك.")],
         ["chip",
             t("Ingenieurwissen", "Engineering expertise", "خبرة هندسية"),
             t("Planung durch einen Mechatronik-Ingenieur mit Praxis in Gebäude- und Industrieautomation.",
@@ -4423,11 +4433,6 @@ function homePage() {
                     </div>
                     <p class="hero-note">${t("Erstgespräch kostenlos und unverbindlich", "First consultation free and without obligation", "الاستشارة الأولى مجانية ودون التزام")}</p>
 
-                    <p class="hero-trust">
-                        ${svg("shield")}
-                        ${t("Zertifizierter Loxone Silver Partner", "Certified Loxone Silver Partner", "شريك Loxone الفضي المعتمد")}
-                    </p>
-
                 </div>
 
                 ${heroVisual()}
@@ -4512,14 +4517,6 @@ function founderBlock(full = false) {
                     <h2>${t("Smarte Technik. Echte Erfahrung.", "Smart technology. Real experience.", "تقنية ذكية. خبرة حقيقية.")}</h2>
                     ${text}
                 </div>
-
-                <a class="cert-card" href="${CERT.pdf}" target="_blank" rel="noopener">
-                    <img src="${CERT.preview}" alt="${t("Zertifikat Loxone Silver Partner", "Loxone Silver Partner certificate", "شهادة شريك Loxone الفضي")}" width="1075" height="973" decoding="async">
-                    <span>
-                        <strong>Loxone Silver Partner</strong>
-                        <small>${t("Zertifikat ansehen ↗", "View certificate ↗", "عرض الشهادة ↗")}</small>
-                    </span>
-                </a>
     `;
 }
 
@@ -4748,8 +4745,6 @@ function smartHomePage() {
         ),
 
         `
-            ${partnerLogo()}
-
             <p class="intro">
                 ${t(
                     "Wir planen und programmieren Ihr Smart Home so, dass es zu Ihrem Zuhause und Ihrem Alltag passt. Licht, Heizung, Beschattung, Sicherheit und Energie arbeiten in einem System zusammen, und Sie bedienen alles ganz einfach per Taster oder App.",
@@ -4915,7 +4910,7 @@ function aboutPage() {
         <!-- FOUNDER -->
 
         <section class="founder-panel">
-            <div class="about-grid">
+            <div class="about-grid no-cert">
                 ${founderBlock(true)}
             </div>
         </section>
@@ -5026,16 +5021,6 @@ function contactPage() {
     ${t("Vorarlberg", "Vorarlberg", "فورارلبرغ")},
     ${t("Österreich", "Austria", "النمسا")}
 </strong>
-
-                    </div>
-
-                    <div class="contact-item">
-
-                        <small>Loxone</small>
-
-                        <a href="${CERT.pdf}" target="_blank" rel="noopener">
-                            ${t("Zertifizierter Silver Partner", "Certified Silver Partner", "شريك فضي معتمد")} ↗
-                        </a>
 
                     </div>
 
