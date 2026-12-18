@@ -447,6 +447,9 @@ h3 {
 
 /* ---------- Startseite: 3D-Variante ---------- */
 
+/* bewegte Teile als eigene Grafikebenen → Bewegung ohne Neuzeichnen */
+.v3d-ring, .cube, .v3d-core, .v3d .node, .v3d-glow, .v3d-floor { will-change: transform; }
+
 .v3d {
     perspective: 1100px;
     perspective-origin: 50% 40%;
@@ -597,12 +600,10 @@ h3 {
     position: relative;
     overflow: hidden;
     padding: 18px;
-    background: rgba(16,27,43,.88);
+    background: rgba(16,27,43,.93);
     border: 1px solid rgba(120,170,255,.22);
     border-radius: 16px;
     box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(32,243,210,.04), inset 0 1px 0 rgba(255,255,255,.06);
-    -webkit-backdrop-filter: blur(8px);
-            backdrop-filter: blur(8px);
 }
 .v3d .node-shine {
     position: absolute;
@@ -3685,6 +3686,7 @@ function activateHeroVisual() {
     const speed = reduce ? 0.35 : 1;
 
     let tx = 0, ty = 0, cx = 0, cy = 0, lastMove = -1e9, visible = true;
+    let lastSx = -1;
 
     const onMove = e => {
         const r = box.getBoundingClientRect();
@@ -3717,19 +3719,27 @@ function activateHeroVisual() {
         cx += (tx - cx) * 0.06;
         cy += (ty - cy) * 0.06;
 
-        stage.style.setProperty("--ry", (cx * 26).toFixed(2) + "deg");
-        stage.style.setProperty("--rx", (14 - cy * 18).toFixed(2) + "deg");
-        stage.style.setProperty("--sx", (50 + cx * 90).toFixed(1) + "%");
+        // Transform direkt setzen (nur Grafikebene bewegt sich, kein Neuberechnen der Styles);
+        // den Lichtreflex auf den Karten nur bei merklicher Änderung neu zeichnen
+        stage.style.transform = `rotateX(${(14 - cy * 18).toFixed(2)}deg) rotateY(${(cx * 26).toFixed(2)}deg)`;
+        const sx = Math.round(50 + cx * 90);
+        if (sx !== lastSx) { lastSx = sx; stage.style.setProperty("--sx", sx + "%"); }
     };
 
     v3dRaf = requestAnimationFrame(loop);
 }
 
 function loadHouse3d() {
-    if (!document.querySelector(".h3d")) return;
-    import("./js/house3d.js")
+    const boxes = document.querySelectorAll(".h3d");
+    if (!boxes.length) return;
+    const go = () => import("./js/house3d.js")
         .then(m => m.mountAll())
         .catch(() => document.querySelectorAll(".h3d").forEach(h3dFallback));
+    // 3D-Bibliothek (≈ 700 KB) erst laden, wenn das Haus in die Nähe des Bildschirms kommt
+    const io = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) { io.disconnect(); go(); }
+    }, { rootMargin: "800px 0px" });
+    boxes.forEach(b => io.observe(b));
 }
 
 /* Ohne WebGL 2 (ältere PCs/Grafiktreiber, Hardwarebeschleunigung aus):
@@ -4178,7 +4188,7 @@ function aboutSection() {
             <div class="wrap about-grid">
 
                 <div class="about-person">
-                    <img src="founder.png" alt="Ahmad Alkasem" width="220" height="220">
+                    <img src="founder.webp" alt="Ahmad Alkasem" width="220" height="220">
                     <div>
                         <strong>Ahmad Alkasem, BSc MSc</strong>
                         <small>${t("Gründer von SMART GA", "Founder of SMART GA", "مؤسس SMART GA")}</small>
@@ -4734,7 +4744,7 @@ function contactPage() {
                 <div class="founder-profile">
 
                    <img
-    src="founder.png"
+    src="founder.webp"
     alt="Ahmad Alkasem - Founder SMART GA"
     class="founder-image"
     style="

@@ -370,8 +370,8 @@ function buildScene() {
     /* Echte Grashalme (Instancing) mit leichtem Wind */
     const grassUniforms = { uTime: { value: 0 } };
     {
-        const many = window.matchMedia("(pointer: fine)").matches ? 60000 : 22000;
-        const blade = new THREE.PlaneGeometry(0.045, 0.26, 1, 3);
+        const many = window.matchMedia("(pointer: fine)").matches ? 40000 : 14000;   // breitere Halme gleichen die geringere Anzahl aus
+        const blade = new THREE.PlaneGeometry(0.056, 0.26, 1, 3);
         const pos = blade.attributes.position;
         for (let i = 0; i < pos.count; i++) {                   // nach oben spitz zulaufen
             const y = pos.getY(i) + 0.13;
@@ -420,6 +420,7 @@ function buildScene() {
             n++;
         }
         grass.count = n;
+        grass.name = "grass";
         grass.receiveShadow = true;
         grass.castShadow = false;
         scene.add(grass);
@@ -495,7 +496,7 @@ function buildScene() {
     alarmLight.position.set(2.9, 3.4, 4.2);
     scene.add(alarmLight);
 
-    return { scene, sun, hemi, windows, blinds, inside, poolLight, alarmLight, M, skyMat, starMat, moonMat, grassUniforms };
+    return { scene, sun, hemi, windows, blinds, inside, poolLight, alarmLight, M, skyMat, starMat, moonMat, grassUniforms, grass: scene.getObjectByName("grass") };
 }
 
 /* ---------- Zustand anwenden ---------- */
@@ -585,7 +586,7 @@ function setup(container) {
     // Große Bühne (ganze Box): Auflösung etwas begrenzen, damit es auch auf schwächeren PCs flüssig bleibt
     // Höchste Qualität: intern mit doppelter Auflösung rendern. Ist der Rechner zu langsam,
     // wird automatisch eine Stufe zurückgeschaltet (siehe "adaptiv" unten).
-    let dpr = capture ? 2 : Math.min(2, Math.max(window.devicePixelRatio || 1, desktop ? 2 : 1.5));
+    let dpr = capture ? 2 : Math.min(1.5, Math.max(window.devicePixelRatio || 1, 1.25));
     renderer.setPixelRatio(dpr);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -598,7 +599,8 @@ function setup(container) {
     container.prepend(canvas);
 
     const s = buildScene();
-    if (desktop && !capture) s.sun.shadow.mapSize.set(4096, 4096);
+    if (capture) s.sun.shadow.mapSize.set(4096, 4096);
+    renderer.shadowMap.autoUpdate = capture;   // Schatten nur jedes 3. Bild neu berechnen (Sonne bewegt sich langsam)
     const pmrem = new THREE.PMREMGenerator(renderer);
     s.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     s.scene.environmentIntensity = 0.45;
@@ -607,7 +609,7 @@ function setup(container) {
     const target = new THREE.Vector3(-0.6, 2.4, 1.4);
 
     /* Nachbearbeitung: Kantenglättung (MSAA) + Leuchten (Bloom) */
-    const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: desktop || capture ? 8 : 4 });
+    const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: capture ? 8 : 4 });
     const composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(s.scene, camera));
 
@@ -617,7 +619,7 @@ function setup(container) {
         ao = new GTAOPass(s.scene, camera, 1, 1);
         ao.output = GTAOPass.OUTPUT.Default;
         ao.blendIntensity = 1;
-        ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.5, scale: 1.3, samples: 16, distanceFallOff: 1 });
+        ao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.5, scale: 1.3, samples: capture ? 16 : 12, distanceFallOff: 1 });
         ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 });
         composer.addPass(ao);
     }
@@ -649,7 +651,7 @@ function setup(container) {
         if (!w || !h) return;
         renderer.setSize(w, h, false);
         composer.setSize(w, h);
-        if (ao) ao.setSize(w * dpr, h * dpr);
+        if (ao) ao.setSize(w * dpr * (capture ? 1 : 0.5), h * dpr * (capture ? 1 : 0.5));
         bloom.setSize(w * dpr * 0.5, h * dpr * 0.5);
         camera.aspect = w / h;
         // Bühne: Haus seitlich neben den Text schieben (rechts, bei Arabisch links)
@@ -759,6 +761,7 @@ function setup(container) {
         controls.update();
 
         s.grassUniforms.uTime.value = now / 1000;
+        if (++frameNo % 3 === 0 || manual.active) renderer.shadowMap.needsUpdate = true;
         composer.render();
 
         // adaptiv: läuft es zu langsam, eine Qualitätsstufe zurück (erst Auflösung, dann AO)
@@ -766,15 +769,18 @@ function setup(container) {
         if (perf.n === 91) {
             const avg = perf.sum / 90;
             perf.n = 0; perf.sum = 0;
-            if (avg > 0.034 && perf.level < 2) {
+            // unter ~45 Bilder/s: eine Stufe leichter (Auflösung → Umgebungsschatten → Gras/Auflösung)
+            if (avg > 0.022 && perf.level < 3) {
                 perf.level++;
-                if (perf.level === 1) { dpr = Math.max(1.25, dpr - 0.5); renderer.setPixelRatio(dpr); }
+                if (perf.level === 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); }
                 if (perf.level === 2 && ao) { ao.enabled = false; }
+                if (perf.level === 3) { dpr = 1; renderer.setPixelRatio(1); if (s.grass) s.grass.count = Math.floor(s.grass.count / 2); }
                 resize();
             }
         }
     }
     const perf = { n: -30, sum: 0, level: 0 };
+    let frameNo = 0;
 
     camera.position.set(target.x + Math.sin(0.5) * 32, 12.5, target.z + Math.cos(0.5) * 32);
     container.classList.add("webgl-ready");
@@ -809,5 +815,11 @@ function setup(container) {
 }
 
 export function mountAll() {
-    document.querySelectorAll(".h3d").forEach(mount);
+    // erst starten, wenn der 3D-Bereich in die Nähe des Bildschirms kommt (bis dahin zeigt das Vorschaubild dasselbe)
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { io.unobserve(e.target); mount(e.target); }
+    }), { rootMargin: "400px 0px" });
+    document.querySelectorAll(".h3d").forEach(el => {
+        if (/h3d-capture/.test(location.search)) mount(el); else io.observe(el);
+    });
 }
