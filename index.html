@@ -951,6 +951,33 @@ h3 {
     background: rgba(32,243,210,.08); border: 1px solid rgba(32,243,210,.28); }
 @media (max-width: 980px) { .skill-tags { justify-content: center; } }
 
+/* Technologie-Laufbänder */
+.marquee {
+    overflow: hidden;
+    padding: 6px 0 4px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+.marquee-track {
+    display: flex;
+    gap: 14px;
+    width: max-content;
+    animation: techMarquee var(--dur, 40s) linear infinite;
+    will-change: transform;
+}
+.marquee.reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee .tech-tile { width: 170px; flex: none; }
+@keyframes techMarquee { to { transform: translateX(calc(-50% - 7px)); } }
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: techMarquee calc(var(--dur, 40s) * 2.5) linear infinite !important; }
+    .marquee.reverse .marquee-track { animation-direction: reverse !important; }
+}
+@media (max-width: 600px) {
+    .marquee .tech-tile { width: 128px; }
+    .marquee-track { gap: 10px; }
+}
+
 /* Technologie-Logos */
 .tech-section { margin-top: 60px; }
 .tech-group { margin-top: 34px; }
@@ -3424,62 +3451,69 @@ function smartHomeServices() {
 
 function communicationTechnologies() {
 
-    // Offizielle Logos liegen lokal unter media/logos/ (Quelle u. a. Wikimedia Commons).
-    // Ohne Logo (offene Standards) erscheint eine einheitliche Schriftmarke.
-    const logo = (name, src) => ({ name, src });
+    // Jede Technologie mit eigenem Logo (media/logos/). Offene Standards ohne offizielles Logo
+    // (RS-232, SPI, HTTP …) haben ein eigenes Symbol im selben Stil – dort steht der Name schon im Bild.
+    const L = (name, file, own = false) => ({ name, src: `media/logos/${file}`, own });
 
     const groups = [
         {
             title: t("Industrie- & Gebäudeautomation", "Industrial & Building Automation", "الأتمتة الصناعية وأتمتة المباني"),
             icon: "factory",
             items: [
-                logo("KNX", "media/logos/knx.png"),
-                logo("BACnet", "media/logos/bacnet.png"),
-                logo("Modbus", "media/logos/modbus.png"),
-                logo("PROFINET", "media/logos/profinet.png"),
-                logo("PROFIBUS", "media/logos/profibus.png"),
-                logo("EtherCAT"), logo("EtherNet/IP"), logo("CANopen"), logo("DALI"), logo("M-Bus")
+                L("KNX", "knx.png"), L("BACnet", "bacnet.png"), L("Modbus", "modbus.png"),
+                L("PROFINET", "profinet.png"), L("PROFIBUS", "profibus.png"), L("EtherCAT", "ethercat.png"),
+                L("EtherNet/IP", "ethernetip.png"), L("CANopen", "canopen.png"), L("DALI", "dali.png"),
+                L("M-Bus", "mbus.png")
             ]
         },
         {
             title: t("Drahtlose Kommunikation & Low-Power IoT", "Wireless & Low-Power IoT", "الاتصالات اللاسلكية وإنترنت الأشياء منخفض الطاقة"),
             icon: "wifi",
             items: [
-                logo("Wi-Fi", "media/logos/wifi.svg"),
-                logo("Bluetooth / BLE", "media/logos/bluetooth.svg"),
-                logo("Zigbee", "media/logos/zigbee.svg"),
-                logo("Thread", "media/logos/thread.png"),
-                logo("Matter", "media/logos/matter.svg"),
-                logo("EnOcean", "media/logos/enocean.png"),
-                logo("LoRaWAN", "media/logos/lorawan.png")
+                L("Wi-Fi", "wifi.svg"), L("Bluetooth / BLE", "bluetooth.svg"), L("Zigbee", "zigbee.svg"),
+                L("Thread", "thread.png"), L("Matter", "matter.svg"), L("EnOcean", "enocean.png"),
+                L("LoRaWAN", "lorawan.png")
             ]
         },
         {
             title: t("Netzwerk-, Cloud- & API-Integration", "Network, Cloud & API Integration", "تكامل الشبكات والخدمات السحابية وواجهات البرمجة"),
             icon: "cloud",
             items: [
-                logo("MQTT", "media/logos/mqtt.svg"),
-                logo("WebSocket", "media/logos/websocket.svg"),
-                logo("OPC UA"), logo("REST API"), logo("TCP/IP · UDP"), logo("HTTP")
+                L("OPC UA", "opcua.png"), L("MQTT", "mqtt.svg"), L("WebSocket", "websocket.svg"),
+                L("REST API", "rest.svg", true), L("TCP/IP · UDP", "tcpip.svg", true), L("HTTP", "http.svg", true)
             ]
         },
         {
             title: t("Embedded Systems & Hardware-Schnittstellen", "Embedded & Hardware Interfaces", "الأنظمة المدمجة وواجهات الأجهزة"),
             icon: "chip",
-            items: ["RS-485", "RS-232", "CAN", "UART", "SPI", "I²C"].map(n => logo(n))
+            items: [
+                L("RS-485", "rs485.svg", true), L("RS-232", "rs232.svg", true), L("CAN", "cia.png"),
+                L("UART", "uart.svg", true), L("SPI", "spi.svg", true), L("I²C", "i2c.svg", true)
+            ]
         }
     ];
 
-    const tile = item => `
-        <figure class="tech-tile ${item.src ? "" : "tech-tile-text"}" title="${item.name}">
+    const tile = (item, hidden) => `
+        <figure class="tech-tile" ${hidden ? 'aria-hidden="true"' : ""} title="${item.name}">
             <div class="tech-logo">
-                ${item.src
-                    ? `<img src="${item.src}" alt="${item.name}" loading="lazy" decoding="async"
-                         onerror="this.parentNode.parentNode.classList.add('tech-tile-text');this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))">`
-                    : `<span>${item.name}</span>`}
+                <img src="${item.src}" alt="${hidden ? "" : item.name}" decoding="async">
             </div>
-            ${item.src ? `<figcaption>${item.name}</figcaption>` : ""}
+            <figcaption>${item.own ? "&nbsp;" : item.name}</figcaption>
         </figure>`;
+
+    // Laufband: so oft wiederholen, dass eine Hälfte breiter als jeder Bildschirm ist → nahtlose Schleife
+    const bar = (items, i) => {
+        const reps = Math.max(1, Math.ceil(14 / items.length));
+        const half = Array.from({ length: reps }, () => items).flat();
+        const secs = Math.round(half.length * 3.2);
+        return `
+            <div class="marquee ${i % 2 ? "reverse" : ""}" dir="ltr" style="--dur:${secs}s">
+                <div class="marquee-track">
+                    ${half.map((it, k) => tile(it, k >= items.length)).join("")}
+                    ${half.map(it => tile(it, true)).join("")}
+                </div>
+            </div>`;
+    };
 
     return `
         <section class="tech-section">
@@ -3493,12 +3527,10 @@ function communicationTechnologies() {
                 )}
             </p>
 
-            ${groups.map(group => `
+            ${groups.map((group, i) => `
                 <div class="tech-group">
                     <h3 class="tech-group-title">${svg(group.icon)}${group.title}</h3>
-                    <div class="tech-grid" dir="ltr">
-                        ${group.items.map(tile).join("")}
-                    </div>
+                    ${bar(group.items, i)}
                 </div>
             `).join("")}
 
