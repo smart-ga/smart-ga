@@ -24,18 +24,18 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "HomeAndConstructionBusiness",
   "name": "SMART GA",
   "url": "https://smart-ga.at/",
   "logo": "https://smart-ga.at/favicon.png",
   "image": "https://smart-ga.at/media/house-3d.jpg",
-  "description": "Smart Home mit Loxone sowie Gebäudeautomation, MSR-Technik, SPS-Programmierung, Visualisierung und Inbetriebnahme.",
+  "description": "Smart Home mit Loxone: Beratung, Planung, Programmierung und Inbetriebnahme, in Österreich und international.",
   "email": "office@smart-ga.at",
   "telephone": "+43 676 4749969",
   "address": { "@type": "PostalAddress", "addressLocality": "Bregenz", "addressRegion": "Vorarlberg", "addressCountry": "AT" },
-  "areaServed": { "@type": "AdministrativeArea", "name": "Vorarlberg" },
+  "areaServed": [{ "@type": "Country", "name": "Österreich" }, { "@type": "Place", "name": "International" }],
   "founder": { "@type": "Person", "name": "Ahmad Alkasem", "jobTitle": "Mechatronik-Ingenieur" },
-  "knowsAbout": ["Smart Home", "Loxone", "Gebäudeautomation", "MSR-Technik", "SPS-Programmierung", "KNX", "BACnet", "Modbus"],
+  "knowsAbout": ["Smart Home", "Loxone", "Hausautomation", "Energiemanagement", "KNX", "DALI", "Modbus"],
   "sameAs": ["https://www.linkedin.com/company/smart-ga-automation/"]
 }
 </script>
@@ -2887,6 +2887,11 @@ footer { padding: 56px 0 26px; }
     .about-grid.no-cert { grid-template-columns: 1fr; grid-template-areas: none; }
     .about-grid.no-cert > * { grid-area: auto !important; }
 }
+
+/* Smart-Home-Fokus: Mehr-Link, International */
+.section-more { margin-top: 26px; display: flex; justify-content: center; }
+.benefits-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 26px; }
+@media (max-width: 860px) { .benefits-grid.three { grid-template-columns: 1fr; } }
 </style>
 </head>
 
@@ -2906,26 +2911,7 @@ footer { padding: 56px 0 26px; }
 
             <a href="/" data-nav="home">Startseite</a>
 
-            <div class="dropdown">
-
-                <button
-                    class="dropdown-trigger"
-                    id="servicesTrigger"
-                    aria-expanded="false">
-                    Leistungen ▾
-                </button>
-
-                <div class="dropdown-menu" id="servicesMenu">
-
-                    <a href="/smart-home/" data-nav="smart-home">
-                        Smart Home
-                    </a>
-
-                    <a href="/engineering/" data-nav="engineering">
-                        Engineering & Automation
-                    </a>
-                </div>
-            </div>
+            <a href="/smart-home/" data-nav="smart-home">Smart Home</a>
 
             <!-- Projekte und Galerie wieder einblenden, sobald Referenzen vorhanden sind:
             <a href="/projekte/" data-nav="projekte">Projekte</a> -->
@@ -2969,6 +2955,8 @@ function t(de, en, ar) {
 ========================================= */
 
 const icons = {
+
+    globe: `<circle cx="16" cy="16" r="12"/><path d="M4 16h24"/><path d="M16 4c3.6 3.4 5.4 7.4 5.4 12S19.6 24.6 16 28c-3.6-3.4-5.4-7.4-5.4-12S12.4 7.4 16 4z"/>`,
 
     house: `<path d="M4 15L16 5l12 10"/><path d="M7 13v13h18V13"/><path d="M13 26v-7h6v7"/>`,
     building: `<path d="M7 28V5h18v23"/><path d="M4 28h24"/><path d="M11 10h3M18 10h3M11 15h3M18 15h3M11 20h3M18 20h3"/><path d="M14 28v-4h4v4"/>`,
@@ -3157,10 +3145,6 @@ function projectButton(kind = "default") {
             t("Bereit für Ihr Smart Home?", "Ready for your smart home?", "هل أنت جاهز لمنزلك الذكي؟"),
             t("Beratung anfragen", "Request a consultation", "اطلب استشارة")
         ],
-        "engineering": [
-            t("Sie planen ein Automatisierungsprojekt?", "Planning an automation project?", "هل تخطط لمشروع أتمتة؟"),
-            t("Projekt anfragen", "Discuss your project", "ناقش مشروعك")
-        ],
         "default": [
             t("Sie haben ein Vorhaben?", "Have a project in mind?", "هل لديك مشروع؟"),
             t("Kontakt aufnehmen", "Get in touch", "تواصل معنا")
@@ -3271,175 +3255,9 @@ function cards(items, categories = false) {
    MAIN SERVICE CATEGORIES
 ========================================= */
 
-function categories() {
-
-    return [
-
-      {
-    title: t(
-        "Smart Home",
-        "Smart Home",
-        "المنازل الذكية"
-    ),
-
-    description: t(
-        "Für Privatkunden: mehr Komfort, mehr Sicherheit und weniger Energieverbrauch, im Neubau und bei der Nachrüstung.",
-        "For homeowners: more comfort, more security and lower energy use, in new builds and retrofits.",
-        "لأصحاب المنازل: راحة أكبر وأمان أعلى واستهلاك أقل للطاقة، في المباني الجديدة وعند تحديث المنازل القائمة."
-    ),
-
-    tech: t(
-        "Privatkunden · Loxone · Komfort · Sicherheit · Energie",
-        "Homeowners · Loxone · Comfort · Security · Energy",
-        "أصحاب المنازل · Loxone · راحة · أمان · طاقة"
-    ),
-
-    icon: "home",
-    partner: false,
-    link: "/smart-home/"
-},
-
-        {
-            title: t(
-                "Engineering & Automation",
-                "Engineering & Automation",
-                "الهندسة والأتمتة"
-            ),
-
-            description: t(
-                "Für Unternehmen: Gebäudeautomation, MSR-Technik, SPS-Programmierung, Visualisierung und Inbetriebnahme.",
-                "For businesses: building automation, instrumentation & control, PLC programming, visualization and commissioning.",
-                "للشركات: أتمتة المباني، هندسة القياس والتحكم، برمجة المتحكمات المنطقية القابلة للبرمجة (PLC)، أنظمة المراقبة والتحكم الإشرافي، والتشغيل التجريبي."
-            ),
-
-            tech: t("Unternehmen · MSR · SPS · Inbetriebnahme", "Businesses · I&C · PLC · Commissioning", "الشركات · القياس والتحكم · PLC · التشغيل التجريبي"),
-
-            icon: "chip",
-            link: "/engineering/"
-        }
-    ];
-}
-
 /* =========================================
    ENGINEERING SERVICES
 ========================================= */
-
-function engineeringServices() {
-
-    return [
-
-        {
-            title: t(
-                "System Engineering",
-                "Systems Engineering",
-                "هندسة الأنظمة"
-            ),
-
-            description: t(
-                "Technische Systemplanung, MSR-Technik, Regelungskonzepte, Komponentenauslegung und technische Dokumentation.",
-                "System architecture, technical design, instrumentation and control engineering, control strategies, component sizing and engineering documentation.",
-                "تصميم الأنظمة وبنيتها الهندسية، وهندسة القياس والتحكم، واستراتيجيات التحكم، وتحديد مواصفات المكونات والتوثيق الفني."
-            ),
-
-            tech: t(
-                "R&I-Schemata · Datenpunktlisten · Pflichtenhefte · Funktionsbeschreibungen",
-                "P&IDs · I/O Lists · Technical Specifications · Functional Descriptions",
-                "مخططات الأنابيب والأجهزة (P&ID) · قوائم نقاط البيانات · المواصفات الفنية"
-            ),
-
-            icon: "design"
-        },
-
-        {
-            title: t(
-                "Software Engineering",
-                "Software Engineering",
-                "هندسة البرمجيات"
-            ),
-
-            description: t(
-                "SPS- und DDC-Programmierung sowie Regelungsalgorithmen für Automatisierungssysteme.",
-                "PLC and DDC programming plus control algorithms for automation systems.",
-                "برمجة المتحكمات (PLC) وأنظمة التحكم الرقمي المباشر (DDC) وخوارزميات التحكم لأنظمة الأتمتة."
-            ),
-
-            tech: t(
-                "SPS · DDC · Regelungsalgorithmen",
-                "PLC · DDC · Control Algorithms",
-                "PLC · التحكم الرقمي المباشر (DDC) · خوارزميات التحكم"
-            ),
-
-            icon: "code"
-        },
-
-        {
-            title: t(
-                "Systemintegration",
-                "System Integration",
-                "تكامل الأنظمة"
-            ),
-
-            description: t(
-                "Herstellerübergreifende Vernetzung von Anlagen und Integration von Drittsystemen über offene Schnittstellen.",
-                "Cross-vendor networking of equipment and integration of third-party systems via open interfaces.",
-                "ربط الأنظمة من مختلف الشركات المصنّعة ودمج الأنظمة الخارجية عبر واجهات مفتوحة."
-            ),
-
-            tech: t(
-                "Industrielle Kommunikation · IoT · Cloud",
-                "Industrial Communication · IoT · Cloud",
-                "الاتصالات الصناعية · إنترنت الأشياء (IoT) · الحوسبة السحابية"
-            ),
-
-            icon: "network"
-        },
-
-        {
-            title: t(
-                "Visualisierung",
-                "Visualization",
-                "واجهات المراقبة والتحكم"
-            ),
-
-            description: t(
-                "Bedienoberflächen und Anlagenbilder zur Überwachung und Bedienung technischer Anlagen.",
-                "Operator interfaces and plant graphics for monitoring and operating technical systems.",
-                "واجهات تشغيل ومخططات تفاعلية لمراقبة الأنظمة التقنية وتشغيلها."
-            ),
-
-            tech: t(
-                "SCADA · HMI · Web · Alarmmanagement",
-                "SCADA · HMI · Web · Alarm Management",
-                "SCADA · HMI · الواجهات الإلكترونية · إدارة الإنذارات"
-            ),
-
-            icon: "screen"
-        },
-
-        {
-            title: t(
-                "Inbetriebnahme",
-                "Commissioning",
-                "التشغيل التجريبي والاختبار"
-            ),
-
-            description: t(
-                "I/O-Prüfung, Funktionstests, Fehlerdiagnose und Optimierung der Regelung.",
-                "I/O checks, functional tests, troubleshooting and control loop tuning.",
-                "فحص نقاط الإدخال والإخراج والاختبارات الوظيفية وتشخيص الأعطال وضبط حلقات التحكم."
-            ),
-
-            tech: t(
-                "I/O-Check · Funktionstests · Optimierung",
-                "I/O Checks · Functional Tests · Optimization",
-                "فحص الإدخال والإخراج · الاختبارات الوظيفية · ضبط الأداء"
-            ),
-
-            icon: "test"
-        }
-
-    ];
-}
 
 /* =========================================
    SMART HOME SERVICES
@@ -3614,45 +3432,18 @@ function smartHomeServices() {
 
 function communicationTechnologies() {
 
-    // Jede Technologie mit eigenem Logo (media/logos/). Offene Standards ohne offizielles Logo
-    // (RS-232, SPI, HTTP …) haben ein eigenes Symbol im selben Stil – dort steht der Name schon im Bild.
     const L = (name, file, own = false) => ({ name, src: `media/logos/${file}`, own });
 
     const groups = [
         {
-            title: t("Industrie- & Gebäudeautomation", "Industrial & Building Automation", "الأتمتة الصناعية وأتمتة المباني"),
-            icon: "factory",
-            items: [
-                L("KNX", "knx.png"), L("BACnet", "bacnet.png"), L("Modbus", "modbus.png"),
-                L("PROFINET", "profinet.png"), L("PROFIBUS", "profibus.png"), L("EtherCAT", "ethercat.png"),
-                L("EtherNet/IP", "ethernetip.png"), L("CANopen", "canopen.png"), L("DALI", "dali.png"),
-                L("M-Bus", "mbus.png")
-            ]
+            title: t("Gebäudetechnik", "Building technology", "تقنيات المباني"),
+            icon: "building",
+            items: [L("KNX", "knx.png"), L("DALI", "dali.png"), L("Modbus", "modbus.png"), L("M-Bus", "mbus.png"), L("EnOcean", "enocean.png")]
         },
         {
-            title: t("Drahtlose Kommunikation & Low-Power IoT", "Wireless & Low-Power IoT", "الاتصالات اللاسلكية وإنترنت الأشياء منخفض الطاقة"),
+            title: t("Funk & smarte Geräte", "Wireless & smart devices", "الاتصال اللاسلكي والأجهزة الذكية"),
             icon: "wifi",
-            items: [
-                L("Wi-Fi", "wifi.svg"), L("Bluetooth / BLE", "bluetooth.svg"), L("Zigbee", "zigbee.svg"),
-                L("Thread", "thread.png"), L("Matter", "matter.svg"), L("EnOcean", "enocean.png"),
-                L("LoRaWAN", "lorawan.png")
-            ]
-        },
-        {
-            title: t("Netzwerk-, Cloud- & API-Integration", "Network, Cloud & API Integration", "تكامل الشبكات والحوسبة السحابية وواجهات برمجة التطبيقات (API)"),
-            icon: "cloud",
-            items: [
-                L("OPC UA", "opcua.png"), L("MQTT", "mqtt.svg"), L("WebSocket", "websocket.svg"),
-                L("REST API", "rest.svg", true), L("TCP/IP · UDP", "tcpip.svg", true), L("HTTP", "http.svg", true)
-            ]
-        },
-        {
-            title: t("Embedded Systems & Hardware-Schnittstellen", "Embedded & Hardware Interfaces", "الأنظمة المدمجة وواجهات الأجهزة"),
-            icon: "chip",
-            items: [
-                L("RS-485", "rs485.svg", true), L("RS-232", "rs232.svg", true), L("CAN", "cia.png"),
-                L("UART", "uart.svg", true), L("SPI", "spi.svg", true), L("I²C", "i2c.svg", true)
-            ]
+            items: [L("Wi-Fi", "wifi.svg"), L("Bluetooth / BLE", "bluetooth.svg"), L("Zigbee", "zigbee.svg"), L("MQTT", "mqtt.svg"), L("REST API", "rest.svg", true)]
         }
     ];
 
@@ -3681,11 +3472,13 @@ function communicationTechnologies() {
     return `
         <section class="tech-section">
 
-            <h2>${t("Kommunikationstechnologien & Schnittstellen", "Communication Technologies & Interfaces", "تقنيات الاتصال والواجهات")}</h2>
+            <h2>${t("Offen für viele Standards",
+              "Open to many standards",
+              "منفتح على العديد من المعايير")}</h2>
             <p class="section-lead">
-                ${t("Eine Auswahl der Technologien, mit denen wir arbeiten. Der Einsatz richtet sich nach den Anforderungen und Schnittstellen des jeweiligen Systems.",
-              "A selection of the technologies we work with. Their use depends on the requirements and interfaces of each system.",
-              "مجموعة من التقنيات التي نعمل بها، ويُحدَّد استخدامها حسب متطلبات كل نظام وواجهاته.")}
+                ${t("Loxone lässt sich mit vielen Systemen und Geräten verbinden. Wir integrieren, was zu Ihrem Zuhause passt.",
+              "Loxone connects with many systems and devices. We integrate whatever suits your home.",
+              "يمكن ربط Loxone بالعديد من الأنظمة والأجهزة، ونقوم بدمج ما يناسب منزلك.")}
             </p>
 
             ${groups.map((group, i) => `
@@ -4016,10 +3809,10 @@ function smartHomeBenefits() {
               "Every function is tailored to your habits, not to a standard template.",
               "تُضبط كل وظيفة حسب عاداتك اليومية، وليس وفق قالب جاهز.")],
         ["shield",
-            t("Beratung in drei Sprachen", "Advice in three languages", "استشارة بثلاث لغات"),
-            t("Wir beraten Sie auf Deutsch, Englisch oder Arabisch, ganz wie es Ihnen lieber ist.",
-              "We advise you in German, English or Arabic, whichever you prefer.",
-              "نقدّم لك الاستشارة بالألمانية أو الإنجليزية أو العربية، حسب ما يناسبك.")],
+            t("International tätig", "Working internationally", "نعمل دولياً"),
+            t("Projekte in Österreich und international, mit Beratung auf Deutsch, Englisch oder Arabisch.",
+              "Projects in Austria and internationally, with advice in German, English or Arabic.",
+              "مشاريع في النمسا ودولياً، مع استشارة بالألمانية أو الإنجليزية أو العربية.")],
         ["chip",
             t("Ingenieurwissen", "Engineering expertise", "خبرة هندسية"),
             t("Planung durch einen Mechatronik-Ingenieur mit Praxis in Gebäude- und Industrieautomation.",
@@ -4222,6 +4015,10 @@ function smartHomeFaq() {
          t("Ja. Sie können klein starten und später zum Beispiel Photovoltaik, Wallbox, Kameras oder Musik in weiteren Räumen ergänzen.",
            "Yes. You can start small and later add, for example, solar power, an EV charger, cameras or music in more rooms.",
            "نعم. يمكنك البدء بنظام صغير ثم إضافة الألواح الشمسية أو شاحن السيارة الكهربائية أو الكاميرات أو الصوت في غرف أخرى لاحقاً.")],
+        [t("Arbeiten Sie auch im Ausland?", "Do you work abroad too?", "هل تعملون خارج النمسا أيضاً؟"),
+         t("Ja. Beratung, Planung und Programmierung übernehmen wir international, auf Deutsch, Englisch oder Arabisch. Die Installation erfolgt je nach Projekt durch uns vor Ort oder gemeinsam mit einem Elektrofachbetrieb in Ihrer Region.",
+           "Yes. We handle consultation, design and programming internationally, in German, English or Arabic. Installation is carried out on site by us or together with an electrical contractor in your region, depending on the project.",
+           "نعم. نقدّم الاستشارة والتخطيط والبرمجة دولياً، بالألمانية أو الإنجليزية أو العربية. ويتم التركيب حسب المشروع من قِبلنا في الموقع أو بالتعاون مع شركة كهرباء متخصصة في منطقتك.")],
         [t("Wann sollte ich im Neubau mit der Planung beginnen?", "When should I start planning in a new build?", "متى أبدأ التخطيط في البناء الجديد؟"),
          t("Am besten vor der Elektroplanung. Dann kann die Verkabelung direkt auf das Smart Home abgestimmt werden, was Kosten und spätere Änderungen spart.",
            "Ideally before the electrical design. The wiring can then be matched to the smart home right away, saving costs and later changes.",
@@ -4262,31 +4059,6 @@ function smartHomeApplications() {
                     "Smart Home ist nicht nur etwas für den Neubau. Auch in bestehenden Häusern und Wohnungen lässt es sich nachrüsten, erweitern oder modernisieren. Im Bestand setzen wir häufig auf Funklösungen, damit möglichst wenig Wände geöffnet werden müssen.",
                     "Smart home isn't just for new builds. Existing houses and flats can be retrofitted, extended or modernized too. In existing buildings we often use wireless solutions so that as few walls as possible need to be opened.",
                     "المنزل الذكي ليس للبناء الجديد فقط، بل يمكن إضافته إلى المنازل والشقق القائمة أو توسعته أو تحديثه. وفي المباني القائمة نعتمد غالباً على الحلول اللاسلكية لتقليل الحاجة إلى فتح الجدران."
-                )}
-            </p>
-
-        </div>
-    `;
-}
-
-function engineeringApplications() {
-
-    return `
-        <div class="applications">
-
-            <h3>
-                ${t(
-                    "Neuanlagen und bestehende Systeme",
-                    "New and Existing Systems",
-                    "الأنظمة الجديدة والقائمة"
-                )}
-            </h3>
-
-            <p>
-                ${t(
-                    "Unsere Engineering-Leistungen setzen wir sowohl bei Neuanlagen als auch bei Umbauten, Erweiterungen und Modernisierungen ein.",
-                    "We provide our engineering services for new installations as well as modifications, extensions and modernization.",
-                    "نقدّم خدماتنا الهندسية للأنظمة الجديدة، وكذلك لتعديل وتوسعة وتحديث الأنظمة القائمة."
                 )}
             </p>
 
@@ -4342,12 +4114,12 @@ function heroVisual() {
 
         {
             title: t(
-                "Für Unternehmen",
-                "For Businesses",
-                "للشركات"
+                "International",
+                "International",
+                "دولياً"
             ),
-            tech: t("Gebäudeautomation · MSR · SPS", "Building automation · I&C · PLC", "أتمتة المباني · قياس وتحكم · PLC"),
-            icon: "chip"
+            tech: t("Deutsch · English · العربية", "Deutsch · English · العربية", "Deutsch · English · العربية"),
+            icon: "globe"
         }
 
     ];
@@ -4408,26 +4180,24 @@ function homePage() {
 
                     <span class="eyebrow">
                         ${t(
-                            "SMART HOME & GEBÄUDEAUTOMATION · BREGENZ",
-                            "SMART HOME & BUILDING AUTOMATION · BREGENZ",
-                            "المنازل الذكية وأتمتة المباني · بريغنتس"
+                            "SMART HOME MIT LOXONE · ÖSTERREICH & INTERNATIONAL",
+                            "LOXONE SMART HOMES · AUSTRIA & INTERNATIONAL",
+                            "المنازل الذكية مع Loxone · النمسا ودولياً"
                         )}
                     </span>
 
                     <h1>
-                        ${t("GEBÄUDE", "BUILDINGS", "مبانٍ")}
+                        ${t("ZUHAUSE", "YOUR HOME", "منزلك")}
                         <br>
-                        <span class="soft">${t("VERNETZT", "CONNECTED", "مترابطة")}</span>
+                        <span class="soft">${t("VERNETZT", "CONNECTED", "متصل")}</span>
                         <br>
-                        <span class="glow">${t("GEREGELT", "CONTROLLED", "ذكية")}</span>
+                        <span class="glow">${t("INTELLIGENT", "INTELLIGENT", "ذكي")}</span>
                     </h1>
 
                     <p class="lead">
-                        ${t(
-                            "Ein Zuhause, das mitdenkt, und Gebäude, die einfach funktionieren. Wir planen und programmieren Ihre Technik so, dass Ihr Alltag einfacher, sicherer und sparsamer wird.",
-                            "A home that thinks ahead, and buildings that simply work. We design and program your technology to make everyday life easier, safer and more economical.",
-                            "منزل يفكّر معك ومبانٍ تعمل ببساطة. نخطط ونبرمج أنظمتك لتصبح حياتك اليومية أسهل وأكثر أماناً وأقل تكلفة."
-                        )}
+                        ${t("Licht, Heizung, Beschattung, Sicherheit und Energie in einem System. Wir planen und programmieren Ihr Smart Home mit Loxone so, dass Ihr Alltag einfacher, sicherer und sparsamer wird, in Österreich und international.",
+              "Lighting, heating, shading, security and energy in one system. We design and program your Loxone smart home to make everyday life easier, safer and more economical, in Austria and internationally.",
+              "الإضاءة والتدفئة والتظليل والأمان والطاقة في نظام واحد. نخطط ونبرمج منزلك الذكي مع Loxone لتصبح حياتك أسهل وأكثر أماناً وأقل تكلفة، في النمسا ودولياً.")}
                     </p>
 
                     <div class="hero-cta">
@@ -4448,6 +4218,8 @@ function homePage() {
         ${helpSection()}
 
         ${homeBenefits()}
+
+        ${homeInternational()}
 
         ${aboutSection()}
 
@@ -4470,12 +4242,58 @@ function helpSection() {
     return `
         <section class="section">
             <div class="wrap">
-                <div class="eyebrow">${t("LEISTUNGEN", "SERVICES", "الخدمات")}</div>
-                <h2>${t("Unsere Leistungen", "Our Services", "خدماتنا")}</h2>
-                <p class="section-lead">${t("Smart Home für Ihr Zuhause und Engineering-Leistungen für Unternehmen. Wählen Sie den Bereich, der zu Ihnen passt.",
-              "Smart home for your house and engineering services for businesses. Choose the area that fits you.",
-              "منزل ذكي لبيتك وخدمات هندسية للشركات. اختر المجال الذي يناسبك.")}</p>
-                ${featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })}
+                <div class="eyebrow">${t("SMART HOME MIT LOXONE", "LOXONE SMART HOME", "المنازل الذكية مع Loxone")}</div>
+                <h2>${t("Ein System für Ihr ganzes Zuhause", "One system for your entire home", "نظام واحد لكامل منزلك")}</h2>
+                <p class="section-lead">${t(
+                    "Vom Licht bis zur Alarmanlage: Alles arbeitet zusammen und lässt sich einfach bedienen, im Neubau genauso wie bei der Nachrüstung.",
+                    "From lighting to the alarm system: everything works together and is easy to use, in new builds and retrofits alike.",
+                    "من الإضاءة حتى نظام الإنذار: كل شيء يعمل معاً ويسهل استخدامه، في البناء الجديد كما في تحديث المنازل القائمة."
+                )}</p>
+                ${featureTiles(smartHomeServices().slice(0, 5))}
+                <div class="section-more">
+                    <a href="/smart-home/" class="btn btn-ghost">${t("Alle Smart-Home-Funktionen", "All smart home features", "جميع وظائف المنزل الذكي")} ↗</a>
+                </div>
+            </div>
+        </section>
+    `;
+}
+
+function homeInternational() {
+
+    const points = [
+        ["globe", t("Beratung in drei Sprachen", "Advice in three languages", "استشارة بثلاث لغات"),
+            t("Wir beraten Sie auf Deutsch, Englisch oder Arabisch, persönlich oder per Videocall.",
+              "We advise you in German, English or Arabic, in person or by video call.",
+              "نقدّم لك الاستشارة بالألمانية أو الإنجليزية أو العربية، شخصياً أو عبر مكالمة فيديو.")],
+        ["screen", t("Planung und Programmierung", "Design and programming", "التخطيط والبرمجة"),
+            t("Konzept und Programmierung entstehen bei uns, Anpassungen und Support erfolgen über einen sicheren Fernzugriff.",
+              "We create the concept and programming in-house; adjustments and support are handled via secure remote access.",
+              "نُعدّ التصميم والبرمجة لدينا، وتتم التعديلات والدعم عبر وصول آمن عن بُعد.")],
+        ["home", t("Umsetzung vor Ort", "Implementation on site", "التنفيذ في الموقع"),
+            t("Je nach Projekt sind wir selbst vor Ort oder arbeiten mit einem Elektrofachbetrieb in Ihrer Region zusammen.",
+              "Depending on the project, we come on site ourselves or work with an electrical contractor in your region.",
+              "حسب المشروع نحضر بأنفسنا إلى الموقع أو نتعاون مع شركة كهرباء متخصصة في منطقتك.")]
+    ];
+
+    return `
+        <section class="section intl-section">
+            <div class="wrap">
+                <div class="eyebrow">${t("INTERNATIONAL", "INTERNATIONAL", "دولياً")}</div>
+                <h2>${t("Von Vorarlberg aus für Kunden weltweit", "From Vorarlberg for clients worldwide", "من فورارلبرغ لعملائنا حول العالم")}</h2>
+                <p class="section-lead">${t(
+                    "Unser Sitz ist in Bregenz, unsere Projekte sind es nicht nur. Wir realisieren Smart Homes in Österreich und international.",
+                    "We're based in Bregenz, but our projects aren't limited to it. We deliver smart homes in Austria and internationally.",
+                    "مقرّنا في بريغنتس، لكن مشاريعنا لا تقتصر عليها. ننفّذ المنازل الذكية في النمسا وعلى المستوى الدولي."
+                )}</p>
+                <div class="benefits-grid three">
+                    ${points.map(([icon, title, text], i) => `
+                        <div class="benefit" style="--accent:${colors[(i + 1) % colors.length]}">
+                            <div class="feature-icon">${svg(icon)}</div>
+                            <h3>${title}</h3>
+                            <p>${text}</p>
+                        </div>
+                    `).join("")}
+                </div>
             </div>
         </section>
     `;
@@ -4485,9 +4303,9 @@ function founderBlock(full = false) {
 
     const text = full ? `
                     <p class="section-lead">
-                        ${t("Hinter SMART GA steht ein Mechatronik-Ingenieur mit Bachelor- und Masterabschluss und mehrjähriger Praxis in Gebäudeautomation, Industrieautomatisierung und smarter Infrastruktur. Erfahrung aus realen Projekten, von der Planung über die Programmierung bis zur Inbetriebnahme, fließt in jedes Vorhaben ein, vom Einfamilienhaus bis zum Gewerbe- und Industriegebäude.",
-              "Behind SMART GA is a mechatronics engineer with a bachelor's and master's degree and several years of practical experience in building automation, industrial automation and smart infrastructure. Experience from real projects, from design through programming to commissioning, goes into every job, from family homes to commercial and industrial buildings.",
-              "يقف خلف SMART GA مهندس ميكاترونكس حاصل على درجتي البكالوريوس والماجستير، ويمتلك خبرة عملية لعدة سنوات في أتمتة المباني والأتمتة الصناعية والبنية التحتية الذكية. وتنعكس خبرة المشاريع الفعلية، من التخطيط والبرمجة حتى التشغيل التجريبي، في كل مشروع، من المنازل السكنية حتى المباني التجارية والصناعية.")}
+                        ${t("Hinter SMART GA steht ein Mechatronik-Ingenieur mit Bachelor- und Masterabschluss und mehrjähriger Praxis in Gebäudeautomation, Industrieautomatisierung und smarter Infrastruktur. Erfahrung aus realen Projekten, von der Planung über die Programmierung bis zur Inbetriebnahme, fließt in jedes Smart-Home-Projekt ein, vom Einfamilienhaus bis zum Hotel.",
+              "Behind SMART GA is a mechatronics engineer with a bachelor's and master's degree and several years of practical experience in building automation, industrial automation and smart infrastructure. Experience from real projects, from design through programming to commissioning, goes into every smart home project, from family homes to hotels.",
+              "يقف خلف SMART GA مهندس ميكاترونكس حاصل على درجتي البكالوريوس والماجستير، ويمتلك خبرة عملية لعدة سنوات في أتمتة المباني والأتمتة الصناعية والبنية التحتية الذكية. وتنعكس خبرة المشاريع الفعلية، من التخطيط والبرمجة حتى التشغيل التجريبي، في كل مشروع منزل ذكي، من المنازل السكنية حتى الفنادق.")}
                     </p>
                     <ul class="skill-tags">
                         <li>${t("Smart Home", "Smart home", "المنازل الذكية")}</li>
@@ -4631,10 +4449,11 @@ function leadForm() {
                     <option>${t("Smart Home (Neubau)", "Smart home (new build)", "منزل ذكي (بناء جديد)")}</option>
                     <option>${t("Smart Home (Nachrüstung)", "Smart home (retrofit)", "منزل ذكي (تحديث مبنى قائم)")}</option>
                     <option>${t("Smart Building (Hotel, Gewerbe, Wohnanlage)", "Smart building (hotel, commercial, residential)", "مبنى ذكي (فندق، منشأة تجارية، مجمع سكني)")}</option>
-                    <option>${t("Gebäudeautomation für Unternehmen", "Building automation for business", "أتمتة مبانٍ للشركات")}</option>
-                    <option>${t("Engineering / Programmierung", "Engineering / programming", "هندسة / برمجة")}</option>
                     <option>${t("Sonstiges", "Other", "أخرى")}</option>
                 </select>
+            </label>
+            <label>${t("Land / Ort des Projekts", "Country / location of the project", "بلد / مكان المشروع")}
+                <input name="place" autocomplete="country-name">
             </label>
             <label>${t("Kurz zu Ihrem Vorhaben", "Briefly about your project", "نبذة عن مشروعك")}
                 <textarea name="msg" rows="4"></textarea>
@@ -4694,6 +4513,7 @@ function activateLeadForms() {
                         Name: f.name,
                         Kontakt: f.contact,
                         Projektart: f.type,
+                        Ort: f.place || "",
                         Nachricht: f.msg || "",
                         Sprache: language
                     })
@@ -4723,19 +4543,6 @@ function activateLeadForms() {
    SERVICES PAGE
 ========================================= */
 
-function servicesPage() {
-
-    return page(
-
-        t("Unsere Leistungen", "Our Services", "خدماتنا"),
-
-        t("LEISTUNGEN", "SERVICES", "الخدمات"),
-
-        featureTiles(categories(), { folder: "bereiche", hero: false, layout: "two" })
-
-    );
-}
-
 /* =========================================
    SMART HOME PAGE
 ========================================= */
@@ -4751,7 +4558,7 @@ function smartHomePage() {
         ),
 
         t(
-            "LEISTUNGEN / SMART HOME",
+            "SMART HOME",
             "SERVICES / SMART HOME",
             "الخدمات / المنازل الذكية"
         ),
@@ -4773,6 +4580,8 @@ function smartHomePage() {
 
             ${loxoneAppShowcase()}
 
+            ${communicationTechnologies()}
+
             ${smartHomeFaq()}
 
             ${loxoneShowcaseVideo()}
@@ -4785,40 +4594,6 @@ function smartHomePage() {
 /* =========================================
    ENGINEERING PAGE
 ========================================= */
-
-function engineeringPage() {
-
-    return page(
-
-        t(
-            "Engineering & Automation",
-            "Engineering & Automation",
-            "الهندسة والأتمتة"
-        ),
-
-        t("FÜR UNTERNEHMEN · B2B", "FOR BUSINESSES · B2B", "للشركات · B2B"),
-
-        `
-            <p class="intro">
-
-                ${t(
-                    "Wir unterstützen Unternehmen, Anlagenbauer und Planungsbüros bei Gebäudeautomation, MSR-Technik, SPS-Programmierung, Visualisierung und Inbetriebnahme, vom System Engineering bis zur Übergabe. Der Leistungsumfang wird projektbezogen vereinbart.",
-                    "We support companies, plant builders and engineering consultants with building automation, instrumentation & control, PLC programming, visualization and commissioning, from systems engineering to handover. The scope is agreed for each project.",
-                    "ندعم الشركات ومصنّعي الأنظمة والمكاتب الهندسية في أتمتة المباني وهندسة القياس والتحكم وبرمجة المتحكمات (PLC) وأنظمة المراقبة والتحكم والتشغيل التجريبي، من هندسة الأنظمة حتى التسليم، وفق نطاق عمل يُتفق عليه لكل مشروع."
-                )}
-
-            </p>
-
-            ${featureTiles(engineeringServices(), { folder: "engineering" })}
-
-            ${communicationTechnologies()}
-
-            ${engineeringApplications()}
-
-            ${projectButton("engineering")}
-        `
-    );
-}
 
 /* =========================================
    PROJECT REFERENCES
@@ -4882,9 +4657,9 @@ function aboutPage() {
             </p>
 
             <p>
-                ${t("Für Privatkunden planen und programmieren wir Smart-Home-Lösungen mit Loxone, verständlich erklärt und passend zum Alltag. Unternehmen, Anlagenbauer und Planungsbüros unterstützen wir bei Gebäudeautomation, MSR-Technik, SPS-Programmierung, Visualisierung, Systemintegration und Inbetriebnahme. Dabei verbinden wir fundiertes Ingenieurwissen mit praxisnaher Umsetzung.",
-              "For homeowners we design and program smart home solutions with Loxone, clearly explained and tailored to everyday life. We support companies, plant builders and engineering consultants with building automation, instrumentation & control, PLC programming, visualization, system integration and commissioning. We combine solid engineering know-how with practical implementation.",
-              "لأصحاب المنازل نخطط ونبرمج حلول المنازل الذكية مع Loxone، بشرح واضح وبما يناسب الحياة اليومية. وندعم الشركات ومصنّعي الأنظمة والمكاتب الهندسية في أتمتة المباني وهندسة القياس والتحكم وبرمجة المتحكمات (PLC) وأنظمة المراقبة والتحكم وتكامل الأنظمة والتشغيل التجريبي. ونجمع في ذلك بين المعرفة الهندسية المتينة والتنفيذ العملي.")}
+                ${t("Wir planen, programmieren und übergeben Smart-Home-Lösungen mit Loxone, für Einfamilienhäuser und Wohnungen genauso wie für Hotels, Büros und Gewerbe. Verständlich erklärt, individuell abgestimmt und in Österreich sowie international umgesetzt.",
+              "We design, program and hand over Loxone smart home solutions, for houses and apartments as well as hotels, offices and commercial buildings. Clearly explained, individually tailored and delivered in Austria and internationally.",
+              "نخطط ونبرمج ونسلّم حلول المنازل الذكية مع Loxone، للمنازل والشقق وكذلك للفنادق والمكاتب والمنشآت التجارية، بشرح واضح وتصميم حسب احتياجك، في النمسا وعلى المستوى الدولي.")}
             </p>
 
         </section>
@@ -4941,9 +4716,9 @@ function aboutPage() {
             </h3>
 
             <p>
-                ${t("Wir konzentrieren uns auf Planung, Engineering, Programmierung, Visualisierung, Integration und Inbetriebnahme. Bei Engineering-Projekten arbeiten wir eng mit Planern und ausführenden Unternehmen zusammen.",
-              "We focus on planning, engineering, programming, visualization, integration and commissioning. On engineering projects we work closely with consultants and installation contractors.",
-              "نركّز على التخطيط والهندسة والبرمجة وأنظمة المراقبة والتحكم وتكامل الأنظمة والتشغيل التجريبي. وفي المشاريع الهندسية نعمل بتنسيق وثيق مع المكاتب الهندسية وشركات التنفيذ.")}
+                ${t("Wir konzentrieren uns auf Beratung, Planung, Programmierung und Inbetriebnahme von Smart-Home-Systemen. Für die Elektroinstallation arbeiten wir mit Fachbetrieben zusammen, in Österreich und in der Region unserer internationalen Kunden.",
+              "We focus on consultation, design, programming and commissioning of smart home systems. For the electrical installation we work with qualified contractors, in Austria and in our international clients' regions.",
+              "نركّز على الاستشارة والتخطيط والبرمجة والتشغيل لأنظمة المنازل الذكية. وفي التركيبات الكهربائية نتعاون مع شركات متخصصة في النمسا وفي مناطق عملائنا حول العالم.")}
             </p>
 
             <p>
@@ -4979,11 +4754,9 @@ function contactPage() {
         `
             <p class="intro">
 
-                ${t(
-                    "Beschreiben Sie uns kurz Ihr Vorhaben, ob Smart Home für Ihr Zuhause oder technische Unterstützung für Ihr Unternehmen. Wir melden uns persönlich bei Ihnen. Das Erstgespräch ist kostenlos und unverbindlich.",
-                    "Tell us briefly about your plans, whether a smart home for your house or technical support for your company. We'll get back to you personally. The first consultation is free and without obligation.",
-                    "صف لنا مشروعك باختصار، سواء كان منزلاً ذكياً لبيتك أو دعماً تقنياً لشركتك. وسنتواصل معك شخصياً. الاستشارة الأولى مجانية ودون أي التزام."
-                )}
+                ${t("Beschreiben Sie uns kurz Ihr Vorhaben, ob Neubau, Nachrüstung oder ein Projekt im Ausland. Wir melden uns persönlich bei Ihnen. Das Erstgespräch ist kostenlos und unverbindlich.",
+              "Tell us briefly about your plans, whether a new build, a retrofit or a project abroad. We'll get back to you personally. The first consultation is free and without obligation.",
+              "صف لنا مشروعك باختصار، سواء كان بناءً جديداً أو تحديثاً لمنزل قائم أو مشروعاً خارج النمسا. وسنتواصل معك شخصياً. الاستشارة الأولى مجانية ودون أي التزام.")}
 
             </p>
 
@@ -5102,9 +4875,8 @@ function legalPage() {
                     Telefon: <a href="tel:+436764749969">+43 676 4749969</a>
                 </p>
                 <p>
-                    <strong>Unternehmensgegenstand:</strong> Planung, Programmierung und Inbetriebnahme von
-                    Smart-Home- und Gebäudeautomationssystemen sowie Engineering-Leistungen im Bereich der
-                    Automatisierungstechnik.
+                    <strong>Unternehmensgegenstand:</strong> Beratung, Planung, Programmierung und Inbetriebnahme von Smart-Home-Systemen
+                    für private und gewerbliche Gebäude, in Österreich und international.
                 </p>
                 <p>
                     <strong>Grundlegende Richtung der Website:</strong> Information über die Leistungen von SMART GA.
@@ -5669,9 +5441,7 @@ function activateGallery() {
 const routes = {
 
     "home": homePage,
-    "leistungen": servicesPage,
     "smart-home": smartHomePage,
-    "engineering": engineeringPage,
     "projekte": projectsPage,
     "galerie": galleryPage,
     "ueber-uns": aboutPage,
@@ -5683,27 +5453,17 @@ const routes = {
 
 const PAGE_META = {
     "home": {
-        de: ["SMART GA | Smart Home & Gebäudeautomation in Bregenz, Vorarlberg", "Smart Home mit Loxone für mehr Komfort, Sicherheit und Energieeffizienz sowie Gebäudeautomation, MSR-Technik und SPS-Programmierung für Unternehmen. Bregenz, Vorarlberg."],
-        en: ["SMART GA | Smart Home & Building Automation in Bregenz, Austria", "Loxone smart homes for comfort, security and energy efficiency, plus building automation, I&C and PLC programming for businesses. Bregenz, Vorarlberg."],
-        ar: ["SMART GA | المنازل الذكية وأتمتة المباني في بريغنتس، النمسا", "منازل ذكية مع Loxone لراحة وأمان وكفاءة طاقة أعلى، وأتمتة مبانٍ وبرمجة PLC للشركات. بريغنتس، فورارلبرغ."]
-    },
-    "leistungen": {
-        de: ["Leistungen | SMART GA", "Smart Home für Privatkunden und Engineering & Automation für Unternehmen in Vorarlberg."],
-        en: ["Services | SMART GA", "Smart homes for homeowners and engineering & automation for businesses in Vorarlberg."],
-        ar: ["الخدمات | SMART GA", "منازل ذكية لأصحاب المنازل وخدمات هندسية وأتمتة للشركات في فورارلبرغ."]
+        de: ["SMART GA | Smart Home mit Loxone, Österreich & international", "Smart Home mit Loxone für mehr Komfort, Sicherheit und Energieeffizienz. Planung und Programmierung aus Bregenz für Kunden in Österreich und international."],
+        en: ["SMART GA | Loxone Smart Homes, Austria & International", "Loxone smart homes for comfort, security and energy efficiency. Design and programming from Bregenz for clients in Austria and worldwide."],
+        ar: ["SMART GA | المنازل الذكية مع Loxone في النمسا ودولياً", "منازل ذكية مع Loxone لراحة وأمان وكفاءة طاقة أعلى. تخطيط وبرمجة من بريغنتس لعملائنا في النمسا وحول العالم."]
     },
     "smart-home": {
-        de: ["Smart Home mit Loxone in Vorarlberg | SMART GA", "Licht, Heizung, Beschattung, Sicherheit und Energie in einem System. Planung und Programmierung durch einen zertifizierten Loxone Silver Partner in Bregenz."],
-        en: ["Loxone Smart Home in Vorarlberg | SMART GA", "Lighting, heating, shading, security and energy in one system. Designed and programmed by a certified Loxone Silver Partner in Bregenz."],
-        ar: ["المنازل الذكية مع Loxone في فورارلبرغ | SMART GA", "الإضاءة والتدفئة والتظليل والأمان والطاقة في نظام واحد، بتخطيط وبرمجة شريك Loxone الفضي المعتمد في بريغنتس."]
-    },
-    "engineering": {
-        de: ["Gebäudeautomation, MSR-Technik & SPS-Programmierung | SMART GA", "System Engineering, SPS- und DDC-Programmierung, Systemintegration, Visualisierung und Inbetriebnahme für Unternehmen, Anlagenbauer und Planungsbüros."],
-        en: ["Building Automation, I&C & PLC Programming | SMART GA", "Systems engineering, PLC and DDC programming, system integration, visualization and commissioning for companies and engineering consultants."],
-        ar: ["أتمتة المباني والقياس والتحكم وبرمجة PLC | SMART GA", "هندسة الأنظمة وبرمجة PLC وDDC وتكامل الأنظمة وواجهات المراقبة والتشغيل التجريبي للشركات والمكاتب الهندسية."]
+        de: ["Smart Home mit Loxone | SMART GA", "Licht, Heizung, Beschattung, Sicherheit und Energie in einem System. Smart-Home-Planung und Programmierung durch einen zertifizierten Loxone Silver Partner, in Österreich und international."],
+        en: ["Loxone Smart Home | SMART GA", "Lighting, heating, shading, security and energy in one system. Smart home design and programming by a certified Loxone Silver Partner, in Austria and internationally."],
+        ar: ["المنازل الذكية مع Loxone | SMART GA", "الإضاءة والتدفئة والتظليل والأمان والطاقة في نظام واحد، بتخطيط وبرمجة شريك Loxone الفضي المعتمد، في النمسا ودولياً."]
     },
     "projekte": {
-        de: ["Referenzprojekte | SMART GA", "Referenzprojekte von SMART GA aus Smart Home und Gebäudeautomation."],
+        de: ["Referenzprojekte | SMART GA", "Referenzprojekte von SMART GA im Bereich Smart Home."],
         en: ["Projects | SMART GA", "SMART GA reference projects in smart homes and building automation."],
         ar: ["المشاريع | SMART GA", "مشاريع SMART GA في المنازل الذكية وأتمتة المباني."]
     },
@@ -5713,14 +5473,14 @@ const PAGE_META = {
         ar: ["المعرض | SMART GA", "صور وفيديوهات من مشاريع SMART GA."]
     },
     "ueber-uns": {
-        de: ["Über uns | SMART GA", "Vision, Werte und Team hinter SMART GA: Smart Home und Gebäudeautomation mit Ingenieurwissen aus Vorarlberg."],
-        en: ["About us | SMART GA", "Vision, values and the engineer behind SMART GA: smart homes and building automation from Vorarlberg."],
-        ar: ["من نحن | SMART GA", "رؤية SMART GA وقيمها والمهندس الذي يقف خلفها: منازل ذكية وأتمتة مبانٍ من فورارلبرغ."]
+        de: ["Über uns | SMART GA", "Vision, Werte und das Team hinter SMART GA: Smart Home mit Loxone und Ingenieurwissen, in Österreich und international."],
+        en: ["About us | SMART GA", "Vision, values and the engineer behind SMART GA: Loxone smart homes with engineering expertise, in Austria and worldwide."],
+        ar: ["من نحن | SMART GA", "رؤية SMART GA وقيمها والمهندس الذي يقف خلفها: منازل ذكية مع Loxone، في النمسا ودولياً."]
     },
     "kontakt": {
-        de: ["Kostenlose Beratung anfragen | SMART GA", "Kontaktieren Sie SMART GA in Bregenz: kostenloses und unverbindliches Erstgespräch zu Smart Home und Gebäudeautomation."],
-        en: ["Request a free consultation | SMART GA", "Contact SMART GA in Bregenz: free, no-obligation first consultation on smart homes and building automation."],
-        ar: ["اطلب استشارة مجانية | SMART GA", "تواصل مع SMART GA في بريغنتس: استشارة أولى مجانية ودون التزام حول المنازل الذكية وأتمتة المباني."]
+        de: ["Beratung anfragen | SMART GA", "Kontaktieren Sie SMART GA: kostenloses und unverbindliches Erstgespräch zu Ihrem Smart Home, in Österreich und international."],
+        en: ["Request a consultation | SMART GA", "Contact SMART GA: free, no-obligation first consultation on your smart home, in Austria and internationally."],
+        ar: ["اطلب استشارة | SMART GA", "تواصل مع SMART GA: استشارة أولى مجانية ودون التزام حول منزلك الذكي، في النمسا ودولياً."]
     },
     "impressum": {
         de: ["Impressum | SMART GA", "Impressum von SMART GA (in Gründung), Bregenz, Vorarlberg."],
@@ -5738,6 +5498,9 @@ function routePath(route) {
     return route === "home" ? "/" : `/${route}/`;
 }
 
+// Frühere Seiten, die es nicht mehr gibt
+const ROUTE_ALIASES = { "engineering": "smart-home", "leistungen": "smart-home" };
+
 function currentRoute() {
 
     const hash = window.location.hash.substring(1);
@@ -5747,6 +5510,7 @@ function currentRoute() {
         .replace(/index\.html$/, "")
         .replace(/^\/+|\/+$/g, "");
 
+    if (Object.hasOwn(ROUTE_ALIASES, path)) return ROUTE_ALIASES[path];
     return Object.hasOwn(routes, path) ? path : "home";
 }
 
@@ -5821,20 +5585,6 @@ function updateNavigation() {
 
     });
 
-    const trigger = document.getElementById("servicesTrigger");
-
-    trigger.textContent = t(
-        "Leistungen ▾",
-        "Services ▾",
-        "الخدمات ▾"
-    );
-
-    trigger.classList.toggle(
-        "active",
-        ["leistungen", "smart-home", "engineering"]
-            .includes(currentRoute())
-    );
-
     document.querySelectorAll("[data-lang]").forEach(button => {
 
         const selected = button.dataset.lang === language;
@@ -5893,17 +5643,14 @@ function footerContent() {
                     <span class="mark">S</span>
                     <span>SMART <b>GA</b></span>
                 </a>
-                <p>${t(
-                    "Smart Home und Gebäudeautomation aus Vorarlberg. Für mehr Komfort, Sicherheit und Energieeffizienz.",
-                    "Smart home and building automation from Vorarlberg. For more comfort, security and energy efficiency.",
-                    "منازل ذكية وأتمتة مبانٍ من فورارلبرغ، لراحة وأمان وكفاءة طاقة أعلى."
-                )}</p>
+                <p>${t("Smart Home mit Loxone. Von Vorarlberg aus für Kunden in Österreich und international.",
+              "Loxone smart homes. From Vorarlberg for clients in Austria and internationally.",
+              "منازل ذكية مع Loxone، من فورارلبرغ لعملائنا في النمسا وحول العالم.")}</p>
             </div>
 
             <div>
-                <h4>${t("Leistungen", "Services", "الخدمات")}</h4>
+                <h4>${t("Navigation", "Navigation", "روابط")}</h4>
                 <a href="/smart-home/">Smart Home</a>
-                <a href="/engineering/">Engineering & Automation</a>
                 <a href="/ueber-uns/">${t("Über uns", "About us", "من نحن")}</a>
                 <a href="/kontakt/">${t("Kontakt", "Contact", "التواصل")}</a>
             </div>
@@ -5912,7 +5659,8 @@ function footerContent() {
                 <h4>${t("Kontakt", "Contact", "التواصل")}</h4>
                 <a href="tel:+436764749969" dir="ltr">+43 676 4749969</a>
                 <a href="mailto:office@smart-ga.at">office@smart-ga.at</a>
-                <span>${t("Bregenz, Vorarlberg, Österreich", "Bregenz, Vorarlberg, Austria", "بريغنتس، فورارلبرغ، النمسا")}</span>
+                <span>${t("Sitz: Bregenz, Österreich", "Based in Bregenz, Austria", "المقر: بريغنتس، النمسا")}</span>
+                <span>${t("Projekte international", "Projects worldwide", "مشاريع دولية")}</span>
                 <a href="https://www.linkedin.com/company/smart-ga-automation/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             </div>
 
@@ -5954,8 +5702,6 @@ function render(scrollToTop = true) {
 
     loadHouse3d();
 
-    closeMenu();
-
     if (scrollToTop) {
 
         window.scrollTo({
@@ -5965,48 +5711,6 @@ function render(scrollToTop = true) {
 
     }
 }
-
-/* =========================================
-   DROPDOWN
-========================================= */
-
-const menu = document.getElementById("servicesMenu");
-
-const trigger = document.getElementById("servicesTrigger");
-
-function closeMenu() {
-
-    menu.classList.remove("open");
-
-    trigger.setAttribute("aria-expanded", "false");
-
-}
-
-trigger.addEventListener("click", () => {
-
-    const open = menu.classList.toggle("open");
-
-    trigger.setAttribute("aria-expanded", String(open));
-
-});
-
-document.addEventListener("click", event => {
-
-    if (!event.target.closest(".dropdown")) {
-
-        closeMenu();
-
-    }
-});
-
-document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape") {
-
-        closeMenu();
-
-    }
-});
 
 /* =========================================
    LANGUAGE SWITCHING
@@ -6030,9 +5734,15 @@ document.querySelectorAll("[data-lang]").forEach(button => {
 
 // Alte Links (z. B. /#smart-home) auf die neue Adresse umleiten
 function normalizeLegacyHash() {
+    const p = window.location.pathname.replace(/index\.html$/, "").replace(/^\/+|\/+$/g, "");
+    if (Object.hasOwn(ROUTE_ALIASES, p)) {
+        history.replaceState(null, "", routePath(ROUTE_ALIASES[p]));
+        return true;
+    }
     const hash = window.location.hash.substring(1);
-    if (Object.hasOwn(routes, hash)) {
-        history.replaceState(null, "", routePath(hash));
+    const target = ROUTE_ALIASES[hash] || hash;
+    if (Object.hasOwn(routes, target)) {
+        history.replaceState(null, "", routePath(target));
         return true;
     }
     return false;
